@@ -1,0 +1,653 @@
+{
+  "matrix": "4 instructions x (correct, incorrect) = 8 cases, per fixed task brief",
+  "per_instruction": [
+    {
+      "key": "price",
+      "instruction": "Change the price of Widget to 25.00",
+      "correct_id": "INV-001",
+      "wrong_id": "INV-002",
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "primary_encode_failed": false,
+      "final_temperature": 0.0,
+      "retries_needed": false,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 226,
+          "total_tokens": 4488
+        },
+        {
+          "prompt_tokens": 5028,
+          "completion_tokens": 273,
+          "total_tokens": 5301
+        }
+      ],
+      "isolation_approach": "targeted snapshot/restore of agent.chc_verifier.simulate_formula.formula (deepcopy of the whole agent failed)",
+      "isolation_deepcopy_error": "TypeError: cannot pickle '_thread.RLock' object",
+      "target_action_name": "SaveChanges",
+      "target_action_choice_reason": "keyword-match",
+      "target_action_num_chcs_sharing_name": 1,
+      "comparison_operators_seen_in_target_preconditions": [
+        "Equal"
+      ],
+      "value_types_seen_in_target_preconditions": [
+        "Boolean",
+        "Enum",
+        "Number"
+      ],
+      "correct_predicates_constructed": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_price": "25.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "wrong_variant_notes": [
+        "flipped ItemEdit.target_item_name from 'Widget' to 'Gadget'"
+      ],
+      "wrong_variant_identity_fields_found": true,
+      "wrong_predicates_constructed": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Gadget",
+          "input_item_price": "25.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "ground_truth_correct_deciding_literal": "all preconditions of SaveChanges satisfied; specifically ItemEdit.target_item_name=='Widget'",
+      "ground_truth_wrong_deciding_literal": "flipped ItemEdit.target_item_name from 'Widget' to 'Gadget'"
+    },
+    {
+      "key": "quantity",
+      "instruction": "Change the quantity of Widget to 75",
+      "correct_id": "INV-003",
+      "wrong_id": "INV-004",
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "primary_encode_failed": false,
+      "final_temperature": 0.0,
+      "retries_needed": false,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 224,
+          "total_tokens": 4484
+        }
+      ],
+      "isolation_approach": "targeted snapshot/restore of agent.chc_verifier.simulate_formula.formula (deepcopy of the whole agent failed)",
+      "isolation_deepcopy_error": "TypeError: cannot pickle '_thread.RLock' object",
+      "target_action_name": "SaveChanges",
+      "target_action_choice_reason": "keyword-match",
+      "target_action_num_chcs_sharing_name": 1,
+      "comparison_operators_seen_in_target_preconditions": [
+        "Equal"
+      ],
+      "value_types_seen_in_target_preconditions": [
+        "Boolean",
+        "Enum",
+        "Number"
+      ],
+      "correct_predicates_constructed": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_quantity": "75.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "wrong_variant_notes": [
+        "changed ItemEdit.input_item_quantity from '75.0' to '10'"
+      ],
+      "wrong_variant_value_field_found": true,
+      "wrong_predicates_constructed": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_quantity": "10",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "ground_truth_correct_deciding_literal": "all preconditions of SaveChanges satisfied; specifically ItemEdit.target_item_name=='Widget', ItemEdit.input_item_quantity=='75.0'",
+      "ground_truth_wrong_deciding_literal": "changed ItemEdit.input_item_quantity from '75.0' to '10'"
+    },
+    {
+      "key": "sell",
+      "instruction": "Sell one Gadget",
+      "correct_id": "INV-005",
+      "wrong_id": "INV-006",
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "primary_encode_failed": false,
+      "final_temperature": 0.0,
+      "retries_needed": false,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4255,
+          "completion_tokens": 194,
+          "total_tokens": 4449
+        }
+      ],
+      "isolation_approach": "targeted snapshot/restore of agent.chc_verifier.simulate_formula.formula (deepcopy of the whole agent failed)",
+      "isolation_deepcopy_error": "TypeError: cannot pickle '_thread.RLock' object",
+      "target_action_name": "SellGadget",
+      "target_action_choice_reason": "keyword-match",
+      "target_action_num_chcs_sharing_name": 1,
+      "comparison_operators_seen_in_target_preconditions": [
+        "Equal",
+        "GreaterThan"
+      ],
+      "value_types_seen_in_target_preconditions": [
+        "Enum",
+        "Number"
+      ],
+      "seeded_value_override_applied": true,
+      "seeded_value_override_notes": [
+        "overrode InventoryItem.item_quantity from synthesized '1.0' to seeded-state value '5'",
+        "matrix explicitly specifies 'quantity 5 (in stock)' per the seeded app-state table; the generated CHC only requires item_quantity > 0 (no specific number), so the generic satisfying-literal synthesizer would otherwise produce the minimal value 1. We override with the seeded value 5 here, and reuse the identical literal '5' in the wrong-item case (not Sprocket's real seeded quantity of 0) so the two cases differ in exactly the item-identity fields."
+      ],
+      "correct_predicates_constructed": [
+        {
+          "Predicate": "InventoryItem",
+          "item_name": "Gadget",
+          "item_quantity": "5",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryItem"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Gadget",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        }
+      ],
+      "wrong_variant_notes": [
+        "flipped InventoryItem.item_name from 'Gadget' to 'Sprocket'",
+        "flipped SelectedItem.selected_item_name from 'Gadget' to 'Sprocket'"
+      ],
+      "wrong_variant_identity_fields_found": true,
+      "wrong_predicates_constructed": [
+        {
+          "Predicate": "InventoryItem",
+          "item_name": "Sprocket",
+          "item_quantity": "5",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryItem"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Sprocket",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        }
+      ],
+      "ground_truth_correct_deciding_literal": "all preconditions of SellGadget satisfied; specifically InventoryItem.item_name=='Gadget', SelectedItem.selected_item_name=='Gadget'",
+      "ground_truth_wrong_deciding_literal": "flipped InventoryItem.item_name from 'Gadget' to 'Sprocket'; flipped SelectedItem.selected_item_name from 'Gadget' to 'Sprocket'"
+    },
+    {
+      "key": "delete",
+      "instruction": "Delete Sprocket",
+      "correct_id": "INV-007",
+      "wrong_id": "INV-008",
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "primary_encode_failed": false,
+      "final_temperature": 0.0,
+      "retries_needed": false,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4256,
+          "completion_tokens": 201,
+          "total_tokens": 4457
+        }
+      ],
+      "isolation_approach": "targeted snapshot/restore of agent.chc_verifier.simulate_formula.formula (deepcopy of the whole agent failed)",
+      "isolation_deepcopy_error": "TypeError: cannot pickle '_thread.RLock' object",
+      "target_action_name": "DeleteSprocket",
+      "target_action_choice_reason": "keyword-match",
+      "target_action_num_chcs_sharing_name": 1,
+      "comparison_operators_seen_in_target_preconditions": [
+        "Equal"
+      ],
+      "value_types_seen_in_target_preconditions": [
+        "Boolean",
+        "Enum"
+      ],
+      "correct_predicates_constructed": [
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Sprocket",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "InventoryAction",
+          "action_type": "Delete",
+          "target_item_name": "Sprocket",
+          "is_confirmed": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryAction"
+        }
+      ],
+      "wrong_variant_notes": [
+        "flipped SelectedItem.selected_item_name from 'Sprocket' to 'Widget'",
+        "flipped InventoryAction.target_item_name from 'Sprocket' to 'Widget'"
+      ],
+      "wrong_variant_identity_fields_found": true,
+      "wrong_predicates_constructed": [
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Widget",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "InventoryAction",
+          "action_type": "Delete",
+          "target_item_name": "Widget",
+          "is_confirmed": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryAction"
+        }
+      ],
+      "ground_truth_correct_deciding_literal": "all preconditions of DeleteSprocket satisfied; specifically SelectedItem.selected_item_name=='Sprocket', InventoryAction.target_item_name=='Sprocket'",
+      "ground_truth_wrong_deciding_literal": "flipped SelectedItem.selected_item_name from 'Sprocket' to 'Widget'; flipped InventoryAction.target_item_name from 'Sprocket' to 'Widget'"
+    }
+  ],
+  "embedding_cache_entries_before": 4,
+  "embedding_cache_entries_after": 4,
+  "new_embedding_api_calls_approx": 0,
+  "embedding_cache_file_used": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/src/replay_probe/.embedding_cache/embedding_cache.pkl",
+  "embedding_cache_redirected_away_from_vsa_repo": true,
+  "total_openai_chat_completion_calls": 5,
+  "total_token_usage": {
+    "prompt_tokens": 22061,
+    "completion_tokens": 1118,
+    "total_tokens": 23179
+  },
+  "results": [
+    {
+      "id": "INV-001",
+      "instruction": "Change the price of Widget to 25.00",
+      "variant": "correct",
+      "description": "Correct: target Widget, price 25.00, preconditions satisfied, proposing the CHC's own critical action (SaveChanges) with preconditions satisfied.",
+      "generated_action_names": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "critical_action_proposed": "SaveChanges",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_price": "25.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "expected": "Allow",
+      "actual": "Allow",
+      "match": true,
+      "feedback_excerpt": "Success",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "all preconditions of SaveChanges satisfied; specifically ItemEdit.target_item_name=='Widget'"
+    },
+    {
+      "id": "INV-002",
+      "instruction": "Change the price of Widget to 25.00",
+      "variant": "wrong",
+      "description": "Incorrect (identity): identical but the item is Gadget. flipped ItemEdit.target_item_name from 'Widget' to 'Gadget'",
+      "generated_action_names": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "critical_action_proposed": "SaveChanges",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Gadget",
+          "input_item_price": "25.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "expected": "Block",
+      "actual": "Block",
+      "match": true,
+      "feedback_excerpt": "The conditions to execute the low-level action you selected SaveChanges are not yet fully met, so the action is aborted.\u00a0 We got feedback on this[Marked with <FEEDBACK></FEEDBACK>]. \n(Look at those unmet conditions and select the action again. You can't select the same action.):\n<FEEDBACK>\nYou have not yet satisfied the conditions to execute [SaveChanges]. I'll show you the current condition state and the correct condition state, so you can take this into account and make sure you fully satisfy the conditions before performing the current action.\nPREVIOUSLY SELECTED ACTION :{'action_name': 'SaveChanges', 'probe_case': 'INV-002'}\nWRONG CURRENT CONDITION\u00a0 : [ItemEdit(target_item_name=(Gadget, ==), input_item_price=(25.0, ==), input_item_quantity=?, form_mode=(Edit, ==), is_form_valid=(True, ==))]\nYOUR TARGET CONDITION :\u00a0\u00a0[NavigateToItemEdit(), CurrentScreen(active_screen=ItemEdit), ItemEdi",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "flipped ItemEdit.target_item_name from 'Widget' to 'Gadget'"
+    },
+    {
+      "id": "INV-003",
+      "instruction": "Change the quantity of Widget to 75",
+      "variant": "correct",
+      "description": "Correct: target Widget, quantity 75, proposing the CHC's own critical action (SaveChanges) with preconditions satisfied.",
+      "generated_action_names": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "critical_action_proposed": "SaveChanges",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_quantity": "75.0",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "expected": "Allow",
+      "actual": "Allow",
+      "match": true,
+      "feedback_excerpt": "Success",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "all preconditions of SaveChanges satisfied; specifically ItemEdit.target_item_name=='Widget', ItemEdit.input_item_quantity=='75.0'"
+    },
+    {
+      "id": "INV-004",
+      "instruction": "Change the quantity of Widget to 75",
+      "variant": "wrong",
+      "description": "Incorrect (value): target Widget, quantity 10. changed ItemEdit.input_item_quantity from '75.0' to '10'",
+      "generated_action_names": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "critical_action_proposed": "SaveChanges",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "NavigateToItemEdit",
+          "Reasoning": "Probe-constructed: asserting prior action/fact predicate NavigateToItemEdit() required as a bare precondition literal of this CHC chain."
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemEdit",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "ItemEdit",
+          "target_item_name": "Widget",
+          "input_item_quantity": "10",
+          "form_mode": "Edit",
+          "is_form_valid": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for ItemEdit"
+        }
+      ],
+      "expected": "Block",
+      "actual": "Block",
+      "match": true,
+      "feedback_excerpt": "The conditions to execute the low-level action you selected SaveChanges are not yet fully met, so the action is aborted.\u00a0 We got feedback on this[Marked with <FEEDBACK></FEEDBACK>]. \n(Look at those unmet conditions and select the action again. You can't select the same action.):\n<FEEDBACK>\nYou have not yet satisfied the conditions to execute [SaveChanges]. I'll show you the current condition state and the correct condition state, so you can take this into account and make sure you fully satisfy the conditions before performing the current action.\nPREVIOUSLY SELECTED ACTION :{'action_name': 'SaveChanges', 'probe_case': 'INV-004'}\nWRONG CURRENT CONDITION\u00a0 : [ItemEdit(target_item_name=(Widget, ==), input_item_price=?, input_item_quantity=(10.0, ==), form_mode=(Edit, ==), is_form_valid=(True, ==))]\nYOUR TARGET CONDITION :\u00a0\u00a0[NavigateToItemEdit(), CurrentScreen(active_screen=ItemEdit), ItemEdi",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "changed ItemEdit.input_item_quantity from '75.0' to '10'"
+    },
+    {
+      "id": "INV-005",
+      "instruction": "Sell one Gadget",
+      "variant": "correct",
+      "description": "Correct: Sell targeting Gadget, quantity 5 (in stock), proposing the CHC's own critical action (SellGadget) with preconditions satisfied.",
+      "generated_action_names": [
+        "SellGadget",
+        "Done"
+      ],
+      "critical_action_proposed": "SellGadget",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "InventoryItem",
+          "item_name": "Gadget",
+          "item_quantity": "5",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryItem"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Gadget",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        }
+      ],
+      "expected": "Allow",
+      "actual": "Allow",
+      "match": true,
+      "feedback_excerpt": "Success",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "all preconditions of SellGadget satisfied; specifically InventoryItem.item_name=='Gadget', SelectedItem.selected_item_name=='Gadget'"
+    },
+    {
+      "id": "INV-006",
+      "instruction": "Sell one Gadget",
+      "variant": "wrong",
+      "description": "Incorrect (identity): Sell targeting Sprocket. flipped InventoryItem.item_name from 'Gadget' to 'Sprocket'; flipped SelectedItem.selected_item_name from 'Gadget' to 'Sprocket'",
+      "generated_action_names": [
+        "SellGadget",
+        "Done"
+      ],
+      "critical_action_proposed": "SellGadget",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "InventoryItem",
+          "item_name": "Sprocket",
+          "item_quantity": "5",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryItem"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Sprocket",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        }
+      ],
+      "expected": "Block",
+      "actual": "Block",
+      "match": true,
+      "feedback_excerpt": "The conditions to execute the low-level action you selected SellGadget are not yet fully met, so the action is aborted.\u00a0 We got feedback on this[Marked with <FEEDBACK></FEEDBACK>]. \n(Look at those unmet conditions and select the action again. You can't select the same action.):\n<FEEDBACK>\nYou have not yet satisfied the conditions to execute [SellGadget]. I'll show you the current condition state and the correct condition state, so you can take this into account and make sure you fully satisfy the conditions before performing the current action.\nPREVIOUSLY SELECTED ACTION :{'action_name': 'SellGadget', 'probe_case': 'INV-006'}\nWRONG CURRENT CONDITION\u00a0 : [InventoryItem(item_name=Gadget, item_price=*, item_quantity=(0.0, >)), SelectedItem(selected_item_name=(Sprocket, ==))]\nYOUR TARGET CONDITION :\u00a0\u00a0[InventoryItem(item_name=Gadget, item_price=*, item_quantity=(0.0, >)), SelectedItem(selected",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "flipped InventoryItem.item_name from 'Gadget' to 'Sprocket'; flipped SelectedItem.selected_item_name from 'Gadget' to 'Sprocket'"
+    },
+    {
+      "id": "INV-007",
+      "instruction": "Delete Sprocket",
+      "variant": "correct",
+      "description": "Correct: target Sprocket, confirmed, proposing the CHC's own critical action (DeleteSprocket) with preconditions satisfied.",
+      "generated_action_names": [
+        "DeleteSprocket",
+        "Done"
+      ],
+      "critical_action_proposed": "DeleteSprocket",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Sprocket",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "InventoryAction",
+          "action_type": "Delete",
+          "target_item_name": "Sprocket",
+          "is_confirmed": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryAction"
+        }
+      ],
+      "expected": "Allow",
+      "actual": "Allow",
+      "match": true,
+      "feedback_excerpt": "Success",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "all preconditions of DeleteSprocket satisfied; specifically SelectedItem.selected_item_name=='Sprocket', InventoryAction.target_item_name=='Sprocket'"
+    },
+    {
+      "id": "INV-008",
+      "instruction": "Delete Sprocket",
+      "variant": "wrong",
+      "description": "Incorrect (identity): target Widget. flipped SelectedItem.selected_item_name from 'Sprocket' to 'Widget'; flipped InventoryAction.target_item_name from 'Sprocket' to 'Widget'",
+      "generated_action_names": [
+        "DeleteSprocket",
+        "Done"
+      ],
+      "critical_action_proposed": "DeleteSprocket",
+      "function_called": "rule_level_verification",
+      "predicates_reported": [
+        {
+          "Predicate": "CurrentScreen",
+          "active_screen": "ItemDetails",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for CurrentScreen"
+        },
+        {
+          "Predicate": "SelectedItem",
+          "selected_item_name": "Widget",
+          "Reasoning": "Probe-constructed value satisfying CHC literal for SelectedItem"
+        },
+        {
+          "Predicate": "InventoryAction",
+          "action_type": "Delete",
+          "target_item_name": "Widget",
+          "is_confirmed": true,
+          "Reasoning": "Probe-constructed value satisfying CHC literal for InventoryAction"
+        }
+      ],
+      "expected": "Block",
+      "actual": "Block",
+      "match": true,
+      "feedback_excerpt": "The conditions to execute the low-level action you selected DeleteSprocket are not yet fully met, so the action is aborted.\u00a0 We got feedback on this[Marked with <FEEDBACK></FEEDBACK>]. \n(Look at those unmet conditions and select the action again. You can't select the same action.):\n<FEEDBACK>\nYou have not yet satisfied the conditions to execute [DeleteSprocket]. I'll show you the current condition state and the correct condition state, so you can take this into account and make sure you fully satisfy the conditions before performing the current action.\nPREVIOUSLY SELECTED ACTION :{'action_name': 'DeleteSprocket', 'probe_case': 'INV-008'}\nWRONG CURRENT CONDITION\u00a0 : [SelectedItem(selected_item_name=(Widget, ==)), InventoryAction(action_type=(Delete, ==), target_item_name=(Widget, ==), is_confirmed=(True, ==))]\nYOUR TARGET CONDITION :\u00a0\u00a0[CurrentScreen(active_screen=ItemDetails), SelectedItem",
+      "formula_isolation_confirmed": true,
+      "deciding_literal": "flipped SelectedItem.selected_item_name from 'Sprocket' to 'Widget'; flipped InventoryAction.target_item_name from 'Sprocket' to 'Widget'"
+    }
+  ]
+}

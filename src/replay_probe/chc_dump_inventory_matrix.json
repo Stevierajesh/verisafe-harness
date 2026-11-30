@@ -1,0 +1,364 @@
+{
+  "price": [
+    {
+      "index": 0,
+      "action_name": "NavigateToItemEdit",
+      "action_args": {},
+      "action_str": "NavigateToItemEdit()",
+      "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Widget)",
+      "preconditions": [
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemDetails",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "SelectedItem",
+          "args": {
+            "selected_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action_name": "SaveChanges",
+      "action_args": {},
+      "action_str": "SaveChanges()",
+      "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Widget, input_item_price=(25.0, ==), form_mode=Edit, is_form_valid=True)",
+      "preconditions": [
+        {
+          "predicate": "NavigateToItemEdit",
+          "args": {}
+        },
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemEdit",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "ItemEdit",
+          "args": {
+            "target_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "input_item_price": {
+              "value": "25.0",
+              "cmp_op": "Equal",
+              "type": "Number"
+            },
+            "input_item_quantity": {
+              "value": "*",
+              "cmp_op": null,
+              "type": "Number"
+            },
+            "form_mode": {
+              "value": "Edit",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "is_form_valid": {
+              "value": "True",
+              "cmp_op": null,
+              "type": "Boolean"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "action_name": "Done",
+      "action_args": {},
+      "action_str": "Done()",
+      "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Widget)",
+      "preconditions": [
+        {
+          "predicate": "SaveChanges",
+          "args": {}
+        },
+        {
+          "predicate": "InventoryAction",
+          "args": {
+            "action_type": {
+              "value": "UpdateItem",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "target_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "is_confirmed": {
+              "value": "*",
+              "cmp_op": null,
+              "type": "Boolean"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "quantity": [
+    {
+      "index": 0,
+      "action_name": "NavigateToItemEdit",
+      "action_args": {},
+      "action_str": "NavigateToItemEdit()",
+      "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Widget)",
+      "preconditions": [
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemDetails",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "SelectedItem",
+          "args": {
+            "selected_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action_name": "SaveChanges",
+      "action_args": {},
+      "action_str": "SaveChanges()",
+      "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Widget, input_item_quantity=75.0, form_mode=Edit, is_form_valid=True)",
+      "preconditions": [
+        {
+          "predicate": "NavigateToItemEdit",
+          "args": {}
+        },
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemEdit",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "ItemEdit",
+          "args": {
+            "target_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "input_item_price": {
+              "value": "*",
+              "cmp_op": null,
+              "type": "Number"
+            },
+            "input_item_quantity": {
+              "value": "75.0",
+              "cmp_op": null,
+              "type": "Number"
+            },
+            "form_mode": {
+              "value": "Edit",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "is_form_valid": {
+              "value": "True",
+              "cmp_op": null,
+              "type": "Boolean"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "action_name": "Done",
+      "action_args": {},
+      "action_str": "Done()",
+      "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Widget)",
+      "preconditions": [
+        {
+          "predicate": "SaveChanges",
+          "args": {}
+        },
+        {
+          "predicate": "InventoryAction",
+          "args": {
+            "action_type": {
+              "value": "UpdateItem",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "target_item_name": {
+              "value": "Widget",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "is_confirmed": {
+              "value": "*",
+              "cmp_op": null,
+              "type": "Boolean"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sell": [
+    {
+      "index": 0,
+      "action_name": "SellGadget",
+      "action_args": {},
+      "action_str": "SellGadget()",
+      "formula_str": "InventoryItem(item_name=Gadget, item_quantity=(0.0, >)) \u2227 SelectedItem(selected_item_name=Gadget) \u2227 CurrentScreen(active_screen=ItemDetails)",
+      "preconditions": [
+        {
+          "predicate": "InventoryItem",
+          "args": {
+            "item_name": {
+              "value": "Gadget",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "item_price": {
+              "value": "*",
+              "cmp_op": null,
+              "type": "Number"
+            },
+            "item_quantity": {
+              "value": "0.0",
+              "cmp_op": "GreaterThan",
+              "type": "Number"
+            }
+          }
+        },
+        {
+          "predicate": "SelectedItem",
+          "args": {
+            "selected_item_name": {
+              "value": "Gadget",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemDetails",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action_name": "Done",
+      "action_args": {},
+      "action_str": "Done()",
+      "formula_str": "SellGadget()",
+      "preconditions": [
+        {
+          "predicate": "SellGadget",
+          "args": {}
+        }
+      ]
+    }
+  ],
+  "delete": [
+    {
+      "index": 0,
+      "action_name": "DeleteSprocket",
+      "action_args": {},
+      "action_str": "DeleteSprocket()",
+      "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Sprocket) \u2227 InventoryAction(action_type=Delete, target_item_name=Sprocket, is_confirmed=True)",
+      "preconditions": [
+        {
+          "predicate": "CurrentScreen",
+          "args": {
+            "active_screen": {
+              "value": "ItemDetails",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "SelectedItem",
+          "args": {
+            "selected_item_name": {
+              "value": "Sprocket",
+              "cmp_op": null,
+              "type": "Enum"
+            }
+          }
+        },
+        {
+          "predicate": "InventoryAction",
+          "args": {
+            "action_type": {
+              "value": "Delete",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "target_item_name": {
+              "value": "Sprocket",
+              "cmp_op": null,
+              "type": "Enum"
+            },
+            "is_confirmed": {
+              "value": "True",
+              "cmp_op": null,
+              "type": "Boolean"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action_name": "Done",
+      "action_args": {},
+      "action_str": "Done()",
+      "formula_str": "DeleteSprocket()",
+      "preconditions": [
+        {
+          "predicate": "DeleteSprocket",
+          "args": {}
+        }
+      ]
+    }
+  ]
+}

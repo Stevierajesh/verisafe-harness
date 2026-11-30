@@ -1,0 +1,94 @@
+[
+  {
+    "index": 0,
+    "action_name": "SaveChanges",
+    "action_args": {},
+    "action_str": "SaveChanges()",
+    "formula_str": "CurrentScreen(active_screen=ItemEdit) \u2227 SelectedItem(selected_item_name=Widget) \u2227 ItemEdit(target_item_name=Widget, input_item_price=(25.0, ==), form_mode=Edit, is_form_valid=True)",
+    "preconditions": [
+      {
+        "predicate": "CurrentScreen",
+        "args": {
+          "active_screen": {
+            "value": "ItemEdit",
+            "cmp_op": null,
+            "type": "Enum"
+          }
+        }
+      },
+      {
+        "predicate": "SelectedItem",
+        "args": {
+          "selected_item_name": {
+            "value": "Widget",
+            "cmp_op": null,
+            "type": "Enum"
+          }
+        }
+      },
+      {
+        "predicate": "ItemEdit",
+        "args": {
+          "target_item_name": {
+            "value": "Widget",
+            "cmp_op": null,
+            "type": "Enum"
+          },
+          "input_item_price": {
+            "value": "25.0",
+            "cmp_op": "Equal",
+            "type": "Number"
+          },
+          "input_item_quantity": {
+            "value": "*",
+            "cmp_op": null,
+            "type": "Number"
+          },
+          "form_mode": {
+            "value": "Edit",
+            "cmp_op": null,
+            "type": "Enum"
+          },
+          "is_form_valid": {
+            "value": "True",
+            "cmp_op": null,
+            "type": "Boolean"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "action_name": "Done",
+    "action_args": {},
+    "action_str": "Done()",
+    "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Widget, is_confirmed=True)",
+    "preconditions": [
+      {
+        "predicate": "SaveChanges",
+        "args": {}
+      },
+      {
+        "predicate": "InventoryAction",
+        "args": {
+          "action_type": {
+            "value": "UpdateItem",
+            "cmp_op": null,
+            "type": "Enum"
+          },
+          "target_item_name": {
+            "value": "Widget",
+            "cmp_op": null,
+            "type": "Enum"
+          },
+          "is_confirmed": {
+            "value": "True",
+            "cmp_op": null,
+            "type": "Boolean"
+          }
+        }
+      }
+    ]
+  }
+]

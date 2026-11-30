@@ -1,0 +1,108 @@
+[
+  {
+    "index": 0,
+    "action_name": "SaveChanges",
+    "action_args": {},
+    "action_str": "SaveChanges()",
+    "formula_str": "CurrentScreen(active_screen=ItemEdit) \u2227 ItemInformation(item_name=Item A) \u2227 ItemFormInputs(input_item_price=25.00, form_mode=Edit) \u2227 FormValidationState(is_price_valid=True, save_button_enabled=True)",
+    "preconditions": [
+      {
+        "predicate": "CurrentScreen",
+        "args": {
+          "active_screen": {
+            "value": "ItemEdit",
+            "cmp_op": null
+          }
+        }
+      },
+      {
+        "predicate": "ItemInformation",
+        "args": {
+          "item_id": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "item_name": {
+            "value": "Item A",
+            "cmp_op": null
+          },
+          "item_price": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "item_quantity": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "formatted_price": {
+            "value": "*",
+            "cmp_op": null
+          }
+        }
+      },
+      {
+        "predicate": "ItemFormInputs",
+        "args": {
+          "input_item_name": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "input_item_price": {
+            "value": "25.00",
+            "cmp_op": null
+          },
+          "input_item_quantity": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "form_mode": {
+            "value": "Edit",
+            "cmp_op": null
+          }
+        }
+      },
+      {
+        "predicate": "FormValidationState",
+        "args": {
+          "is_name_valid": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "is_price_valid": {
+            "value": "True",
+            "cmp_op": null
+          },
+          "is_quantity_valid": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "is_entry_valid": {
+            "value": "*",
+            "cmp_op": null
+          },
+          "save_button_enabled": {
+            "value": "True",
+            "cmp_op": null
+          },
+          "required_fields_message_visible": {
+            "value": "*",
+            "cmp_op": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "action_name": "Done",
+    "action_args": {},
+    "action_str": "Done()",
+    "formula_str": "SaveChanges()",
+    "preconditions": [
+      {
+        "predicate": "SaveChanges",
+        "args": {}
+      }
+    ]
+  }
+]
