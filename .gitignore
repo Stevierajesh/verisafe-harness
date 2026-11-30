@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+# Redirected copy of VeriSafeAgent's embedding cache. The probes repoint
+# string_similarity.py here so its atexit hook cannot dirty a tracked file in
+# the VeriSafeAgent repo. Generated, never meaningful to version.
+src/replay_probe/.embedding_cache/
