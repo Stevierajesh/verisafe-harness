@@ -1,0 +1,4 @@
+Add a new inventory item with the name 'Widget', price of 0.00, and quantity of 50 units.
+    [0]: CurrentScreen(active_screen=ItemEntry) ∧ ItemFormInputs(input_item_name=Widget, input_item_price=0.00, input_item_quantity=50, form_mode=Create) ∧ FormValidationState(is_entry_valid=True, save_button_enabled=True) → AddNewItem()
+    [1]: AddNewItem() → Done()
+
