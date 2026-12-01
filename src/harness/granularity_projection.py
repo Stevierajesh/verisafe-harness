@@ -142,6 +142,15 @@ def _projection_event(state: InventoryState, contract: InstructionContract,
             fields = [(key, low if key == "input_item_price" and Decimal(str(value)) >= Decimal(low)
                       and Decimal(str(value)) <= Decimal(high) else value)
                       for key, value in fields]
+        elif transform == "price_band_stock_positive":
+            if pred == "ItemEdit":
+                fields = [(key, "10.00" if key == "input_item_price"
+                           and Decimal("10.00") <= Decimal(str(value)) <= Decimal("19.99")
+                           else (int(value > 0) if key == "input_item_quantity" else value))
+                          for key, value in fields]
+            elif pred == "InventoryItem":
+                fields = [(key, int(value > 0) if key == "item_quantity" else value)
+                          for key, value in fields]
         elif transform == "drop_pending_price" and pred == "ItemEdit":
             fields = [(key, value) for key, value in fields if key != "input_item_price"]
         elif transform == "drop_selected_identity" and pred == "SelectedItem":
@@ -164,6 +173,7 @@ PROJECTIONS = {
     "identity_presence": {"events": ("openItem", "selected", "commit"), "transform": "identity_presence"},
     "price_band_10_19_99": {"events": ("openItem", "selected", "openEdit", "commit"), "transform": "price_band:10.00:19.99"},
     "price_band_10_19_99_with_duplicate_exact": {"events": ("openItem", "selected", "openEdit", "commit"), "transform": "price_band:10.00:19.99", "duplicate_exact_pending_price": True},
+    "price_band_stock_positive": {"events": ("openItem", "selected", "openEdit", "commit"), "transform": "price_band_stock_positive"},
     "drop_pending_price": {"events": ("openItem", "selected", "openEdit", "commit"), "transform": "drop_pending_price"},
     "drop_selected_identity": {"events": ("openItem", "selected", "commit"), "transform": "drop_selected_identity"},
     "irrelevant_price_coarse": {"events": ("openItem", "selected", "commit"), "transform": "irrelevant_coarse"},
@@ -217,9 +227,12 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
         "delete": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "InventoryItem": {"item_name": "Enum", "item_price": "Number", "item_quantity": "Number"}, "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}},
         "update_item": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "ItemEdit": {"target_item_name": "Enum", "input_item_price": "Number", "input_item_quantity": "Number", "form_mode": "Enum", "is_form_valid": "Boolean"}, "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}},
     }
-    expected = expected_by_operation[contract.operation]
+    expected = {name: dict(fields)
+                for name, fields in expected_by_operation[contract.operation].items()}
     if spec["transform"] == "identity_presence":
         expected = {**expected, **COARSE_PREDICATE_FIELDS}
+    if spec.get("duplicate_exact_pending_price"):
+        expected["SyntheticExactPrice"] = {"input_item_price": "Number"}
     emitted_for_event = {
         "openItem": {"CurrentScreen", "SelectedItem", "InventoryItem"},
         "selected": {"CurrentScreen", "SelectedItem"},
@@ -232,6 +245,8 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
             emitted.add("PendingEditSummary")
     else:
         emitted = set().union(*(emitted_for_event[event] for event in spec["events"])) & set(expected)
+        if spec.get("duplicate_exact_pending_price"):
+            emitted.add("SyntheticExactPrice")
     for predicate in sorted(emitted):
         fields = expected[predicate]
         if predicate not in predicate_json:

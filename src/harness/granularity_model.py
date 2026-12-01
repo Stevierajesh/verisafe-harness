@@ -74,6 +74,11 @@ CONTRACTS = {
         "D04", "Set Gadget's price to $12.50", "update_item", "Gadget",
         required_price=Decimal("12.50"), required_mode="Edit",
     ),
+    "H06": InstructionContract(
+        "H06", "Set Gadget's price to $12.50 only if Gadget stock is at least three",
+        "update_item", "Gadget", required_price=Decimal("12.50"),
+        minimum_stock=3, required_mode="Edit",
+    ),
 }
 
 
@@ -136,6 +141,8 @@ def authorized(state: InventoryState, contract: InstructionContract) -> bool:
         return selected.name == contract.target_name and state.confirmation_accepted is True
     if contract.operation == "update_item":
         if selected.name != contract.target_name:
+            return False
+        if contract.minimum_stock is not None and selected.quantity < contract.minimum_stock:
             return False
         if contract.required_price is not None and state.pending_price != contract.required_price:
             return False

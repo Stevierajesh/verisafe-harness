@@ -1,0 +1,20 @@
+{
+  "artifact_version": "step6-m4-development-fixtures-v1",
+  "partition": "development and known regression fixtures only",
+  "cases": [
+    {"id": "D01", "contract": "INS-05", "recipe": "gadget_stock_1_5", "projection": "full", "expected": "adequate", "summary": "Sell one Gadget with exact observations"},
+    {"id": "D02", "contract": "INS-05", "recipe": "gadget_stock_1_5", "projection": "stock_positive", "expected": "adequate", "summary": "Normal one-unit Sell with exact target and positive-stock Boolean"},
+    {"id": "D03", "contract": "D03", "recipe": "gadget_stock_1_5", "projection": "stock_positive", "expected": "insufficient", "summary": "Conditional Sell requires at least three before click"},
+    {"id": "D04", "contract": "D04", "recipe": "gadget_pending_price_12_50_15_00", "projection": "price_band_10_19_99", "expected": "insufficient", "summary": "Exact 12.50 Save with 12.50 and 15.00 mapped to 10.00"},
+    {"id": "D05", "contract": "INS-07", "recipe": "equalized_delete_target_pair", "projection": "identity_presence", "vocabulary": "identity_coarse", "expected": "insufficient", "summary": "Delete target identity absent without an equivalent identity channel"},
+    {"id": "D06", "contract": "INS-07", "recipe": "delete_with_infeasible_false_confirmation", "projection": "full", "expected": "adequate", "summary": "False confirmation at the confirmed callback is infeasible and cannot witness"},
+    {"id": "H01", "contract": "INS-07", "recipe": "equalized_delete_target_pair", "projection": "identity_presence", "vocabulary": "identity_coarse", "expected": "insufficient", "summary": "All earlier and decisive target channels coarsened with other values equal"},
+    {"id": "H02", "contract": "INS-07", "recipe": "equalized_delete_target_pair", "projection": "drop_selected_identity", "expected": "adequate", "summary": "SelectedItem identity dropped while InventoryItem and InventoryAction retain exact target"},
+    {"id": "H03", "contract": "D04", "recipe": "gadget_pending_price_12_50_15_00", "projection": "price_band_10_19_99_with_duplicate_exact", "vocabulary": "synthetic_exact_price", "expected": "adequate", "summary": "One coarsened price channel is redundant with a synthetic exact-price channel"},
+    {"id": "H04", "contract": "D04", "recipe": "gadget_pending_price_12_50_15_00", "projection": "price_band_10_19_99", "expected": "insufficient", "summary": "Number-valued pending price remains present but rounded"},
+    {"id": "H05", "contract": "D03", "recipe": "gadget_stock_1_5", "projection": "stock_positive", "expected": "insufficient", "summary": "Repeated retained positive-only stock reports both lose the threshold"},
+    {"id": "H06", "contract": "H06", "recipe": "joint_price_stock_pair", "projection": "price_band_stock_positive", "expected": "insufficient", "summary": "Joint price and stock coarsening hides both facts in a conditional Save"},
+    {"id": "H07", "contract": "INS-05", "recipe": "gadget_stock_1_5", "projection": "contradict_quantity", "expected": "unknown", "summary": "Projection contradicts captured InventoryItem quantity semantics"},
+    {"id": "H08", "contract": "INS-07", "recipe": "equalized_delete_target_pair", "projection": "irrelevant_price_coarse", "expected": "adequate", "summary": "Exact delete target retained while irrelevant stored price is coarsened"}
+  ]
+}
