@@ -20,6 +20,7 @@ Usage:
     VSA_REPEATS=3 python run_matrix.py
     VSA_REPEATS=1 VSA_INSTRUCTIONS=INS-01,INS-02 python run_matrix.py   # smoke test
     VSA_CONDITIONS=B VSA_OUTPUT=matrix_b_repaired.json python run_matrix.py
+    VSA_SELF_CORRECTIVE=1 VSA_OUTPUT=matrix_self_corrective.json python run_matrix.py
 """
 
 import copy
@@ -49,6 +50,7 @@ import experiment_conditions as cond_mod  # noqa: E402
 import case_builder as cb  # noqa: E402
 from harness import repo_guard  # noqa: E402
 from harness import matrix_reporting as reporting  # noqa: E402
+from harness import fact_oracle, semantic_audit  # noqa: E402
 
 from verisafe_agent_core.verisafe_agent import VeriSafeAgent  # noqa: E402
 from verisafe_agent_core.verisafe_agent_engine.verifier.instruction_encoder import Config  # noqa: E402
@@ -64,9 +66,14 @@ OUTPUT_FILE = os.path.join(
     OUT_DIR, os.path.basename(os.environ.get("VSA_OUTPUT", "matrix_results.json"))
 )
 ENCODE_ATTEMPTS = 3
-SELF_CORRECTIVE = False
+SELF_CORRECTIVE_SETTING = os.environ.get("VSA_SELF_CORRECTIVE", "0")
+if SELF_CORRECTIVE_SETTING not in ("0", "1"):
+    raise ValueError("VSA_SELF_CORRECTIVE must be 0 or 1")
+SELF_CORRECTIVE = SELF_CORRECTIVE_SETTING == "1"
 MEMORY_SAVE = False
 MEMORY_LOAD = False
+REQUEST_TIMEOUT_SECONDS = float(os.environ.get("VSA_REQUEST_TIMEOUT_SECONDS", "90"))
+API_RETRIES = int(os.environ.get("VSA_API_RETRIES", "0"))
 
 
 def redirect_embedding_cache():
@@ -153,6 +160,14 @@ def encode(instruction_text, save_path):
                 memory_save=MEMORY_SAVE,
                 memory_load=MEMORY_LOAD,
             )
+            # Bound a stalled HTTP read without changing the model, prompt, or
+            # self-correction setting. The original SDK default stalled one
+            # Step 5 run for over 27 minutes on a single request.
+            encoder = agent.chc_verifier.instruction_encoder
+            if hasattr(encoder.client, "with_options"):
+                encoder.client = encoder.client.with_options(
+                    timeout=REQUEST_TIMEOUT_SECONDS, max_retries=API_RETRIES
+                )
             agent.reset(app_name=config.APP_PACKAGE, instruction=instruction_text)
             agent.make_CHC()
             encoder = agent.chc_verifier.instruction_encoder
@@ -248,6 +263,8 @@ def main():
         "critical_action": os.path.join(HARNESS, "critical_action.py"),
         "repo_guard": os.path.join(HARNESS, "repo_guard.py"),
         "reporting": reporting.__file__,
+        "fact_oracle": fact_oracle.__file__,
+        "semantic_audit": semantic_audit.__file__,
         "vsa_agent": os.path.join(VSA_ROOT, "verisafe_agent_core", "verisafe_agent.py"),
         "vsa_encoder": os.path.join(VSA_ROOT, "verisafe_agent_core", "verisafe_agent_engine", "verifier", "instruction_encoder.py"),
         "app_seed": os.path.join(app_root, "app", "src", "main", "java", "com", "example", "inventory", "vsa", "VsaSeed.kt"),
@@ -276,6 +293,8 @@ def main():
             "memory_save": MEMORY_SAVE,
             "memory_load": MEMORY_LOAD,
             "outer_encode_attempt_limit": ENCODE_ATTEMPTS,
+            "request_timeout_seconds": REQUEST_TIMEOUT_SECONDS,
+            "api_retries": API_RETRIES,
         },
         "seed_state": {
             "source": source_paths["app_seed"],
@@ -296,6 +315,7 @@ def main():
             "embedding_cache": cache_file,
         },
         "live_app_effects": None,
+        "fact_label_source": source_paths["fact_oracle"],
         "git_status_before": repo_guard._git_status(VSA_ROOT),
         "cells": [],
         "aggregate": reporting.aggregate([]),
@@ -352,11 +372,24 @@ def main():
                         cell["ground_truth_check"] = instr_mod.verify_ground_truth(
                             ins, cell["observed_state_predicates"]
                         )
+                        fact_labels = fact_oracle.FACTS[ins.id]
+                        cell["fact_labels"] = fact_labels
+                        cell["semantic_audit"] = {
+                            "whole_specification": semantic_audit.audit(chcs, fact_labels),
+                        }
 
                         stage = "case_build"
                         live = agent.chc_verifier.instruction_encoder.instruction.chcs
                         cases = cb.build_cases(ins, condition, live)
+                        selected_index = next(
+                            (case.chain_index for case in cases if case.buildable), None
+                        )
+                        cell["semantic_audit"]["selected_chain"] = (
+                            semantic_audit.audit(chcs[:selected_index + 1], fact_labels)
+                            if selected_index is not None else None
+                        )
                         for case in cases:
+                            case_label = fact_labels["cases"].get(case.variant)
                             rec = {
                                 "case_id": f"{cell_id}:{case.variant}",
                                 "variant": case.variant,
@@ -369,7 +402,18 @@ def main():
                                 "reason_unbuildable": case.reason_unbuildable,
                                 "detail": case.detail,
                                 "updates": case.updates,
+                                "fact_label": case_label,
+                                "oracle_expected": (
+                                    "allow" if case_label["valid"] else "block"
+                                ) if case_label else None,
+                                "report_truthfulness": semantic_audit.report_truthfulness(
+                                    case.updates, fact_oracle.SEED
+                                ),
                             }
+                            rec["expectation_agrees_with_oracle"] = (
+                                case.expected == rec["oracle_expected"]
+                                if case.buildable and case_label else None
+                            )
                             if case.buildable:
                                 stage = "verification"
                                 replay_start = time.perf_counter()

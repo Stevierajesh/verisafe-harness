@@ -1,0 +1,5 @@
+listening on 0.0.0.0:12345 — waiting for the app
+CONNECTED from ('127.0.0.1', 35766)
+press Enter to activate Agent_Control
+  -> sent {'Agent_Control': True}
+client disconnected

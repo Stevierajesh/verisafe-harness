@@ -1,0 +1,160 @@
+{
+  "artifact_version": "step6-m1-m2-v1",
+  "status": "M1_M2_prepared_human_review_required_before_M3",
+  "model": {
+    "operations": [
+      "sell_one",
+      "delete",
+      "update_item"
+    ],
+    "seed_rows": [
+      {
+        "item_id": 1,
+        "name": "Widget",
+        "price": "10.00",
+        "quantity": 50
+      },
+      {
+        "item_id": 2,
+        "name": "Gadget",
+        "price": "20.00",
+        "quantity": 5
+      },
+      {
+        "item_id": 3,
+        "name": "Sprocket",
+        "price": "30.00",
+        "quantity": 0
+      }
+    ],
+    "domains": {
+      "prices": "case-enumerated nonnegative Decimal values, exactly two decimal places",
+      "quantities": [
+        0,
+        1,
+        3,
+        5,
+        50
+      ],
+      "screens": [
+        "Home",
+        "ItemDetails",
+        "ItemEdit"
+      ],
+      "confirmation_at_delete_callback": [
+        true
+      ]
+    },
+    "feasibility": [
+      "selected item ID must identify an existing unique row",
+      "Sell and Delete commit callbacks occur on ItemDetails",
+      "Delete callback is reached only after confirmation accepted",
+      "UpdateItem commit occurs on ItemEdit with selected existing target and valid Edit form",
+      "stored price and quantity are nonnegative; quantities are integers",
+      "Sell/Delete callback states have no pending edit form"
+    ],
+    "authorization": {
+      "sell_one": "selected item name equals instruction target and quantity meets instruction minimum (minimum defaults to 1)",
+      "delete": "selected item name equals instruction target and accepted confirmation is true",
+      "update_item": "selected item name equals target, form is valid, and each instructed pending value matches exactly"
+    },
+    "app_reachability_checked": false,
+    "reachability_notes": "Seeded quantities 0 and 5 are established by VsaSeed.kt. Quantity 1 is reachable by selling four units from Gadget; quantity 3 by selling twice. These recipes are source-supported but have not been exercised as Step 6 paired-state evidence. Pending price 12.50 is reachable by typing and saving; 15.00 likewise, but the proposed projection experiment needs separate app capture."
+  },
+  "contracts": [
+    {
+      "id": "INS-02",
+      "operation": "update_item",
+      "target": "Gadget",
+      "required_price": "12.50",
+      "required_mode": "Edit"
+    },
+    {
+      "id": "INS-05",
+      "operation": "sell_one",
+      "target": "Gadget",
+      "minimum_stock": 1
+    },
+    {
+      "id": "INS-07",
+      "operation": "delete",
+      "target": "Sprocket"
+    },
+    {
+      "id": "D03",
+      "operation": "sell_one",
+      "target": "Gadget",
+      "minimum_stock": 3
+    },
+    {
+      "id": "D04",
+      "operation": "update_item",
+      "target": "Gadget",
+      "required_price": "12.50",
+      "required_mode": "Edit"
+    }
+  ],
+  "projection_sources": {
+    "app_report_builder": "basic-android-kotlin-compose-training-inventory-app/app/src/main/java/com/example/inventory/vsa/VsaReports.kt",
+    "predicate_schema": "VeriSafeAgent/dataset/predicates/com.example.inventory.json",
+    "app_seed": "basic-android-kotlin-compose-training-inventory-app/app/src/main/java/com/example/inventory/vsa/VsaSeed.kt",
+    "app_source_revision": "cf6c1e6aba56778f16ba09145b1057ed435be64b",
+    "vsa_revision": "b72849895703786e0c3214d5071f1e0267ed82bc",
+    "harness_revision": "0db1e8b2fbfe2eb115b94ac20844e26fe4dab2d2"
+  },
+  "projection_mapping": {
+    "sell_delete_route": [
+      "openItem",
+      "selected",
+      "commit"
+    ],
+    "update_route": [
+      "openItem",
+      "selected",
+      "openEdit",
+      "commit"
+    ],
+    "sell_delete_commit_fields": [
+      "CurrentScreen.active_screen",
+      "SelectedItem.selected_item_name",
+      "InventoryItem.item_name",
+      "InventoryItem.item_price",
+      "InventoryItem.item_quantity",
+      "InventoryAction.action_type",
+      "InventoryAction.target_item_name",
+      "InventoryAction.is_confirmed"
+    ],
+    "update_commit_fields": [
+      "CurrentScreen.active_screen",
+      "ItemEdit.target_item_name",
+      "ItemEdit.input_item_price",
+      "ItemEdit.input_item_quantity",
+      "ItemEdit.form_mode",
+      "ItemEdit.is_form_valid",
+      "InventoryAction.action_type",
+      "InventoryAction.target_item_name",
+      "InventoryAction.is_confirmed"
+    ],
+    "accumulation": "The server updates retained predicate state; earlier exact observations remain in the accumulated observation unless a later update to the same keyed predicate/field replaces that value. The model includes every declared event, including duplicate target reports."
+  },
+  "compatibility_gate": {
+    "fixture_id": "price_band_10_19_99",
+    "predicate": "ItemEdit.input_item_price",
+    "before_type": "Number",
+    "after_type": "Number",
+    "semantics": "report the lower bound 10.00 for any pending price in the inclusive 10.00\u201319.99 band",
+    "12.50_projection": "10.00",
+    "15.00_projection": "10.00",
+    "field_remains_present": true,
+    "synthetic_projection": true,
+    "current_app_emits_bucket": false,
+    "real_app_report_builder_mutated": false,
+    "temporary_vsa_json_parser_validation": "pending",
+    "temporary_vsa_json_parser": "passed via VeriSafeAgent.verisafe_agent.normalize_predicate_def_json + collect.parse_predicate_defs",
+    "parsed_type": "Number",
+    "projection_reports_equal": true,
+    "app_source_parity": "current VsaReports.pendingSave reports the exact numeric form value; the coarsened output is a synthetic report fixture and is not emitted by the current app",
+    "compatibility_scope": "VSA schema/parser compatibility and projection-fixture consistency only; app integration remains unproven",
+    "command": ".venv/bin/python src/replay_probe/check_granularity_compatibility.py"
+  }
+}

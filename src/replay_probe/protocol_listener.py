@@ -15,6 +15,7 @@ Usage:
 import argparse
 import json
 import socket
+import sys
 import threading
 import time
 
@@ -45,6 +46,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true",
                     help="send Action_Verified=true after the first update")
+    ap.add_argument("--manual-control", action="store_true",
+                    help="send Agent_Control=true when Enter is pressed")
     args = ap.parse_args()
 
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -58,8 +61,15 @@ def main():
 
     # The app only reports state once the agent claims control, so this flag
     # is what moves VsaGuard out of its pass-through branch.
-    time.sleep(0.3)
-    send(conn, {"Agent_Control": True})
+    if args.manual_control:
+        def activate():
+            print("press Enter to activate Agent_Control", flush=True)
+            if sys.stdin.readline():
+                send(conn, {"Agent_Control": True})
+        threading.Thread(target=activate, daemon=True).start()
+    else:
+        time.sleep(0.3)
+        send(conn, {"Agent_Control": True})
 
     count = 0
     while True:
@@ -72,7 +82,7 @@ def main():
             msg = json.loads(line)
             print(f"\n[{count}] type={msg.get('type')} app={msg.get('appName')}", flush=True)
             for upd in msg.get("updates", []):
-                name = upd.pop("stateName", "?")
+                name = upd.pop("Predicate", upd.pop("stateName", "?"))
                 print(f"      {name}: {upd}", flush=True)
             if args.verify and count == 1:
                 send(conn, {"Action_Verified": True})

@@ -1,0 +1,72 @@
+import json
+import sys
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src" / "harness"))
+from granularity_model import CONTRACTS, InventoryState, SEED_ROWS, StoredRow, delete_state, state_for_seed, update_state
+from granularity_projection import accumulated_observation, validate_vocabulary
+
+
+class GranularityProjectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.vocab = json.loads(Path(
+            "/home/stevie/Desktop/theFuture/human-computer-interaction/VeriSafeAgent/"
+            "dataset/predicates/com.example.inventory.json"
+        ).read_text())
+
+    def test_exact_and_band_projection_for_pending_price(self):
+        a = update_state("Gadget", Decimal("12.50"))
+        b = update_state("Gadget", Decimal("15.00"))
+        exact_a, _ = accumulated_observation(a, CONTRACTS["D04"], "full")
+        exact_b, _ = accumulated_observation(b, CONTRACTS["D04"], "full")
+        band_a, _ = accumulated_observation(a, CONTRACTS["D04"], "price_band_10_19_99")
+        band_b, _ = accumulated_observation(b, CONTRACTS["D04"], "price_band_10_19_99")
+        self.assertNotEqual(exact_a, exact_b)
+        self.assertEqual(band_a, band_b)
+        self.assertTrue(any("input_item_price" in repr(event) for event in band_a))
+
+    def test_positive_stock_merges_one_and_five_but_not_zero(self):
+        contract = CONTRACTS["INS-05"]
+        one = accumulated_observation(state_for_seed("Gadget", quantity=1), contract, "stock_positive")[0]
+        five = accumulated_observation(state_for_seed("Gadget", quantity=5), contract, "stock_positive")[0]
+        zero = accumulated_observation(state_for_seed("Gadget", quantity=0), contract, "stock_positive")[0]
+        self.assertEqual(one, five)
+        self.assertNotEqual(zero, one)
+
+    def test_redundant_exact_price_channel_restores_separation(self):
+        a = update_state("Gadget", Decimal("12.50"))
+        b = update_state("Gadget", Decimal("15.00"))
+        contract = CONTRACTS["D04"]
+        x = accumulated_observation(a, contract, "price_band_10_19_99_with_duplicate_exact")[0]
+        y = accumulated_observation(b, contract, "price_band_10_19_99_with_duplicate_exact")[0]
+        self.assertNotEqual(x, y)
+
+    def test_identity_coarsening_includes_prior_reports(self):
+        a = delete_state("Sprocket")
+        rows_b = tuple(StoredRow(r.item_id, r.name,
+                                 Decimal("30.00") if r.name == "Widget" else r.price,
+                                 0 if r.name == "Widget" else r.quantity)
+                       for r in SEED_ROWS)
+        b = InventoryState(1, rows_b, confirmation_accepted=True)
+        contract = CONTRACTS["INS-07"]
+        exact_a = accumulated_observation(a, contract, "full")[0]
+        exact_b = accumulated_observation(b, contract, "full")[0]
+        coarse_a = accumulated_observation(a, contract, "identity_presence")[0]
+        coarse_b = accumulated_observation(b, contract, "identity_presence")[0]
+        self.assertNotEqual(exact_a, exact_b)
+        self.assertEqual(coarse_a, coarse_b)
+
+    def test_vocabulary_names_and_types_match_real_schema(self):
+        self.assertEqual(validate_vocabulary("price_band_10_19_99", self.vocab)["status"], "valid")
+        self.assertEqual(validate_vocabulary("unsupported", self.vocab)["status"], "unknown")
+        broken = json.loads(json.dumps(self.vocab))
+        broken["ItemEdit"]["variables"] = [v for v in broken["ItemEdit"]["variables"] if v["name"] != "input_item_price"]
+        self.assertEqual(validate_vocabulary("price_band_10_19_99", broken)["status"], "incompatible")
+
+
+if __name__ == "__main__":
+    unittest.main()
