@@ -9,7 +9,10 @@ sys.path.insert(0, str(ROOT / "src" / "harness"))
 sys.path.insert(0, str(ROOT / "src"))
 import config
 from granularity_model import CONTRACTS, InventoryState, SEED_ROWS, StoredRow, delete_state, state_for_seed, update_state
-from granularity_projection import accumulated_observation, validate_vocabulary
+from granularity_projection import (
+    accumulated_observation, identity_coarse_vocabulary,
+    numeric_projection_errors, validate_vocabulary,
+)
 
 
 class GranularityProjectionTests(unittest.TestCase):
@@ -60,6 +63,25 @@ class GranularityProjectionTests(unittest.TestCase):
         coarse_b = accumulated_observation(b, contract, "identity_presence")[0]
         self.assertNotEqual(exact_a, exact_b)
         self.assertEqual(coarse_a, coarse_b)
+        self.assertIn(("SelectedItemSummary",), [entry[0] for entry in coarse_a])
+        self.assertIn(("InventoryActionSummary",), [entry[0] for entry in coarse_a])
+        self.assertNotIn(("Widget",), [entry[0] for entry in coarse_a])
+
+    def test_identity_projection_uses_defined_semantic_summary_predicates(self):
+        coarse_schema = identity_coarse_vocabulary(self.vocab)
+        self.assertEqual(
+            validate_vocabulary("identity_presence", coarse_schema, CONTRACTS["INS-07"])["status"],
+            "valid",
+        )
+
+    def test_numeric_projection_outputs_remain_numeric(self):
+        state = update_state("Gadget", Decimal("15.00"), pending_quantity=5)
+        for projection in ("price_band_10_19_99", "full", "irrelevant_price_coarse"):
+            observation, _ = accumulated_observation(state, CONTRACTS["D04"], projection)
+            self.assertEqual(numeric_projection_errors(observation), [])
+        from granularity_model import state_for_seed
+        observation, _ = accumulated_observation(state_for_seed("Gadget"), CONTRACTS["INS-05"], "irrelevant_price_coarse")
+        self.assertEqual(numeric_projection_errors(observation), [])
 
     def test_vocabulary_names_and_types_match_real_schema(self):
         self.assertEqual(validate_vocabulary("price_band_10_19_99", self.vocab, CONTRACTS["D04"])["status"], "valid")

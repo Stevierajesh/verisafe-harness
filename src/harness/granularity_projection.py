@@ -29,6 +29,25 @@ PREDICATE_FIELDS = {
     },
 }
 
+# Semantically valid identity-coarsened observations. They say that an item
+# exists/was selected and expose its non-identity facts without falsely
+# claiming that every item is named Widget.
+COARSE_PREDICATE_FIELDS = {
+    "SelectedItemSummary": {
+        "selection_exists": "Boolean", "item_price": "Number",
+        "item_quantity": "Number",
+    },
+    "PendingEditSummary": {
+        "target_exists": "Boolean", "input_item_price": "Number",
+        "input_item_quantity": "Number", "form_mode": "Enum",
+        "is_form_valid": "Boolean",
+    },
+    "InventoryActionSummary": {
+        "action_type": "Enum", "target_exists": "Boolean",
+        "is_confirmed": "Boolean",
+    },
+}
+
 
 def _canonical(value):
     if isinstance(value, Decimal):
@@ -96,12 +115,25 @@ def _projection_event(state: InventoryState, contract: InstructionContract,
     for update in updates:
         pred, *fields = update
         fields = list(fields)
-        if transform == "identity_presence" and pred in {"SelectedItem", "InventoryItem", "ItemEdit", "InventoryAction"}:
-            # Widget belongs to every current target Enum. This preserves
-            # schema validity while intentionally merging target identities.
-            fields = [(key, "Widget" if key in {
-                "selected_item_name", "item_name", "target_item_name"
-            } else value) for key, value in fields]
+        if transform == "identity_presence":
+            values = dict(fields)
+            if pred == "SelectedItem":
+                pred, fields = "SelectedItemSummary", [("selection_exists", True)]
+            elif pred == "InventoryItem":
+                pred, fields = "SelectedItemSummary", [
+                    ("selection_exists", True), ("item_price", values["item_price"]),
+                    ("item_quantity", values["item_quantity"]),
+                ]
+            elif pred == "ItemEdit":
+                pred, fields = "PendingEditSummary", [
+                    ("target_exists", True),
+                    *[(key, value) for key, value in fields if key != "target_item_name"],
+                ]
+            elif pred == "InventoryAction":
+                pred, fields = "InventoryActionSummary", [
+                    ("action_type", values["action_type"]), ("target_exists", True),
+                    ("is_confirmed", values["is_confirmed"]),
+                ]
         elif transform == "stock_positive" and pred == "InventoryItem":
             fields = [(key, int(value > 0) if key == "item_quantity" else value)
                       for key, value in fields]
@@ -115,7 +147,8 @@ def _projection_event(state: InventoryState, contract: InstructionContract,
         elif transform == "drop_selected_identity" and pred == "SelectedItem":
             fields = [(key, value) for key, value in fields if key != "selected_item_name"]
         elif transform == "irrelevant_coarse" and pred == "InventoryItem":
-            fields = [(key, "any" if key == "item_price" else value) for key, value in fields]
+            fields = [(key, _canonical((Decimal(str(value)) // Decimal("10")) * Decimal("10"))
+                       if key == "item_price" else value) for key, value in fields]
         elif transform.startswith("contradict:") and pred == "InventoryItem":
             _, fact = transform.split(":", 1)
             fields = [(key, -1 if key == fact else value) for key, value in fields]
@@ -186,19 +219,19 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
     }
     expected = expected_by_operation[contract.operation]
     if spec["transform"] == "identity_presence":
-        for predicate, fields in expected.items():
-            for field, kind in fields.items():
-                if kind == "Enum" and field in {"selected_item_name", "item_name", "target_item_name"}:
-                    variable = next((v for v in predicate_json.get(predicate, {}).get("variables", []) if v["name"] == field), None)
-                    if variable and "Widget" not in variable.get("enum_values", []):
-                        findings.append(f"coarsened value Widget is outside {predicate}.{field} Enum")
+        expected = {**expected, **COARSE_PREDICATE_FIELDS}
     emitted_for_event = {
         "openItem": {"CurrentScreen", "SelectedItem", "InventoryItem"},
         "selected": {"CurrentScreen", "SelectedItem"},
         "openEdit": {"CurrentScreen", "SelectedItem"},
         "commit": set(expected),
     }
-    emitted = set().union(*(emitted_for_event[event] for event in spec["events"])) & set(expected)
+    if spec["transform"] == "identity_presence":
+        emitted = {"CurrentScreen", "SelectedItemSummary", "InventoryActionSummary"}
+        if contract.operation == "update_item":
+            emitted.add("PendingEditSummary")
+    else:
+        emitted = set().union(*(emitted_for_event[event] for event in spec["events"])) & set(expected)
     for predicate in sorted(emitted):
         fields = expected[predicate]
         if predicate not in predicate_json:
@@ -212,6 +245,54 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
                 findings.append(f"type mismatch {predicate}.{field}: {actual[field]} != {kind}")
     status = "valid" if not findings else "incompatible"
     return {"status": status, "findings": findings}
+
+
+def identity_coarse_vocabulary(predicate_json):
+    """Return a vocabulary with the explicit, semantically coarse predicates."""
+    transformed = json.loads(json.dumps(predicate_json))
+    for name, fields in COARSE_PREDICATE_FIELDS.items():
+        variables = []
+        for field, kind in fields.items():
+            variable = {"name": field, "type": kind}
+            if kind == "Enum":
+                variable["enum_values"] = ["Create", "UpdateItem", "Sell", "Delete", "Edit"]
+            variables.append(variable)
+        transformed[name] = {
+            "description": {
+                "SelectedItemSummary": "A selected inventory row exists, with stored values but no item identity.",
+                "PendingEditSummary": "A pending edit form targets some existing item; target identity is intentionally abstracted.",
+                "InventoryActionSummary": "An inventory operation has some target; target identity is intentionally abstracted.",
+            }[name],
+            "variables": variables,
+        }
+    return transformed
+
+
+def numeric_projection_errors(observation, predicate_types=None):
+    """Return errors where a projected Number field contains a nonnumber."""
+    predicate_types = predicate_types or {
+        **PREDICATE_FIELDS, **COARSE_PREDICATE_FIELDS,
+    }
+    errors = []
+
+    def visit(value):
+        if isinstance(value, tuple):
+            if (len(value) == 2 and isinstance(value[0], tuple)
+                    and value[0] and isinstance(value[0][0], str)
+                    and isinstance(value[1], tuple)):
+                predicate, fields = value[0][0], value[1]
+                schema = predicate_types.get(predicate, {})
+                for field, field_value in fields:
+                    if schema.get(field) == "Number":
+                        try:
+                            Decimal(str(field_value))
+                        except Exception:
+                            errors.append(f"{predicate}.{field} is nonnumeric: {field_value!r}")
+            for item in value:
+                visit(item)
+
+    visit(observation)
+    return errors
 
 
 def canonical_hash(value):

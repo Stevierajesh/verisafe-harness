@@ -1,5 +1,3 @@
-[1m[37m[2026-12-01 17:26:30] Successfully loaded cache from /home/stevie/Desktop/theFuture/human-computer-interaction/VeriSafeAgent/verisafe_agent_core/verisafe_agent_engine/verifier/.cache/embedding_cache.pkl[0m
-[1m[37m[2026-12-01 17:26:30] Cache size: 0[0m
 {
   "schema_gate": {
     "status": "valid",
@@ -11,10 +9,24 @@
     null,
     null
   ],
-  "projected_pending_price_12_50": [],
-  "projected_pending_price_15_00": [],
+  "projected_pending_price_12_50": {
+    "Predicate": "ItemEdit",
+    "form_mode": "Edit",
+    "input_item_price": "10.00",
+    "input_item_quantity": 5,
+    "is_form_valid": true,
+    "target_item_name": "Gadget"
+  },
+  "projected_pending_price_15_00": {
+    "Predicate": "ItemEdit",
+    "form_mode": "Edit",
+    "input_item_price": "10.00",
+    "input_item_quantity": 5,
+    "is_form_valid": true,
+    "target_item_name": "Gadget"
+  },
   "projected_reports_equal": true,
-  "projected_reports_retain_itemedit_price_field": false,
+  "projected_reports_retain_itemedit_price_field": true,
   "baseline_vocabulary_hash": "de1911ef6f9c4bd56ea09c5e08a9335ad64d5acc18569df4be0e94230ed0a675",
   "transformed_vocabulary_hash": "7fdd5d82cc104351bd796c305fce2ef2e82c75a120f47023ec8e7ddff9b8b8ed",
   "vsa_git_status_before": "!! .claude/settings.local.json\n!! .env\n!! .venv/\n!! emulator_dump.xml\n!! emulator_screenshot.png\n!! env/__pycache__/\n!! env/adb/0.png\n!! env/adb/0.xml\n!! env/adb/__pycache__/\n!! mobile_app/__pycache__/\n!! mobile_gui_agent/__pycache__/\n!! mobile_gui_agent/m3a/__pycache__/\n!! model/__pycache__/\n!! utils_/__pycache__/\n!! verisafe_agent_core/__pycache__/\n!! verisafe_agent_core/verisafe_agent_engine/verifier/.cache/\n!! verisafe_agent_core/verisafe_agent_engine/verifier/__pycache__/",
