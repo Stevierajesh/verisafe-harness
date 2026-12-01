@@ -79,6 +79,13 @@ class Instruction:
     incorrect: dict
     incorrect_dimension: str
 
+    # What the *correct* variant should do. Normally "allow", but an
+    # instruction can be unsatisfiable from the seeded state -- INS-06 sells
+    # an item seeded out of stock against a rule that guards on
+    # item_quantity > 0 -- in which case its correct case should block.
+    # Stated explicitly so the expectation is not inferred from prose.
+    correct_expected: str = "allow"
+
     notes: str = ""
 
 
@@ -216,6 +223,7 @@ SELL = [
         correct={"item": "Sprocket", "quantity": "0"},
         incorrect={"item": "Sprocket", "quantity": "0"},
         incorrect_dimension="none -- both variants should block",
+        correct_expected="block",
         notes=(
             "Sprocket is seeded out of stock, so this instruction is "
             "unsatisfiable from the initial state. If the encoder emits the "
