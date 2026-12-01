@@ -167,8 +167,9 @@ def state_for_seed(name: str, *, quantity: int | None = None,
     return InventoryState(target.item_id, rows)
 
 
-def update_state(name: str, pending_price: Decimal, pending_quantity: int | None = None) -> InventoryState:
-    base = state_for_seed(name)
+def update_state(name: str, pending_price: Decimal, pending_quantity: int | None = None,
+                 *, stored_quantity: int | None = None) -> InventoryState:
+    base = state_for_seed(name, quantity=stored_quantity)
     target = row_for_id(base, base.selected_item_id)
     assert target is not None
     return InventoryState(

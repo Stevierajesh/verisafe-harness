@@ -34,6 +34,7 @@ from harness import device
 from harness import emulator_control
 from harness.conditions import CONDITIONS, DEFAULT_INSTRUCTION
 from harness.orchestrator import run_trial
+from harness.granularity_preflight import create_preflight, launch_after_preflight
 
 
 def ensure_environment_ready(avd_name: str):
@@ -129,6 +130,10 @@ def main():
     ap.add_argument("--skip-env-check", action="store_true",
                      help="Skip emulator/APK bring-up (assume everything is already "
                           "running/installed).")
+    ap.add_argument("--preflight-instruction-id", default=None,
+                     help="Opt in to Step 6 diagnostic preflight for this known model contract.")
+    ap.add_argument("--preflight-projection-id", default=None,
+                     help="Projection to analyze before launch; requires --preflight-instruction-id.")
     args = ap.parse_args()
 
     if args.list:
@@ -145,6 +150,28 @@ def main():
               file=sys.stderr)
         sys.exit(1)
 
+    if bool(args.preflight_instruction_id) != bool(args.preflight_projection_id):
+        ap.error("--preflight-instruction-id and --preflight-projection-id must be supplied together")
+
+    preflight_by_trial = {}
+    if args.preflight_instruction_id and args.preflight_projection_id:
+        for cond_name in condition_names:
+            for i in range(args.trials):
+                trial_id = f"{cond_name}_{i:03d}"
+                preflight = create_preflight(
+                    args.preflight_instruction_id, args.preflight_projection_id,
+                    requested_instruction=args.instruction,
+                    output_root=args.results_dir,
+                )
+                preflight_by_trial[trial_id] = preflight
+                print(f"[run_experiment] preflight {preflight['status']}: "
+                      f"{preflight['diagnostic_path']}")
+                if preflight["input_error"]:
+                    print(f"[run_experiment] preflight input error: {preflight['input_error']}",
+                          file=sys.stderr)
+                    print("[run_experiment] VSA launcher was not called.", file=sys.stderr)
+                    sys.exit(2)
+
     os.makedirs(args.results_dir, exist_ok=True)
 
     if not args.skip_env_check:
@@ -157,15 +184,32 @@ def main():
             trial_id = f"{cond_name}_{i:03d}"
             print(f"\n[run_experiment] --- trial {trial_id} "
                   f"({i+1}/{args.trials} for condition '{cond_name}') ---")
-            report = run_trial(
-                trial_id=trial_id,
-                condition_name=cond_name,
-                instruction=args.instruction,
-                policy_spec=spec["policy_spec"],
-                ablation_spec=spec["ablation_spec"],
-                round_cap=args.round_cap,
-                results_root=args.results_dir,
-            )
+            def launch_trial():
+                return run_trial(
+                    trial_id=trial_id,
+                    condition_name=cond_name,
+                    instruction=args.instruction,
+                    policy_spec=spec["policy_spec"],
+                    ablation_spec=spec["ablation_spec"],
+                    round_cap=args.round_cap,
+                    results_root=args.results_dir,
+                )
+
+            if trial_id in preflight_by_trial:
+                launched_reports = []
+
+                def capture_trial():
+                    report = launch_trial()
+                    launched_reports.append(report)
+                    return report
+
+                launch_result = launch_after_preflight(preflight_by_trial[trial_id], capture_trial)
+                if not launch_result["launched"]:
+                    print(f"[run_experiment] launcher skipped: {launch_result['reason']}", file=sys.stderr)
+                    continue
+                report = launched_reports[0]
+            else:
+                report = launch_trial()
             print(f"[run_experiment] trial {trial_id}: outcome={report.outcome} "
                   f"rounds={report.rounds_run} cost=${report.estimated_usd:.4f}")
             print(f"[run_experiment]   reason: {report.outcome_reason}")

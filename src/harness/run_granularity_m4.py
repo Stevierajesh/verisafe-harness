@@ -55,7 +55,7 @@ def _render_report(result):
         "",
         f"- Expected labels matched: **{summary['expected_matches']}/{summary['case_count']}**",
         f"- Counterexamples emitted: **{summary['insufficient_witness_count']}**",
-        f"- Counterexamples independently revalidated: **{summary['independently_valid_witness_count']}/{summary['insufficient_witness_count']}**",
+        f"- Counterexamples revalidated by the separate reference-model validator: **{summary['reference_model_revalidated_witness_count']}/{summary['insufficient_witness_count']}**",
         f"- Adequate coarse cases: **{summary['adequate_coarse_case_count']}**",
         f"- Adequate coarse cases incorrectly flagged insufficient: **{summary['adequate_coarse_false_alarm_count']}**",
         "",
@@ -85,9 +85,9 @@ def _render_report(result):
         independent = row["counterexample_revalidation"]
         lines.extend([
             f"### {row['case_id']}", "",
-            f"Independent validation: **{'valid' if independent['valid'] else 'INVALID'}** — {independent['reason']}.",
+            f"Separate reference-model validation: **{'valid' if independent['valid'] else 'INVALID'}** — {independent['reason']}.",
             f"State 1: `{_state_facts(witness['state_1'])}`; state 2: `{_state_facts(witness['state_2'])}`.",
-            f"Independent oracle labels: `{row['counterexample_labels_recomputed']}`; retained observations equal: `true`.",
+            f"Recomputed authorization labels: `{row['counterexample_labels_recomputed']}`; retained observations equal: `true`.",
             f"Differing raw facts: `{', '.join(witness['differing_facts'])}`.",
             f"Projection route: `{row['projection_events']}`; InventoryItem report updates: `{row['inventory_item_report_updates']}`.",
             f"Identical retained observations: `{_format_observation(witness['observation_1'])}`.",
@@ -127,7 +127,7 @@ def main():
     REPORT_PATH.write_text(_render_report(results))
     summary = results["summary"]
     print(f"M4 fixtures: {summary['expected_matches']}/{summary['case_count']} expected labels matched")
-    print(f"Counterexamples independently validated: {summary['independently_valid_witness_count']}/{summary['insufficient_witness_count']}")
+    print(f"Counterexamples revalidated by separate reference-model validator: {summary['reference_model_revalidated_witness_count']}/{summary['insufficient_witness_count']}")
     print(f"Adequate coarse false alarms: {summary['adequate_coarse_false_alarm_count']}")
     print(f"Results: {JSON_PATH}")
     if not summary["all_expected_results_match"]:

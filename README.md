@@ -305,6 +305,39 @@ run by `check_clean_before_batch()` and fixed with `git checkout --`.
 the harness process is killed with `-9`, check `git status` in
 `VeriSafeAgent` before trusting the next run.
 
+## Step 6 diagnostic preflight (M5)
+
+The original harness path is unchanged unless both preflight options are
+provided. For an opted-in run, the deterministic finite-model analysis and its
+diagnostic are written before the trial launcher starts:
+
+```bash
+python3 src/run_experiment.py \
+  --condition control --trials 1 \
+  --instruction "Sell one Gadget" \
+  --preflight-instruction-id INS-05 \
+  --preflight-projection-id stock_positive
+```
+
+Reports are written under
+`results/step6_granularity/<run_id>/diagnostic.json`. They include source and
+predicate hashes/revisions, model scope and result, state-domain hash,
+feasible/class counts, timing, and explicit zero API usage. The preflight is
+diagnostic only: an analyzer result of `insufficient` or `unknown` does not
+block or change a valid VSA trial. An unknown instruction ID, mismatched
+instruction text, or unsupported projection is an input error; the JSON
+report is saved and the VSA launcher is not called. This prevents a mismatched
+task, missing contract, or unimplemented projection from being presented as
+a meaningful analysis.
+
+The no-API integration tests use a stub launcher to verify that the report
+exists before launch, that insufficient and analyzer-unknown reports remain
+non-enforcing, and that invalid inputs do not launch. Run them with:
+
+```bash
+python3 -m unittest tests.test_granularity_preflight -v
+```
+
 ## Known confounds and how they're handled
 
 - **Agent memory / `driven_experience`.** `simulator.py` hardcodes

@@ -24,13 +24,14 @@ test_witness_must_belong_to_case_domain_and_match_identifiers (tests.test_granul
 test_adequate_coarse_projections_are_not_flagged (tests.test_granularity_m4.GranularityM4FixtureTests.test_adequate_coarse_projections_are_not_flagged) ... ok
 test_all_d_and_h_labels_match_frozen_development_manifest (tests.test_granularity_m4.GranularityM4FixtureTests.test_all_d_and_h_labels_match_frozen_development_manifest) ... ok
 test_development_runner_never_reads_independent_evaluation_set (tests.test_granularity_m4.GranularityM4FixtureTests.test_development_runner_never_reads_independent_evaluation_set) ... ok
-test_every_counterexample_is_independently_recomputed (tests.test_granularity_m4.GranularityM4FixtureTests.test_every_counterexample_is_independently_recomputed) ... ok
+test_every_counterexample_is_recomputed_by_separate_reference_model_validator (tests.test_granularity_m4.GranularityM4FixtureTests.test_every_counterexample_is_recomputed_by_separate_reference_model_validator) ... ok
 test_h05_retains_two_positive_only_inventory_report_updates (tests.test_granularity_m4.GranularityM4FixtureTests.test_h05_retains_two_positive_only_inventory_report_updates) ... ok
+test_h06_stock_and_price_conditions_each_independently_change_authorization (tests.test_granularity_m4.GranularityM4FixtureTests.test_h06_stock_and_price_conditions_each_independently_change_authorization) ... ok
 test_h07_contradiction_remains_unknown (tests.test_granularity_m4.GranularityM4FixtureTests.test_h07_contradiction_remains_unknown) ... ok
 test_infeasible_confirmation_trap_is_excluded_from_d06 (tests.test_granularity_m4.GranularityM4FixtureTests.test_infeasible_confirmation_trap_is_excluded_from_d06) ... ok
 test_joint_price_and_stock_coarsening_has_two_fact_witness (tests.test_granularity_m4.GranularityM4FixtureTests.test_joint_price_and_stock_coarsening_has_two_fact_witness) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 0.043s
+Ran 32 tests in 0.041s
 
 OK

@@ -1,10 +1,12 @@
 import sys
 import unittest
 from pathlib import Path
+from decimal import Decimal
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "harness"))
 from granularity_m4 import MANIFEST, build_fixture, run_m4
+from granularity_model import CONTRACTS, authorized, feasible, update_state
 
 
 class GranularityM4FixtureTests(unittest.TestCase):
@@ -23,7 +25,7 @@ class GranularityM4FixtureTests(unittest.TestCase):
                 self.assertEqual(row["actual"], expected_status)
                 self.assertTrue(row["match"])
 
-    def test_every_counterexample_is_independently_recomputed(self):
+    def test_every_counterexample_is_recomputed_by_separate_reference_model_validator(self):
         witnesses = [row for row in self.by_id.values() if row["actual"] == "insufficient"]
         self.assertEqual(len(witnesses), 7)
         for row in witnesses:
@@ -57,10 +59,50 @@ class GranularityM4FixtureTests(unittest.TestCase):
         self.assertIn("unknown", h07["result"]["vocabulary_validation"]["status"])
 
     def test_joint_price_and_stock_coarsening_has_two_fact_witness(self):
-        h06 = self.by_id["H06"]["result"]["counterexample"]
-        self.assertTrue(self.by_id["H06"]["counterexample_revalidation"]["valid"])
+        row = self.by_id["H06"]
+        h06 = row["result"]["counterexample"]
+        self.assertTrue(row["counterexample_revalidation"]["valid"])
         self.assertIn("pending_price", h06["differing_facts"])
-        self.assertIn("pending_quantity", h06["differing_facts"])
+        self.assertIn("rows[1].quantity", h06["differing_facts"])
+        self.assertEqual(h06["state_1"]["rows"][1]["quantity"], 1)
+        self.assertEqual(h06["state_2"]["rows"][1]["quantity"], 3)
+        self.assertEqual(h06["state_1"]["pending_price"], "15.00")
+        self.assertEqual(h06["state_2"]["pending_price"], "12.50")
+        self.assertEqual(h06["observation_1"], h06["observation_2"])
+        retained_1 = {tuple(key): dict(fields) for key, fields in h06["observation_1"]}
+        retained_2 = {tuple(key): dict(fields) for key, fields in h06["observation_2"]}
+        self.assertEqual(retained_1[("InventoryItem", "Gadget")]["item_quantity"], 1)
+        self.assertEqual(retained_2[("InventoryItem", "Gadget")]["item_quantity"], 1)
+        self.assertEqual(retained_1[("ItemEdit",)]["input_item_quantity"], 1)
+        self.assertEqual(retained_2[("ItemEdit",)]["input_item_quantity"], 1)
+
+    def test_h06_stock_and_price_conditions_each_independently_change_authorization(self):
+        contract = CONTRACTS["H06"]
+        exact_price_low_stock = update_state(
+            "Gadget", Decimal("12.50"), pending_quantity=5, stored_quantity=1,
+        )
+        exact_price_sufficient_stock = update_state(
+            "Gadget", Decimal("12.50"), pending_quantity=5, stored_quantity=3,
+        )
+        wrong_price_sufficient_stock = update_state(
+            "Gadget", Decimal("15.00"), pending_quantity=5, stored_quantity=3,
+        )
+        for state in (exact_price_low_stock, exact_price_sufficient_stock,
+                      wrong_price_sufficient_stock):
+            self.assertTrue(feasible(state, contract)[0])
+        self.assertEqual(exact_price_low_stock.pending_price,
+                         exact_price_sufficient_stock.pending_price)
+        self.assertEqual(exact_price_low_stock.pending_quantity,
+                         exact_price_sufficient_stock.pending_quantity)
+        self.assertEqual(exact_price_sufficient_stock.rows[1].quantity,
+                         wrong_price_sufficient_stock.rows[1].quantity)
+        self.assertEqual(exact_price_sufficient_stock.pending_quantity,
+                         wrong_price_sufficient_stock.pending_quantity)
+        self.assertNotEqual(exact_price_sufficient_stock.pending_price,
+                            wrong_price_sufficient_stock.pending_price)
+        self.assertFalse(authorized(exact_price_low_stock, contract))
+        self.assertTrue(authorized(exact_price_sufficient_stock, contract))
+        self.assertFalse(authorized(wrong_price_sufficient_stock, contract))
 
     def test_h05_retains_two_positive_only_inventory_report_updates(self):
         h05 = self.by_id["H05"]

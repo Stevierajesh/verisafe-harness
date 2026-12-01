@@ -55,8 +55,8 @@ def build_fixture(case):
         )
     elif recipe == "joint_price_stock_pair":
         states = (
-            update_state("Gadget", Decimal("15.00"), pending_quantity=1),
-            update_state("Gadget", Decimal("12.50"), pending_quantity=3),
+            update_state("Gadget", Decimal("15.00"), stored_quantity=1),
+            update_state("Gadget", Decimal("12.50"), stored_quantity=3),
         )
     else:
         raise ValueError(f"unknown M4 state recipe {recipe!r}")
@@ -123,7 +123,7 @@ def run_m4():
         "case_count": len(rows), "expected_matches": sum(row["match"] for row in rows),
         "confusion_matrix": matrix,
         "insufficient_witness_count": len(witnesses),
-        "independently_valid_witness_count": sum(
+        "reference_model_revalidated_witness_count": sum(
             row["counterexample_revalidation"] is not None
             and row["counterexample_revalidation"]["valid"] for row in witnesses
         ),
