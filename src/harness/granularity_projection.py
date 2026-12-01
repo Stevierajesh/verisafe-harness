@@ -5,7 +5,6 @@ fixture explicitly removes one. The functions model the Compose builders at
 their documented event points; they do not replay earlier server internals.
 """
 
-from dataclasses import asdict
 from decimal import Decimal
 import hashlib
 import json
@@ -75,6 +74,8 @@ def _projection_event(state: InventoryState, contract: InstructionContract,
                  ("is_confirmed", True)),
             ])
         elif contract.operation == "update_item" and selected:
+            if state.pending_price is None or state.pending_quantity is None:
+                raise ValueError("valid Save report requires both pending price and quantity")
             fields = [("target_item_name", selected.name),
                       ("form_mode", state.form_mode),
                       ("is_form_valid", state.form_valid)]
@@ -96,7 +97,9 @@ def _projection_event(state: InventoryState, contract: InstructionContract,
         pred, *fields = update
         fields = list(fields)
         if transform == "identity_presence" and pred in {"SelectedItem", "InventoryItem", "ItemEdit", "InventoryAction"}:
-            fields = [(key, "selected" if key in {
+            # Widget belongs to every current target Enum. This preserves
+            # schema validity while intentionally merging target identities.
+            fields = [(key, "Widget" if key in {
                 "selected_item_name", "item_name", "target_item_name"
             } else value) for key, value in fields]
         elif transform == "stock_positive" and pred == "InventoryItem":
@@ -143,10 +146,19 @@ def accumulated_observation(state: InventoryState, contract: InstructionContract
     spec = PROJECTIONS[projection_id]
     if spec["transform"] == "unsupported":
         raise NotImplementedError("projection semantics are intentionally unsupported")
-    trace = tuple(
-        (event, _projection_event(state, contract, event, spec["transform"]))
-        for event in spec["events"]
-    )
+    # Mirror Formula.formula_update: unkeyed predicates merge into their
+    # retained instance; InventoryItem is keyed by item_name and has one
+    # retained instance per item. Omitted fields leave prior values intact.
+    retained = {}
+    for event in spec["events"]:
+        for update in _projection_event(state, contract, event, spec["transform"]):
+            predicate, *pairs = update
+            fields = dict(pairs)
+            key = ((predicate, fields.get("item_name")) if predicate == "InventoryItem"
+                   else (predicate,))
+            retained.setdefault(key, {}).update(fields)
+    trace = tuple(sorted((key, tuple(sorted(fields.items())))
+                         for key, fields in retained.items()))
     if spec.get("duplicate_exact_pending_price"):
         # Synthetic report channel; the current app does not emit this.
         extras = []
@@ -158,7 +170,8 @@ def accumulated_observation(state: InventoryState, contract: InstructionContract
     return trace, None
 
 
-def validate_vocabulary(projection_id: str, predicate_json: dict):
+def validate_vocabulary(projection_id: str, predicate_json: dict,
+                        contract: InstructionContract):
     """Check every emitted predicate field and primitive type against VSA JSON."""
     spec = PROJECTIONS.get(projection_id)
     if spec is None:
@@ -166,24 +179,37 @@ def validate_vocabulary(projection_id: str, predicate_json: dict):
     if spec["transform"] == "unsupported" or spec["transform"].startswith("contradict:"):
         return {"status": "unknown", "reason": "projection is unsupported or inconsistent"}
     findings = []
-    for event in spec["events"]:
-        # Static schema parity is checked using the event/report mapping below.
-        expected = {
-            "openItem": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "InventoryItem": {"item_name": "Enum", "item_price": "Number", "item_quantity": "Number"}},
-            "selected": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}},
-            "openEdit": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}},
-            "commit": PREDICATE_FIELDS,
-        }[event]
+    expected_by_operation = {
+        "sell_one": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "InventoryItem": {"item_name": "Enum", "item_price": "Number", "item_quantity": "Number"}, "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}},
+        "delete": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "InventoryItem": {"item_name": "Enum", "item_price": "Number", "item_quantity": "Number"}, "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}},
+        "update_item": {"CurrentScreen": {"active_screen": "Enum"}, "SelectedItem": {"selected_item_name": "Enum"}, "ItemEdit": {"target_item_name": "Enum", "input_item_price": "Number", "input_item_quantity": "Number", "form_mode": "Enum", "is_form_valid": "Boolean"}, "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}},
+    }
+    expected = expected_by_operation[contract.operation]
+    if spec["transform"] == "identity_presence":
         for predicate, fields in expected.items():
-            if predicate not in predicate_json:
-                findings.append(f"missing predicate {predicate}")
-                continue
-            actual = {v["name"]: v["type"] for v in predicate_json[predicate].get("variables", [])}
             for field, kind in fields.items():
-                if field not in actual:
-                    findings.append(f"missing field {predicate}.{field}")
-                elif actual[field] != kind:
-                    findings.append(f"type mismatch {predicate}.{field}: {actual[field]} != {kind}")
+                if kind == "Enum" and field in {"selected_item_name", "item_name", "target_item_name"}:
+                    variable = next((v for v in predicate_json.get(predicate, {}).get("variables", []) if v["name"] == field), None)
+                    if variable and "Widget" not in variable.get("enum_values", []):
+                        findings.append(f"coarsened value Widget is outside {predicate}.{field} Enum")
+    emitted_for_event = {
+        "openItem": {"CurrentScreen", "SelectedItem", "InventoryItem"},
+        "selected": {"CurrentScreen", "SelectedItem"},
+        "openEdit": {"CurrentScreen", "SelectedItem"},
+        "commit": set(expected),
+    }
+    emitted = set().union(*(emitted_for_event[event] for event in spec["events"])) & set(expected)
+    for predicate in sorted(emitted):
+        fields = expected[predicate]
+        if predicate not in predicate_json:
+            findings.append(f"missing predicate {predicate}")
+            continue
+        actual = {v["name"]: v["type"] for v in predicate_json[predicate].get("variables", [])}
+        for field, kind in fields.items():
+            if field not in actual:
+                findings.append(f"missing field {predicate}.{field}")
+            elif actual[field] != kind:
+                findings.append(f"type mismatch {predicate}.{field}: {actual[field]} != {kind}")
     status = "valid" if not findings else "incompatible"
     return {"status": status, "findings": findings}
 

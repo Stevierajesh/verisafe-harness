@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "harness"))
 from granularity_model import (
     CONTRACTS, InventoryState, SEED_ROWS, StoredRow, authorized, delete_state,
     feasible, state_for_seed, update_state,
+    finite_state_domain,
 )
 
 
@@ -38,6 +39,17 @@ class GranularityModelTests(unittest.TestCase):
         state = update_state("Gadget", Decimal("12.50"))
         state = InventoryState(**{**state.__dict__, "form_valid": False})
         self.assertFalse(feasible(state, CONTRACTS["INS-02"])[0])
+
+    def test_finite_domains_are_explicit_and_all_generated_states_feasible(self):
+        sell = finite_state_domain(CONTRACTS["D03"], quantities=(0, 1, 3, 5))
+        self.assertEqual(len(sell), 12)
+        self.assertTrue(all(feasible(state, CONTRACTS["D03"])[0] for state in sell))
+        update = finite_state_domain(
+            CONTRACTS["D04"], quantities=(3, 5),
+            prices=(Decimal("12.50"), Decimal("15.00")),
+        )
+        self.assertEqual(len(update), 12)
+        self.assertTrue(all(feasible(state, CONTRACTS["D04"])[0] for state in update))
 
 
 if __name__ == "__main__":

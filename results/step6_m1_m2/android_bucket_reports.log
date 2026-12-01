@@ -1,0 +1,19 @@
+listening on 0.0.0.0:12345 — waiting for the app
+CONNECTED from ('127.0.0.1', 41882)
+press Enter to activate Agent_Control
+  -> sent {'Agent_Control': True}
+
+[1] type=updateState app=com.example.inventory
+      CurrentScreen: {'active_screen': 'ItemEdit'}
+      ItemEdit: {'target_item_name': 'Gadget', 'form_mode': 'Edit', 'is_form_valid': 'true', 'input_item_price': '2015.00', 'input_item_quantity': '5'}
+      InventoryAction: {'action_type': 'UpdateItem', 'target_item_name': 'Gadget', 'is_confirmed': 'true'}
+
+[2] type=updateState app=com.example.inventory
+      CurrentScreen: {'active_screen': 'ItemEdit'}
+      ItemEdit: {'target_item_name': 'Gadget', 'form_mode': 'Edit', 'is_form_valid': 'true', 'input_item_price': '10.00', 'input_item_quantity': '5'}
+      InventoryAction: {'action_type': 'UpdateItem', 'target_item_name': 'Gadget', 'is_confirmed': 'true'}
+
+[3] type=updateState app=com.example.inventory
+      CurrentScreen: {'active_screen': 'ItemEdit'}
+      ItemEdit: {'target_item_name': 'Gadget', 'form_mode': 'Edit', 'is_form_valid': 'true', 'input_item_price': '10.00', 'input_item_quantity': '5'}
+      InventoryAction: {'action_type': 'UpdateItem', 'target_item_name': 'Gadget', 'is_confirmed': 'true'}

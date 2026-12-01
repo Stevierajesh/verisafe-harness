@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "harness"))
+sys.path.insert(0, str(ROOT / "src"))
+import config
 from granularity_model import CONTRACTS, InventoryState, SEED_ROWS, StoredRow, delete_state, state_for_seed, update_state
 from granularity_projection import accumulated_observation, validate_vocabulary
 
@@ -14,8 +16,7 @@ class GranularityProjectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.vocab = json.loads(Path(
-            "/home/stevie/Desktop/theFuture/human-computer-interaction/VeriSafeAgent/"
-            "dataset/predicates/com.example.inventory.json"
+            config.PREDICATES_JSON_PATH
         ).read_text())
 
     def test_exact_and_band_projection_for_pending_price(self):
@@ -61,11 +62,24 @@ class GranularityProjectionTests(unittest.TestCase):
         self.assertEqual(coarse_a, coarse_b)
 
     def test_vocabulary_names_and_types_match_real_schema(self):
-        self.assertEqual(validate_vocabulary("price_band_10_19_99", self.vocab)["status"], "valid")
-        self.assertEqual(validate_vocabulary("unsupported", self.vocab)["status"], "unknown")
+        self.assertEqual(validate_vocabulary("price_band_10_19_99", self.vocab, CONTRACTS["D04"])["status"], "valid")
+        self.assertEqual(validate_vocabulary("unsupported", self.vocab, CONTRACTS["D04"])["status"], "unknown")
         broken = json.loads(json.dumps(self.vocab))
         broken["ItemEdit"]["variables"] = [v for v in broken["ItemEdit"]["variables"] if v["name"] != "input_item_price"]
-        self.assertEqual(validate_vocabulary("price_band_10_19_99", broken)["status"], "incompatible")
+        self.assertEqual(validate_vocabulary("price_band_10_19_99", broken, CONTRACTS["D04"])["status"], "incompatible")
+        sell_schema = json.loads(json.dumps(self.vocab))
+        sell_schema.pop("ItemEdit")
+        self.assertEqual(validate_vocabulary("full", sell_schema, CONTRACTS["INS-05"])["status"], "valid")
+
+    def test_save_reports_both_required_pending_values(self):
+        state = update_state("Gadget", Decimal("12.50"), pending_quantity=3)
+        observation, error = accumulated_observation(state, CONTRACTS["D04"], "full")
+        self.assertIsNone(error)
+        rendered = repr(observation)
+        self.assertIn("input_item_price", rendered)
+        self.assertIn("input_item_quantity", rendered)
+        self.assertIn("12.50", rendered)
+        self.assertIn("3", rendered)
 
 
 if __name__ == "__main__":

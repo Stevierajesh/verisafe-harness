@@ -1,6 +1,6 @@
 {
   "artifact_version": "step6-m1-m2-v1",
-  "status": "M1_M2_prepared_human_review_required_before_M3",
+  "status": "M1_M2_correction_prepared_for_human_review_required_before_M3",
   "model": {
     "operations": [
       "sell_one",
@@ -28,7 +28,10 @@
       }
     ],
     "domains": {
-      "prices": "case-enumerated nonnegative Decimal values, exactly two decimal places",
+      "prices": [
+        "12.50",
+        "15.00"
+      ],
       "quantities": [
         0,
         1,
@@ -43,7 +46,8 @@
       ],
       "confirmation_at_delete_callback": [
         true
-      ]
+      ],
+      "finite_domain_builder": "finite_state_domain(contract, quantities=..., prices=...) enumerates only these declared values over the three seeded rows; per-case count is finite and explicit"
     },
     "feasibility": [
       "selected item ID must identify an existing unique row",
@@ -58,8 +62,9 @@
       "delete": "selected item name equals instruction target and accepted confirmation is true",
       "update_item": "selected item name equals target, form is valid, and each instructed pending value matches exactly"
     },
-    "app_reachability_checked": false,
-    "reachability_notes": "Seeded quantities 0 and 5 are established by VsaSeed.kt. Quantity 1 is reachable by selling four units from Gadget; quantity 3 by selling twice. These recipes are source-supported but have not been exercised as Step 6 paired-state evidence. Pending price 12.50 is reachable by typing and saving; 15.00 likewise, but the proposed projection experiment needs separate app capture."
+    "app_reachability_checked": true,
+    "reachability_notes": "App-reachable stock states were confirmed on emulator-5554: pm clear seeded Gadget quantity 5; two Sell clicks yielded DB quantity 3 (artifact gadget_quantity3.sqlite), then two more yielded quantity 1 (gadget_quantity1.sqlite). For Save projection, temporary VsaReports.pendingSave bucket code was built and used on device; reports for typed 12.50 and 15.00 both emitted input_item_price=10.00 and input_item_quantity=5 (android_bucket_reports.log). These are single-path app reachability checks, not full state-space coverage.",
+    "threshold_semantics": "D03 threshold is a pre-click stock condition: at least three units immediately before tapping Sell; the app still sells exactly one unit, leaving at least two."
   },
   "contracts": [
     {
@@ -155,6 +160,16 @@
     "projection_reports_equal": true,
     "app_source_parity": "current VsaReports.pendingSave reports the exact numeric form value; the coarsened output is a synthetic report fixture and is not emitted by the current app",
     "compatibility_scope": "VSA schema/parser compatibility and projection-fixture consistency only; app integration remains unproven",
-    "command": ".venv/bin/python src/replay_probe/check_granularity_compatibility.py"
+    "command": ".venv/bin/python src/replay_probe/check_granularity_compatibility.py",
+    "temporary_app_builder_change": "VsaReports.pendingSave temporarily mapped typed Gadget Edit prices 10.00\u201319.99 inclusive to numeric string 10.00, preserving the Number field and all other report fields",
+    "captured_app_reports": "results/step6_m1_m2/android_bucket_reports.log entries 2 and 3",
+    "typed_inputs_and_emitted_values": {
+      "12.50": "10.00",
+      "15.00": "10.00"
+    },
+    "quantity_reported": "5 in both captures",
+    "app_source_restored": "yes; app Git status clean and restored build installed",
+    "captured_report_sha256": "995ceee895b962bbbdd1c506c77019439b099cbce808a7f068533a983bb9e24e",
+    "parser_artifact": "results/step6_m1_m2/parser_compatibility.json"
   }
 }

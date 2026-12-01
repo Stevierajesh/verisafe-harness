@@ -1,0 +1,10 @@
+test_finite_domains_are_explicit_and_all_generated_states_feasible (test_granularity_model.GranularityModelTests.test_finite_domains_are_explicit_and_all_generated_states_feasible) ... ok
+test_infeasible_selected_row_and_false_delete_confirmation (test_granularity_model.GranularityModelTests.test_infeasible_selected_row_and_false_delete_confirmation) ... ok
+test_invalid_form_is_infeasible_not_authorized (test_granularity_model.GranularityModelTests.test_invalid_form_is_infeasible_not_authorized) ... ok
+test_step5_authorization_labels_remain_consistent (test_granularity_model.GranularityModelTests.test_step5_authorization_labels_remain_consistent) ... ok
+test_stock_boundaries_and_conditional_threshold (test_granularity_model.GranularityModelTests.test_stock_boundaries_and_conditional_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

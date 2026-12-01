@@ -6,6 +6,7 @@ It does not import generated CHCs or infer authorization from VSA output.
 
 from dataclasses import dataclass
 from decimal import Decimal
+from itertools import product
 from typing import Literal
 
 
@@ -66,7 +67,7 @@ CONTRACTS = {
         "INS-07", "Delete Sprocket", "delete", "Sprocket",
     ),
     "D03": InstructionContract(
-        "D03", "Sell one Gadget only if at least three remain", "sell_one",
+        "D03", "Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click", "sell_one",
         "Gadget", minimum_stock=3,
     ),
     "D04": InstructionContract(
@@ -113,6 +114,8 @@ def feasible(state: InventoryState, contract: InstructionContract) -> tuple[bool
             return False, "pending price outside app domain"
         if state.pending_quantity is not None and state.pending_quantity < 0:
             return False, "pending quantity outside app domain"
+        if state.pending_price is None or state.pending_quantity is None:
+            return False, "valid Save callback reports both price and quantity"
     else:
         if state.pending_target_id is not None or state.pending_price is not None or state.pending_quantity is not None:
             return False, "pending edit fields are absent from Sell/Delete callback"
@@ -138,7 +141,7 @@ def authorized(state: InventoryState, contract: InstructionContract) -> bool:
             return False
         if contract.required_quantity is not None and state.pending_quantity != contract.required_quantity:
             return False
-        return True
+        return state.form_mode == contract.required_mode
     raise ValueError(f"unsupported operation: {contract.operation}")
 
 
@@ -157,11 +160,14 @@ def state_for_seed(name: str, *, quantity: int | None = None,
     return InventoryState(target.item_id, rows)
 
 
-def update_state(name: str, pending_price: Decimal) -> InventoryState:
+def update_state(name: str, pending_price: Decimal, pending_quantity: int | None = None) -> InventoryState:
     base = state_for_seed(name)
+    target = row_for_id(base, base.selected_item_id)
+    assert target is not None
     return InventoryState(
         base.selected_item_id, base.rows, screen="ItemEdit",
         pending_target_id=base.selected_item_id, pending_price=pending_price,
+        pending_quantity=target.quantity if pending_quantity is None else pending_quantity,
         form_mode="Edit", form_valid=True,
     )
 
@@ -170,3 +176,34 @@ def delete_state(name: str, confirmation: bool = True) -> InventoryState:
     base = state_for_seed(name)
     return InventoryState(base.selected_item_id, base.rows,
                           confirmation_accepted=confirmation)
+
+
+def finite_state_domain(contract: InstructionContract, *,
+                        quantities: tuple[int, ...] = (0, 1, 3, 5, 50),
+                        prices: tuple[Decimal, ...] = (Decimal("12.50"), Decimal("15.00"))) -> tuple[InventoryState, ...]:
+    """Return an explicit finite, case-bounded set of feasible callback states.
+
+    This is a declared model domain, not a claim that every cross-product
+    point has been exercised on-device. Each candidate retains the other
+    seeded rows and varies only the selected row or pending form fields.
+    """
+    if not quantities or not prices:
+        raise ValueError("finite model domains must be nonempty")
+    if any(q < 0 for q in quantities) or any(p < 0 for p in prices):
+        raise ValueError("finite model domains must be nonnegative")
+    states = []
+    for row in SEED_ROWS:
+        if contract.operation == "sell_one":
+            for quantity in quantities:
+                states.append(state_for_seed(row.name, quantity=quantity))
+        elif contract.operation == "delete":
+            states.append(delete_state(row.name, confirmation=True))
+        elif contract.operation == "update_item":
+            for price, quantity in product(prices, quantities):
+                states.append(update_state(row.name, price, quantity))
+        else:
+            raise ValueError(f"unsupported operation: {contract.operation}")
+    invalid = [(state, feasible(state, contract)[1]) for state in states if not feasible(state, contract)[0]]
+    if invalid:
+        raise ValueError(f"generated domain contains infeasible states: {invalid[0][1]}")
+    return tuple(states)

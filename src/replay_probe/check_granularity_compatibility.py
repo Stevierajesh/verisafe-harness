@@ -40,7 +40,7 @@ def main():
         "bound of its 10.00–19.99 band while retaining Number type."
     )
     transformed_bytes = json.dumps(transformed, indent=2).encode()
-    projection = validate_vocabulary("price_band_10_19_99", transformed)
+    projection = validate_vocabulary("price_band_10_19_99", transformed, CONTRACTS["D04"])
     state_a = update_state("Gadget", Decimal("12.50"))
     state_b = update_state("Gadget", Decimal("15.00"))
     observation_a, err_a = accumulated_observation(state_a, CONTRACTS["D04"], "price_band_10_19_99")
