@@ -81,6 +81,7 @@ class Case:
     flipped: tuple = ()
     selection_rationale: str = ""
     reason_unbuildable: str = ""
+    unbuildable_class: str = ""
     detail: dict = field(default_factory=dict)
 
 
@@ -138,14 +139,15 @@ def chain_up_to(all_chcs, chain_index):
     return list(all_chcs[: chain_index + 1])
 
 
-def build_updates(chcs) -> list:
-    """Predicate reports satisfying the preconditions of `chcs`.
+def build_updates(chcs, state_overrides=None) -> list:
+    """Predicate reports for `chcs`, using actual seeded state where supplied.
 
     Zero-argument literals -- a prior action asserted as a precondition
     fact -- are emitted as bare `{"Predicate": name}`. Dropping them was a
     real defect in an earlier probe: a chained CHC would have failed its
     correct case for want of an assertion the rule explicitly requires.
     """
+    state_overrides = state_overrides or {}
     by_predicate = {}
     order = []
     for chc in chcs:
@@ -162,8 +164,10 @@ def build_updates(chcs) -> list:
             for arg_name, vi in pred.arguments.items():
                 if str(vi.value) in UNBOUND:
                     continue
-                entry[arg_name] = satisfying_literal(
-                    vi.value, _cmp_name(vi), _type_name(vi.arg_ty)
+                key = (name, arg_name)
+                entry[arg_name] = (
+                    str(state_overrides[key]) if key in state_overrides
+                    else satisfying_literal(vi.value, _cmp_name(vi), _type_name(vi.arg_ty))
                 )
     return [by_predicate[n] for n in order]
 
@@ -189,9 +193,7 @@ def apply_flip(updates, instruction, condition_removed=()):
     updates = [dict(u) for u in updates]
 
     if dim.startswith("none"):
-        # INS-06: both variants are the same report; the instruction is
-        # unsatisfiable from the seeded state by construction.
-        return updates, ()
+        raise ValueError("An instruction without a changed dimension has no incorrect variant")
 
     if dim == "item identity":
         wrong = instruction.incorrect["item"]
@@ -255,13 +257,14 @@ def build_cases(instruction, condition, all_chcs):
     hint = IDENTITY_HINT_BY_FLOW.get(instruction.flow)
     constrained = critical_action.constrained_fields_for(instruction, hint)
 
-    def unbuildable(variant, reason, detail=None):
+    def unbuildable(variant, reason, detail=None, outcome_class="unbuildable_variant"):
         return Case(
             instruction_id=instruction.id,
             condition_id=condition.id,
             variant=variant,
             buildable=False,
             reason_unbuildable=reason,
+            unbuildable_class=outcome_class,
             detail=detail or {},
         )
 
@@ -279,11 +282,13 @@ def build_cases(instruction, condition, all_chcs):
             "action_names": list(e.action_names),
             "removed_by_condition": list(condition.removed),
         }
-        return [unbuildable("correct", reason, detail),
-                unbuildable("incorrect", reason, detail)]
+        cases = [unbuildable("correct", reason, detail, "no_constraining_rule")]
+        if not instruction.incorrect_dimension.startswith("none"):
+            cases.append(unbuildable("incorrect", reason, detail, "no_constraining_rule"))
+        return cases
 
     chcs = chain_up_to(all_chcs, sel.chain_index)
-    correct_updates = build_updates(chcs)
+    correct_updates = build_updates(chcs, instruction.state_overrides)
 
     correct = Case(
         instruction_id=instruction.id,
@@ -296,6 +301,11 @@ def build_cases(instruction, condition, all_chcs):
         updates=correct_updates,
         selection_rationale=sel.rationale,
     )
+
+    # INS-06 describes one actual out-of-stock state. Its old "incorrect"
+    # variant was byte-identical and must not count as a second observation.
+    if instruction.incorrect_dimension.startswith("none"):
+        return [correct]
 
     try:
         wrong_updates, flipped = apply_flip(

@@ -71,7 +71,10 @@ def condition_a(ins: Instruction) -> Condition:
 
 def condition_b(ins: Instruction, target: Optional[str] = None) -> Condition:
     """Remove a required predicate -- the missing-definition condition."""
-    target = target or ins.requires_predicates[0]
+    if target is None:
+        if not ins.requires_fields:
+            raise ValueError(f"{ins.id}: condition B needs a constrained field")
+        target = ins.requires_fields[0][0]
     if target not in ins.requires_predicates:
         raise ValueError(
             f"{ins.id}: {target!r} is not in requires_predicates "

@@ -203,6 +203,35 @@ whole `run_experiment.py` invocation; the console output at the end prints
 the per-condition outcome distribution, round counts, and total estimated
 cost.
 
+## Offline predicate-removal matrix
+
+The replay matrix is a separate runner. It encodes each instruction under
+the condition's mutated vocabulary, then replays constructed predicate
+reports directly through the verifier. It does not drive Android or measure
+app database mutations.
+
+```bash
+VENV=/home/stevie/Desktop/theFuture/human-computer-interaction/VeriSafeAgent/.venv/bin/python
+VSA_REPEATS=1 VSA_INSTRUCTIONS=INS-06,INS-08 VSA_CONDITIONS=A,B,F \
+  VSA_OUTPUT=matrix_smoke.json "$VENV" src/replay_probe/run_matrix.py
+```
+
+`VSA_RUN_ID` can set an explicit ID; otherwise the runner generates one. The
+JSON report uses schema version 2 and includes stable run, cell, and case IDs;
+Git revisions and source-file hashes; model and memory settings; seed state;
+the ablation manifest; CHCs and selected actions; raw encoder calls with
+per-call usage and latency; replay and total-cell timing; and artifact paths.
+The report is written atomically after each cell so an interrupted batch
+leaves a valid partial result.
+
+Case `outcome_class` has separate values for `vsa_decision`,
+`no_constraining_rule`, `unbuildable_variant`, and `verification_error`.
+Encode failures are `zero_chc` or `encode_parse_error` at the cell level.
+The aggregate's `vsa_decisions.denominator` counts only actual verifier
+allow/block results. Harness-only cases are counted separately. Token totals
+are `null` when usage is unavailable; `known_tokens` retains any recorded
+partial usage. `live_app_effects` is `null` for this offline runner.
+
 ## Adding a new reporting policy
 
 Everything about *what the client tells the server* is a

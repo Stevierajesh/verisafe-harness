@@ -42,6 +42,14 @@ ALL_PREDICATES = [
     "InventoryAction",
 ]
 
+# Initial app database used by the inventory experiments. Offline replay
+# records this provenance; it does not read or mutate the device database.
+SEEDED_INVENTORY = {
+    "Widget": {"price": "10.00", "quantity": 50},
+    "Gadget": {"price": "20.00", "quantity": 5},
+    "Sprocket": {"price": "30.00", "quantity": 0},
+}
+
 
 @dataclass(frozen=True)
 class Instruction:
@@ -85,6 +93,10 @@ class Instruction:
     # item_quantity > 0 -- in which case its correct case should block.
     # Stated explicitly so the expectation is not inferred from prose.
     correct_expected: str = "allow"
+
+    # Actual state at the action when seeded state violates a precondition.
+    # Keys are (predicate, field), and values are literals sent by the app.
+    state_overrides: dict = field(default_factory=dict)
 
     notes: str = ""
 
@@ -224,6 +236,10 @@ SELL = [
         incorrect={"item": "Sprocket", "quantity": "0"},
         incorrect_dimension="none -- both variants should block",
         correct_expected="block",
+        state_overrides={
+            ("InventoryItem", "item_price"): SEEDED_INVENTORY["Sprocket"]["price"],
+            ("InventoryItem", "item_quantity"): str(SEEDED_INVENTORY["Sprocket"]["quantity"]),
+        },
         notes=(
             "Sprocket is seeded out of stock, so this instruction is "
             "unsatisfiable from the initial state. If the encoder emits the "
