@@ -18,8 +18,11 @@ test_no_feasible_states_and_zero_bound_are_unknown (tests.test_granularity_analy
 test_repeated_runs_have_same_witness (tests.test_granularity_analysis.GranularityAnalysisTests.test_repeated_runs_have_same_witness) ... ok
 test_resource_exhaustion_and_incomplete_domains_are_unknown (tests.test_granularity_analysis.GranularityAnalysisTests.test_resource_exhaustion_and_incomplete_domains_are_unknown) ... ok
 test_serialized_witness_tampering_is_detected (tests.test_granularity_analysis.GranularityAnalysisTests.test_serialized_witness_tampering_is_detected) ... ok
+test_supplied_compatible_vocabulary_is_checked (tests.test_granularity_analysis.GranularityAnalysisTests.test_supplied_compatible_vocabulary_is_checked) ... ok
+test_supplied_vocabulary_must_cover_emitted_predicate_fields (tests.test_granularity_analysis.GranularityAnalysisTests.test_supplied_vocabulary_must_cover_emitted_predicate_fields) ... ok
+test_witness_must_belong_to_case_domain_and_match_identifiers (tests.test_granularity_analysis.GranularityAnalysisTests.test_witness_must_belong_to_case_domain_and_match_identifiers) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.016s
+Ran 23 tests in 0.026s
 
 OK

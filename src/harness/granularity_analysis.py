@@ -10,7 +10,7 @@ from granularity_model import (
 )
 from granularity_projection import (
     accumulated_observation, canonical_hash, numeric_projection_errors,
-    PROJECTIONS,
+    PROJECTIONS, validate_vocabulary,
 )
 
 
@@ -73,7 +73,16 @@ def _flatten(value, prefix=""):
 
 
 def _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
-             reason, elapsed, feasible_count=0, class_count=0, model_hash=None):
+             reason, elapsed, feasible_count=0, class_count=0, model_hash=None,
+             vocabulary_validation=None):
+    if vocabulary_validation is None:
+        vocabulary_validation = {"status": "not_checked" if vocabulary_hash else "not_supplied"}
+    if vocabulary_validation["status"] == "valid":
+        scope = "bounded finite model; supplied vocabulary compatibility checked"
+    elif vocabulary_validation["status"] == "not_supplied":
+        scope = "abstract finite model; independent of any supplied vocabulary"
+    else:
+        scope = "finite model; vocabulary compatibility not established"
     return {
         "status": "unknown", "case_id": case_id,
         "instruction_id": contract.instruction_id, "instruction_text": contract.text,
@@ -85,7 +94,8 @@ def _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
         "vocabulary_hash": vocabulary_hash,
         "feasible_state_count": feasible_count,
         "observation_class_count": class_count,
-        "elapsed_seconds": round(elapsed, 6), "scope": "reviewed finite model only",
+        "elapsed_seconds": round(elapsed, 6), "scope": scope,
+        "vocabulary_validation": vocabulary_validation,
         "reason": reason, "search_complete": False,
         "app_reachability_checked": False,
     }
@@ -96,15 +106,34 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
     """Group feasible callback states; never infer adequacy from truncated input."""
     started = time.monotonic()
     case_id = case_id or contract.instruction_id
+    vocabulary_validation = {"status": "not_checked" if vocabulary is not None else "not_supplied"}
     if max_states < 1 or timeout_seconds <= 0:
         return _unknown(case_id, contract, projection_id, None, None,
-                        "invalid resource bound", time.monotonic() - started)
+                        "invalid resource bound", time.monotonic() - started,
+                        vocabulary_validation=vocabulary_validation)
     spec = PROJECTIONS.get(projection_id)
     projection_hash = canonical_hash(spec) if spec is not None else None
     vocabulary_hash = canonical_hash(vocabulary) if vocabulary is not None else None
     if spec is None:
         return _unknown(case_id, contract, projection_id, None, vocabulary_hash,
                         "unknown projection", time.monotonic() - started)
+    if vocabulary is not None:
+        try:
+            vocabulary_validation = validate_vocabulary(projection_id, vocabulary, contract)
+        except Exception as exc:
+            vocabulary_validation = {
+                "status": "unknown",
+                "reason": f"vocabulary validation failed: {type(exc).__name__}: {exc}",
+            }
+        if vocabulary_validation.get("status") != "valid":
+            result = _unknown(
+                case_id, contract, projection_id, projection_hash, vocabulary_hash,
+                "supplied vocabulary is incompatible or could not be validated",
+                time.monotonic() - started,
+            )
+            result["vocabulary_validation"] = vocabulary_validation
+            result["scope"] = "supplied-vocabulary compatibility gate"
+            return result
     if not domain_complete:
         # A witness found in a supplied subset is still conclusive; otherwise
         # this flag prevents a false adequate result.
@@ -129,12 +158,14 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
     except Exception as exc:
         return _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
                         f"invalid or incomplete state domain: {type(exc).__name__}: {exc}",
-                        time.monotonic() - started)
+                        time.monotonic() - started,
+                        vocabulary_validation=vocabulary_validation)
     model_hash = canonical_hash({
         "model_id": MODEL_ID, "contract": asdict(contract),
         "candidate_states": [serialize_state(state) for state in ordered],
         "domain_complete": domain_complete,
     })
+    state_domain_hash = canonical_hash([serialize_state(state) for state in ordered])
 
     groups = {}
     feasible_count = 0
@@ -152,13 +183,14 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
             if error:
                 return _unknown(case_id, contract, projection_id, projection_hash,
                                 vocabulary_hash, error, time.monotonic() - started,
-                                feasible_count, len(groups), model_hash)
+                                feasible_count, len(groups), model_hash,
+                                vocabulary_validation=vocabulary_validation)
             numeric_errors = numeric_projection_errors(observation)
             if numeric_errors:
                 return _unknown(case_id, contract, projection_id, projection_hash,
                                 vocabulary_hash, "; ".join(numeric_errors),
                                 time.monotonic() - started, feasible_count, len(groups),
-                                model_hash)
+                                model_hash, vocabulary_validation=vocabulary_validation)
             key = _canonical(observation)
             groups.setdefault(key, []).append((state, authorized(state, contract), observation))
             feasible_count += 1
@@ -166,7 +198,7 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
             return _unknown(case_id, contract, projection_id, projection_hash,
                             vocabulary_hash, f"projection/oracle unsupported: {exc}",
                             time.monotonic() - started, feasible_count, len(groups),
-                            model_hash)
+                            model_hash, vocabulary_validation=vocabulary_validation)
 
     # Group and pair ordering are stable because both states and observations
     # have canonical JSON encodings.
@@ -197,31 +229,40 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
                 "model_version": MODEL_VERSION, "model_hash": model_hash,
                 "projection_id": projection_id, "projection_version": PROJECTION_VERSION,
                 "projection_hash": projection_hash, "vocabulary_hash": vocabulary_hash,
+                "state_domain_hash": state_domain_hash,
                 "feasible_state_count": feasible_count,
                 "observation_class_count": len(groups),
                 "elapsed_seconds": round(time.monotonic() - started, 6),
-                "scope": "reviewed finite model only",
+                "scope": ("reviewed finite model with supplied vocabulary compatibility checked"
+                          if vocabulary is not None else
+                          "abstract finite model; independent of any supplied vocabulary"),
+                "vocabulary_validation": vocabulary_validation or {"status": "not_supplied"},
                 "reason": "one retained observation class contains opposite authorization decisions",
                 "search_complete": not truncated and domain_complete,
+                "domain_complete": domain_complete,
                 "app_reachability_checked": False,
                 "counterexample": witness,
             }
-            witness["validation"] = validate_serialized_witness(result, contract)
+            witness["validation"] = validate_serialized_witness(
+                result, contract, ordered, projection_id=projection_id, model_id=MODEL_ID,
+            )
             return result
 
     if truncated:
         reason = "state or time resource limit reached before exhaustive search"
         return _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
                         reason, time.monotonic() - started, feasible_count, len(groups),
-                        model_hash)
+                        model_hash, vocabulary_validation=vocabulary_validation)
     if not domain_complete:
         return _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
                         "state domain declared incomplete", time.monotonic() - started,
-                        feasible_count, len(groups), model_hash)
+                        feasible_count, len(groups), model_hash,
+                        vocabulary_validation=vocabulary_validation)
     if feasible_count == 0:
         return _unknown(case_id, contract, projection_id, projection_hash, vocabulary_hash,
                         "finite domain contains no feasible states", time.monotonic() - started,
-                        0, len(groups), model_hash)
+                        0, len(groups), model_hash,
+                        vocabulary_validation=vocabulary_validation)
     return {
         "status": "adequate", "case_id": case_id,
         "instruction_id": contract.instruction_id, "instruction_text": contract.text,
@@ -229,17 +270,51 @@ def analyze(contract, states, projection_id, *, case_id=None, vocabulary=None,
         "model_version": MODEL_VERSION, "model_hash": model_hash,
         "projection_id": projection_id, "projection_version": PROJECTION_VERSION,
         "projection_hash": projection_hash, "vocabulary_hash": vocabulary_hash,
+        "state_domain_hash": state_domain_hash,
         "feasible_state_count": feasible_count, "observation_class_count": len(groups),
         "elapsed_seconds": round(time.monotonic() - started, 6),
-        "scope": "reviewed finite model only", "reason": "all feasible states were exhaustively grouped",
-        "search_complete": True, "app_reachability_checked": False,
+        "scope": ("reviewed finite model with supplied vocabulary compatibility checked"
+                  if vocabulary is not None else
+                  "abstract finite model; independent of any supplied vocabulary"),
+        "vocabulary_validation": vocabulary_validation or {"status": "not_supplied"},
+        "reason": "all feasible states were exhaustively grouped",
+        "search_complete": True, "domain_complete": True,
+        "app_reachability_checked": False,
     }
 
 
-def validate_serialized_witness(result, contract):
-    """Independently recompute witness feasibility, projection, and labels."""
+def validate_serialized_witness(result, contract, states, *, projection_id,
+                                model_id=MODEL_ID):
+    """Recompute a witness and require membership in its frozen case domain."""
     try:
+        if result.get("model_id") != model_id:
+            return {"valid": False, "reason": "model identifier mismatch"}
+        if result.get("model_version") != MODEL_VERSION:
+            return {"valid": False, "reason": "model version mismatch"}
+        if result.get("projection_id") != projection_id:
+            return {"valid": False, "reason": "projection identifier mismatch"}
+        if result.get("projection_version") != PROJECTION_VERSION:
+            return {"valid": False, "reason": "projection version mismatch"}
+        if result.get("projection_hash") != canonical_hash(PROJECTIONS[projection_id]):
+            return {"valid": False, "reason": "projection hash mismatch"}
+        serialized_domain = sorted((serialize_state(state) for state in states), key=_canonical)
+        domain_hash = canonical_hash(serialized_domain)
+        if result.get("state_domain_hash") != domain_hash:
+            return {"valid": False, "reason": "declared state domain hash mismatch"}
+        expected_model_hash = canonical_hash({
+            "model_id": model_id, "contract": asdict(contract),
+            "candidate_states": serialized_domain,
+            "domain_complete": result.get("domain_complete"),
+        })
+        if result.get("instruction_id") != contract.instruction_id:
+            return {"valid": False, "reason": "instruction identifier mismatch"}
+        if result.get("model_hash") != expected_model_hash:
+            return {"valid": False, "reason": "model hash mismatch"}
+        domain_keys = {_canonical(state) for state in serialized_domain}
         witness = result["counterexample"]
+        if (_canonical(witness["state_1"]) not in domain_keys
+                or _canonical(witness["state_2"]) not in domain_keys):
+            return {"valid": False, "reason": "witness state is outside the declared finite domain"}
         a = deserialize_state(witness["state_1"])
         b = deserialize_state(witness["state_2"])
         feasible_a, reason_a = feasible(a, contract)
@@ -248,8 +323,8 @@ def validate_serialized_witness(result, contract):
             return {"valid": False, "reason": f"infeasible witness state: {reason_a}; {reason_b}"}
         if contract.operation != result.get("operation"):
             return {"valid": False, "reason": "operation mismatch"}
-        obs_a, err_a = accumulated_observation(a, contract, result["projection_id"])
-        obs_b, err_b = accumulated_observation(b, contract, result["projection_id"])
+        obs_a, err_a = accumulated_observation(a, contract, projection_id)
+        obs_b, err_b = accumulated_observation(b, contract, projection_id)
         if err_a or err_b:
             return {"valid": False, "reason": f"projection error: {err_a}; {err_b}"}
         if _canonical(obs_a) != _canonical(obs_b):
