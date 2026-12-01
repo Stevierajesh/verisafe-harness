@@ -99,6 +99,22 @@ def create_preflight(instruction_id, projection_id, *, requested_instruction=Non
     contract = CONTRACTS.get(instruction_id)
     input_error = None
     result = None
+    projection = PROJECTIONS.get(projection_id)
+    if projection is None:
+        projection_relation = "unsupported_projection"
+        projection_note = "No projection semantics are available."
+    elif projection["transform"] == "exact":
+        projection_relation = "modeled_current_app_interface_unverified"
+        projection_note = (
+            "Exact-value model of the declared app report interface; this run "
+            "does not capture or verify a live Android report."
+        )
+    else:
+        projection_relation = "hypothetical_counterfactual"
+        projection_note = (
+            "Counterfactual projection; the installed app is not claimed to "
+            "emit these transformed observations."
+        )
     if contract is None:
         input_error = f"unknown instruction_id {instruction_id!r}"
         result = _empty_unknown(instruction_id, projection_id, input_error)
@@ -111,7 +127,6 @@ def create_preflight(instruction_id, projection_id, *, requested_instruction=Non
         result["operation"] = contract.operation
         result["scope"] = "preflight instruction/contract consistency"
     else:
-        projection = PROJECTIONS.get(projection_id)
         unsupported = (projection is None or projection["transform"] == "unsupported"
                        or projection["transform"].startswith("contradict:"))
         if unsupported:
@@ -151,6 +166,11 @@ def create_preflight(instruction_id, projection_id, *, requested_instruction=Non
         "instruction_id": instruction_id,
         "requested_instruction": requested_instruction,
         "projection_id": projection_id,
+        "projection_context": {
+            "classification": projection_relation,
+            "current_app_configuration_verified": False,
+            "note": projection_note,
+        },
         "analysis_result": result,
         "source_hashes": {path.name: _file_hash(path) for path in SOURCE_FILES},
         "fixture_hash": result.get("state_domain_hash"),

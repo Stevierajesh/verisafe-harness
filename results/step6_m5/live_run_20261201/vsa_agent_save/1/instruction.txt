@@ -1,0 +1,5 @@
+Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click
+    [0]: InventoryItem(item_name=Gadget, item_quantity=(3.0, >=)) ∧ SelectedItem(selected_item_name=Gadget) ∧ CurrentScreen(active_screen=ItemDetails) → SellGadget()
+    [1]: InventoryItem(item_name=Gadget, item_quantity=(3.0, <)) ∧ SelectedItem(selected_item_name=Gadget) ∧ CurrentScreen(active_screen=ItemDetails) → Done()
+    [2]: SellGadget() → Done()
+

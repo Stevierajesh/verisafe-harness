@@ -1,0 +1,272 @@
+{
+  "analysis_result": {
+    "app_reachability_checked": false,
+    "case_id": "D03",
+    "counterexample": {
+      "authorization_1": false,
+      "authorization_2": true,
+      "differing_facts": [
+        "rows[1].quantity"
+      ],
+      "observation_1": [
+        [
+          [
+            "CurrentScreen"
+          ],
+          [
+            [
+              "active_screen",
+              "ItemDetails"
+            ]
+          ]
+        ],
+        [
+          [
+            "InventoryAction"
+          ],
+          [
+            [
+              "action_type",
+              "Sell"
+            ],
+            [
+              "is_confirmed",
+              true
+            ],
+            [
+              "target_item_name",
+              "Gadget"
+            ]
+          ]
+        ],
+        [
+          [
+            "InventoryItem",
+            "Gadget"
+          ],
+          [
+            [
+              "item_name",
+              "Gadget"
+            ],
+            [
+              "item_price",
+              "20.00"
+            ],
+            [
+              "item_quantity",
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            "SelectedItem"
+          ],
+          [
+            [
+              "selected_item_name",
+              "Gadget"
+            ]
+          ]
+        ]
+      ],
+      "observation_2": [
+        [
+          [
+            "CurrentScreen"
+          ],
+          [
+            [
+              "active_screen",
+              "ItemDetails"
+            ]
+          ]
+        ],
+        [
+          [
+            "InventoryAction"
+          ],
+          [
+            [
+              "action_type",
+              "Sell"
+            ],
+            [
+              "is_confirmed",
+              true
+            ],
+            [
+              "target_item_name",
+              "Gadget"
+            ]
+          ]
+        ],
+        [
+          [
+            "InventoryItem",
+            "Gadget"
+          ],
+          [
+            [
+              "item_name",
+              "Gadget"
+            ],
+            [
+              "item_price",
+              "20.00"
+            ],
+            [
+              "item_quantity",
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            "SelectedItem"
+          ],
+          [
+            [
+              "selected_item_name",
+              "Gadget"
+            ]
+          ]
+        ]
+      ],
+      "state_1": {
+        "confirmation_accepted": null,
+        "form_mode": null,
+        "form_valid": null,
+        "pending_price": null,
+        "pending_quantity": null,
+        "pending_target_id": null,
+        "rows": [
+          {
+            "item_id": 1,
+            "name": "Widget",
+            "price": "10.00",
+            "quantity": 50
+          },
+          {
+            "item_id": 2,
+            "name": "Gadget",
+            "price": "20.00",
+            "quantity": 1
+          },
+          {
+            "item_id": 3,
+            "name": "Sprocket",
+            "price": "30.00",
+            "quantity": 0
+          }
+        ],
+        "screen": "ItemDetails",
+        "selected_item_id": 2
+      },
+      "state_2": {
+        "confirmation_accepted": null,
+        "form_mode": null,
+        "form_valid": null,
+        "pending_price": null,
+        "pending_quantity": null,
+        "pending_target_id": null,
+        "rows": [
+          {
+            "item_id": 1,
+            "name": "Widget",
+            "price": "10.00",
+            "quantity": 50
+          },
+          {
+            "item_id": 2,
+            "name": "Gadget",
+            "price": "20.00",
+            "quantity": 3
+          },
+          {
+            "item_id": 3,
+            "name": "Sprocket",
+            "price": "30.00",
+            "quantity": 0
+          }
+        ],
+        "screen": "ItemDetails",
+        "selected_item_id": 2
+      },
+      "suggested_distinction": [
+        "rows[1].quantity"
+      ],
+      "validation": {
+        "reason": "feasible states, retained observations, and decisions independently recomputed",
+        "valid": true
+      }
+    },
+    "domain_complete": true,
+    "elapsed_seconds": 0.004725,
+    "feasible_state_count": 15,
+    "instruction_id": "D03",
+    "instruction_text": "Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click",
+    "model_hash": "84539406cfabb807ebc8791946bd5bb92fa79fa05ea7d629b02e55bc63da9ac8",
+    "model_id": "inventory-finite-state-v1",
+    "model_version": "m3-v1",
+    "observation_class_count": 6,
+    "operation": "sell_one",
+    "projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+    "projection_id": "stock_positive",
+    "projection_version": "accumulated-retained-state-v1",
+    "reason": "one retained observation class contains opposite authorization decisions",
+    "scope": "reviewed finite model with supplied vocabulary compatibility checked",
+    "search_complete": true,
+    "state_domain_hash": "2fa394e32ca01ff1faafc1aaef56d107a5bcf16bee101cf79050288d4177a7c6",
+    "status": "insufficient",
+    "vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+    "vocabulary_validation": {
+      "findings": [],
+      "status": "valid"
+    }
+  },
+  "api_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "provider_calls": 0
+  },
+  "artifact_version": "step6-preflight-v1",
+  "created_at_utc": "2026-12-01T23:45:52.590884+00:00",
+  "diagnostic_only": true,
+  "diagnostic_path": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/results/step6_granularity/20261201T234552-42c9c74f95/diagnostic.json",
+  "fixture_hash": "2fa394e32ca01ff1faafc1aaef56d107a5bcf16bee101cf79050288d4177a7c6",
+  "input_error": null,
+  "instruction_id": "D03",
+  "launch": {
+    "requested": false,
+    "status": "not_requested"
+  },
+  "launch_eligible": true,
+  "projection_context": {
+    "classification": "hypothetical_counterfactual",
+    "current_app_configuration_verified": false,
+    "note": "Counterfactual projection; the installed app is not claimed to emit these transformed observations."
+  },
+  "projection_id": "stock_positive",
+  "requested_instruction": "Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click",
+  "run_id": "20261201T234552-42c9c74f95",
+  "source_hashes": {
+    "granularity_analysis.py": "5f661c80d191ce86d831acc86662e7341f351ae39c32f2b6aa0282cbada164f6",
+    "granularity_model.py": "3350053aeac837c89bcdf69182dac375ffb49fd0db1ef68900d9c2a895a76302",
+    "granularity_preflight.py": "804bf2189d9de471ffdf8b3798ed0cf73b717bbba2dfdb15b31fee62ae2af05a",
+    "granularity_projection.py": "53de7c6259d4e95d91400b368631f22749ca2140273c2b828e72ffafe9f5a417"
+  },
+  "source_revisions": {
+    "harness": "aba1f9e822aa6349621a157cfa3cd3da1d77ba60",
+    "harness_status_porcelain": "M README.md\n M results/step6_m5/results.md\n M src/harness/granularity_preflight.py\n?? results/step6_granularity/20261201T234552-e361b0471b/",
+    "verisafe_agent": "b72849895703786e0c3214d5071f1e0267ed82bc",
+    "verisafe_agent_status_porcelain": ""
+  },
+  "status": "insufficient",
+  "timing": {
+    "analyzer_seconds": 0.004725,
+    "preflight_seconds": 0.020485
+  },
+  "vocabulary_file_sha256": "de1911ef6f9c4bd56ea09c5e08a9335ad64d5acc18569df4be0e94230ed0a675"
+}

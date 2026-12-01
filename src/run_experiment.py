@@ -136,6 +136,11 @@ def main():
                      help="Projection to analyze before launch; requires --preflight-instruction-id.")
     args = ap.parse_args()
 
+    # M3A runs with VeriSafeAgent as its working directory. Keep result and
+    # screenshot paths absolute so a relative --results-dir never creates an
+    # untracked results/ tree inside the system-under-test repository.
+    args.results_dir = os.path.abspath(args.results_dir)
+
     if args.list:
         for name, spec in CONDITIONS.items():
             print(f"{name}:\n  {spec['description']}\n")

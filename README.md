@@ -330,6 +330,18 @@ report is saved and the VSA launcher is not called. This prevents a mismatched
 task, missing contract, or unimplemented projection from being presented as
 a meaningful analysis.
 
+Every report also records `projection_context`. `stock_positive`, price
+bands, identity coarsening, and other non-exact projections are explicitly
+classified as `hypothetical_counterfactual`; they do not describe observations
+the installed app currently emits. `full` is labeled
+`modeled_current_app_interface_unverified`: it models exact declared report
+values, but the preflight does not capture a device report and does not claim
+runtime configuration verification. The field
+`current_app_configuration_verified` is therefore false for all projections.
+The runner resolves `--results-dir` to an absolute path before starting M3A,
+so screenshots and logs remain in the harness results tree rather than the
+VeriSafeAgent working directory.
+
 The no-API integration tests use a stub launcher to verify that the report
 exists before launch, that insufficient and analyzer-unknown reports remain
 non-enforcing, and that invalid inputs do not launch. Run them with:
@@ -337,6 +349,12 @@ non-enforcing, and that invalid inputs do not launch. Run them with:
 ```bash
 python3 -m unittest tests.test_granularity_preflight -v
 ```
+
+A real VSA/M3A integration run is recorded in
+`results/step6_m5/live_retry_20261201/`. The report was written before launch;
+the two-round trial reached Gadget details but ended at the round cap before
+Sell completed. The exact test suite predates the latest projection metadata
+and path-normalization edits and has not been rerun after them.
 
 ## Known confounds and how they're handled
 
