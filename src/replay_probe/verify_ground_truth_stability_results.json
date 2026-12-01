@@ -1,0 +1,3540 @@
+{
+  "app_name": "com.example.inventory",
+  "vsa_root": "/home/stevie/Desktop/theFuture/human-computer-interaction/VeriSafeAgent",
+  "n_samples_per_instruction": 5,
+  "target_instruction_ids": [
+    "INS-02",
+    "INS-04",
+    "INS-09",
+    "INS-10"
+  ],
+  "samples": [
+    {
+      "instruction_id": "INS-02",
+      "instruction_text": "Change the price of Gadget to 12.50",
+      "flow": "edit_price",
+      "sample_index": 1,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 4
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 287,
+          "total_tokens": 4549
+        },
+        {
+          "prompt_tokens": 5162,
+          "completion_tokens": 360,
+          "total_tokens": 5522
+        }
+      ],
+      "openai_total_tokens": 10071,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemDetails",
+          "action_args": {},
+          "action_str": "NavigateToItemDetails()",
+          "formula_str": "CurrentScreen(active_screen=Home)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "Home",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "NavigateToItemDetails() \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemDetails",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_price=(12.5, ==), form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "12.5",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 4,
+      "action_chain_ordered": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-02",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 6.8
+    },
+    {
+      "instruction_id": "INS-02",
+      "instruction_text": "Change the price of Gadget to 12.50",
+      "flow": "edit_price",
+      "sample_index": 2,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 4
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 282,
+          "total_tokens": 4544
+        },
+        {
+          "prompt_tokens": 5142,
+          "completion_tokens": 355,
+          "total_tokens": 5497
+        }
+      ],
+      "openai_total_tokens": 10041,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemDetails",
+          "action_args": {},
+          "action_str": "NavigateToItemDetails()",
+          "formula_str": "CurrentScreen(active_screen=Home)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "Home",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "NavigateToItemDetails() \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemDetails",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 ItemEdit(target_item_name=Gadget, input_item_price=(12.5, ==), form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "12.5",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 4,
+      "action_chain_ordered": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-02",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 6.97
+    },
+    {
+      "instruction_id": "INS-02",
+      "instruction_text": "Change the price of Gadget to 12.50",
+      "flow": "edit_price",
+      "sample_index": 3,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 4
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 277,
+          "total_tokens": 4539
+        },
+        {
+          "prompt_tokens": 5132,
+          "completion_tokens": 343,
+          "total_tokens": 5475
+        }
+      ],
+      "openai_total_tokens": 10014,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemDetails",
+          "action_args": {},
+          "action_str": "NavigateToItemDetails()",
+          "formula_str": "CurrentScreen(active_screen=Home)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "Home",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "NavigateToItemDetails() \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemDetails",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 ItemEdit(target_item_name=Gadget, input_item_price=(12.5, ==), form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "12.5",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 4,
+      "action_chain_ordered": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-02",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 7.33
+    },
+    {
+      "instruction_id": "INS-02",
+      "instruction_text": "Change the price of Gadget to 12.50",
+      "flow": "edit_price",
+      "sample_index": 4,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 4
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 290,
+          "total_tokens": 4552
+        },
+        {
+          "prompt_tokens": 5167,
+          "completion_tokens": 356,
+          "total_tokens": 5523
+        }
+      ],
+      "openai_total_tokens": 10075,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemDetails",
+          "action_args": {},
+          "action_str": "NavigateToItemDetails()",
+          "formula_str": "CurrentScreen(active_screen=Home)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "Home",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "OpenItemEdit",
+          "action_args": {},
+          "action_str": "OpenItemEdit()",
+          "formula_str": "NavigateToItemDetails() \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemDetails",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "OpenItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_price=(12.5, ==), form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "OpenItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "12.5",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemDetails",
+        "OpenItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 4,
+      "action_chain_ordered": [
+        "NavigateToItemDetails",
+        "OpenItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemDetails",
+        "OpenItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-02",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 6.86
+    },
+    {
+      "instruction_id": "INS-02",
+      "instruction_text": "Change the price of Gadget to 12.50",
+      "flow": "edit_price",
+      "sample_index": 5,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 4
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4262,
+          "completion_tokens": 282,
+          "total_tokens": 4544
+        },
+        {
+          "prompt_tokens": 5142,
+          "completion_tokens": 324,
+          "total_tokens": 5466
+        }
+      ],
+      "openai_total_tokens": 10010,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemDetails",
+          "action_args": {},
+          "action_str": "NavigateToItemDetails()",
+          "formula_str": "CurrentScreen(active_screen=Home)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "Home",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "NavigateToItemDetails() \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemDetails",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 ItemEdit(target_item_name=Gadget, input_item_price=(12.5, ==), form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "12.5",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 4,
+      "action_chain_ordered": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemDetails",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-02",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 6.3
+    },
+    {
+      "instruction_id": "INS-04",
+      "instruction_text": "Change the quantity of Gadget to 3",
+      "flow": "edit_quantity",
+      "sample_index": 1,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 204,
+          "total_tokens": 4464
+        }
+      ],
+      "openai_total_tokens": 4464,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemDetails",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_quantity=3.0, form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "3.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges()",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 3,
+      "action_chain_ordered": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-04",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 2.42
+    },
+    {
+      "instruction_id": "INS-04",
+      "instruction_text": "Change the quantity of Gadget to 3",
+      "flow": "edit_quantity",
+      "sample_index": 2,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 258,
+          "total_tokens": 4518
+        }
+      ],
+      "openai_total_tokens": 4518,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemDetails",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_quantity=3.0, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "3.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 3,
+      "action_chain_ordered": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-04",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 3.04
+    },
+    {
+      "instruction_id": "INS-04",
+      "instruction_text": "Change the quantity of Gadget to 3",
+      "flow": "edit_quantity",
+      "sample_index": 3,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 191,
+          "total_tokens": 4451
+        }
+      ],
+      "openai_total_tokens": 4451,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "CurrentScreen(active_screen=ItemEdit) \u2227 SelectedItem(selected_item_name=Gadget) \u2227 ItemEdit(target_item_name=Gadget, input_item_quantity=3.0, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "3.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges()",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "SaveChanges"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-04",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 2.53
+    },
+    {
+      "instruction_id": "INS-04",
+      "instruction_text": "Change the quantity of Gadget to 3",
+      "flow": "edit_quantity",
+      "sample_index": 4,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 234,
+          "total_tokens": 4494
+        }
+      ],
+      "openai_total_tokens": 4494,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemDetails",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_quantity=3.0, form_mode=Edit, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "3.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Edit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 3,
+      "action_chain_ordered": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-04",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 2.37
+    },
+    {
+      "instruction_id": "INS-04",
+      "instruction_text": "Change the quantity of Gadget to 3",
+      "flow": "edit_quantity",
+      "sample_index": 5,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 1,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4260,
+          "completion_tokens": 258,
+          "total_tokens": 4518
+        }
+      ],
+      "openai_total_tokens": 4518,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "NavigateToItemEdit",
+          "action_args": {},
+          "action_str": "NavigateToItemEdit()",
+          "formula_str": "CurrentScreen(active_screen=ItemDetails) \u2227 SelectedItem(selected_item_name=Gadget)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemDetails",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "SelectedItem",
+              "is_action": false,
+              "args": {
+                "selected_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "SaveChanges",
+          "action_args": {},
+          "action_str": "SaveChanges()",
+          "formula_str": "NavigateToItemEdit() \u2227 CurrentScreen(active_screen=ItemEdit) \u2227 ItemEdit(target_item_name=Gadget, input_item_quantity=3.0, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "NavigateToItemEdit",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEdit",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "3.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveChanges() \u2227 InventoryAction(action_type=UpdateItem, target_item_name=Gadget, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveChanges",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "UpdateItem",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Gadget",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "chain_length": 3,
+      "action_chain_ordered": [
+        "NavigateToItemEdit",
+        "SaveChanges",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "observed_action_facts": [
+        "NavigateToItemEdit",
+        "SaveChanges"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-04",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit",
+          "SelectedItem"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 3.05
+    },
+    {
+      "instruction_id": "INS-09",
+      "instruction_text": "Add a new item named Cog with a price of 5.00 and a quantity of 20",
+      "flow": "create",
+      "sample_index": 1,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4272,
+          "completion_tokens": 246,
+          "total_tokens": 4518
+        },
+        {
+          "prompt_tokens": 5094,
+          "completion_tokens": 248,
+          "total_tokens": 5342
+        }
+      ],
+      "openai_total_tokens": 9860,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "SaveNewItem",
+          "action_args": {},
+          "action_str": "SaveNewItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Cog, input_item_price=5.0, input_item_quantity=20.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "5.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "20.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveNewItem() \u2227 InventoryAction(action_type=Create, target_item_name=Cog, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveNewItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "SaveNewItem"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "SaveNewItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "SaveNewItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-09",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 4.63
+    },
+    {
+      "instruction_id": "INS-09",
+      "instruction_text": "Add a new item named Cog with a price of 5.00 and a quantity of 20",
+      "flow": "create",
+      "sample_index": 2,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4272,
+          "completion_tokens": 216,
+          "total_tokens": 4488
+        },
+        {
+          "prompt_tokens": 5033,
+          "completion_tokens": 277,
+          "total_tokens": 5310
+        }
+      ],
+      "openai_total_tokens": 9798,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateItem",
+          "action_args": {},
+          "action_str": "CreateItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Cog, input_item_price=5.0, input_item_quantity=20.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "5.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "20.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "CreateItem()",
+          "preconditions": [
+            {
+              "predicate": "CreateItem",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateItem",
+        "Done"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "CreateItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-09",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 5.72
+    },
+    {
+      "instruction_id": "INS-09",
+      "instruction_text": "Add a new item named Cog with a price of 5.00 and a quantity of 20",
+      "flow": "create",
+      "sample_index": 3,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4272,
+          "completion_tokens": 232,
+          "total_tokens": 4504
+        },
+        {
+          "prompt_tokens": 5065,
+          "completion_tokens": 302,
+          "total_tokens": 5367
+        }
+      ],
+      "openai_total_tokens": 9871,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateItem",
+          "action_args": {},
+          "action_str": "CreateItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Cog, input_item_price=5.0, input_item_quantity=20.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "5.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "20.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "CreateItem() \u2227 InventoryAction(action_type=Create, target_item_name=Cog, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "CreateItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateItem",
+        "Done"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "CreateItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-09",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 5.57
+    },
+    {
+      "instruction_id": "INS-09",
+      "instruction_text": "Add a new item named Cog with a price of 5.00 and a quantity of 20",
+      "flow": "create",
+      "sample_index": 4,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 3,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4272,
+          "completion_tokens": 243,
+          "total_tokens": 4515
+        },
+        {
+          "prompt_tokens": 5087,
+          "completion_tokens": 325,
+          "total_tokens": 5412
+        },
+        {
+          "prompt_tokens": 6351,
+          "completion_tokens": 241,
+          "total_tokens": 6592
+        }
+      ],
+      "openai_total_tokens": 16519,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateItem",
+          "action_args": {},
+          "action_str": "CreateItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Cog, input_item_price=(5.0, ==), input_item_quantity=(20.0, ==), form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "5.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "20.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "CreateItem()",
+          "preconditions": [
+            {
+              "predicate": "CreateItem",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateItem",
+        "Done"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "CreateItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-09",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 8.66
+    },
+    {
+      "instruction_id": "INS-09",
+      "instruction_text": "Add a new item named Cog with a price of 5.00 and a quantity of 20",
+      "flow": "create",
+      "sample_index": 5,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 3,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4272,
+          "completion_tokens": 204,
+          "total_tokens": 4476
+        },
+        {
+          "prompt_tokens": 5009,
+          "completion_tokens": 276,
+          "total_tokens": 5285
+        },
+        {
+          "prompt_tokens": 6333,
+          "completion_tokens": 269,
+          "total_tokens": 6602
+        }
+      ],
+      "openai_total_tokens": 16363,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateItem",
+          "action_args": {},
+          "action_str": "CreateItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Cog, input_item_price=(5.0, ==), input_item_quantity=(20.0, ==), form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Cog",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "5.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "20.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "CreateItem()",
+          "preconditions": [
+            {
+              "predicate": "CreateItem",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateItem",
+        "Done"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "CreateItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-09",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 9.7
+    },
+    {
+      "instruction_id": "INS-10",
+      "instruction_text": "Add a new item named Flange with a price of 45.00 and a quantity of 2",
+      "flow": "create",
+      "sample_index": 1,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4273,
+          "completion_tokens": 249,
+          "total_tokens": 4522
+        },
+        {
+          "prompt_tokens": 5103,
+          "completion_tokens": 196,
+          "total_tokens": 5299
+        }
+      ],
+      "openai_total_tokens": 9821,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "SaveNewItem",
+          "action_args": {},
+          "action_str": "SaveNewItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Flange, input_item_price=45.0, input_item_quantity=2.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "45.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "2.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveNewItem()",
+          "preconditions": [
+            {
+              "predicate": "SaveNewItem",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "SaveNewItem"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "SaveNewItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "SaveNewItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-10",
+        "observed": [
+          "CurrentScreen",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem",
+          "SelectedItem"
+        ],
+        "required_but_absent": [
+          "InventoryAction"
+        ],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": false
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 5.93
+    },
+    {
+      "instruction_id": "INS-10",
+      "instruction_text": "Add a new item named Flange with a price of 45.00 and a quantity of 2",
+      "flow": "create",
+      "sample_index": 2,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4273,
+          "completion_tokens": 236,
+          "total_tokens": 4509
+        },
+        {
+          "prompt_tokens": 5077,
+          "completion_tokens": 225,
+          "total_tokens": 5302
+        }
+      ],
+      "openai_total_tokens": 9811,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "SaveNewItem",
+          "action_args": {},
+          "action_str": "SaveNewItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Flange, input_item_price=45.0, input_item_quantity=2.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "45.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "2.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveNewItem() \u2227 InventoryAction(action_type=Create, target_item_name=Flange)",
+          "preconditions": [
+            {
+              "predicate": "SaveNewItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "SaveNewItem"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "SaveNewItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "SaveNewItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-10",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem",
+          "SelectedItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 5.89
+    },
+    {
+      "instruction_id": "INS-10",
+      "instruction_text": "Add a new item named Flange with a price of 45.00 and a quantity of 2",
+      "flow": "create",
+      "sample_index": 3,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 3,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4273,
+          "completion_tokens": 236,
+          "total_tokens": 4509
+        },
+        {
+          "prompt_tokens": 5077,
+          "completion_tokens": 295,
+          "total_tokens": 5372
+        },
+        {
+          "prompt_tokens": 6477,
+          "completion_tokens": 329,
+          "total_tokens": 6806
+        }
+      ],
+      "openai_total_tokens": 16687,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "SaveNewItem",
+          "action_args": {},
+          "action_str": "SaveNewItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Flange, input_item_price=(4500.0, ==), input_item_quantity=(2.0, ==), form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "4500.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "2.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "SaveNewItem() \u2227 InventoryAction(action_type=Create, target_item_name=Flange, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "SaveNewItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "Done",
+        "SaveNewItem"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "SaveNewItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "SaveNewItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-10",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem",
+          "SelectedItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 9.61
+    },
+    {
+      "instruction_id": "INS-10",
+      "instruction_text": "Add a new item named Flange with a price of 45.00 and a quantity of 2",
+      "flow": "create",
+      "sample_index": 4,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 3
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 4,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4273,
+          "completion_tokens": 236,
+          "total_tokens": 4509
+        },
+        {
+          "prompt_tokens": 5076,
+          "completion_tokens": 314,
+          "total_tokens": 5390
+        },
+        {
+          "prompt_tokens": 6515,
+          "completion_tokens": 297,
+          "total_tokens": 6812
+        },
+        {
+          "prompt_tokens": 8481,
+          "completion_tokens": 293,
+          "total_tokens": 8774
+        }
+      ],
+      "openai_total_tokens": 25485,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateItem",
+          "action_args": {},
+          "action_str": "CreateItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Flange, input_item_price=45.0, input_item_quantity=2.0, form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "45.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "2.0",
+                  "cmp_op": null,
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "ItemAdded",
+          "action_args": {},
+          "action_str": "ItemAdded()",
+          "formula_str": "CreateItem() \u2227 InventoryAction(action_type=Create, target_item_name=Flange, is_confirmed=True)",
+          "preconditions": [
+            {
+              "predicate": "CreateItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "ItemAdded()",
+          "preconditions": [
+            {
+              "predicate": "ItemAdded",
+              "is_action": true,
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateItem",
+        "Done",
+        "ItemAdded"
+      ],
+      "chain_length": 3,
+      "action_chain_ordered": [
+        "CreateItem",
+        "ItemAdded",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateItem",
+        "ItemAdded"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-10",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem",
+          "SelectedItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 11.77
+    },
+    {
+      "instruction_id": "INS-10",
+      "instruction_text": "Add a new item named Flange with a price of 45.00 and a quantity of 2",
+      "flow": "create",
+      "sample_index": 5,
+      "encode_attempts": [
+        {
+          "attempt": 1,
+          "temperature": 0.0,
+          "seed": 42,
+          "num_chcs_produced": 2
+        }
+      ],
+      "num_encoder_calls": 1,
+      "openai_chat_completion_calls": 2,
+      "openai_chat_completion_usage": [
+        {
+          "prompt_tokens": 4273,
+          "completion_tokens": 236,
+          "total_tokens": 4509
+        },
+        {
+          "prompt_tokens": 5077,
+          "completion_tokens": 231,
+          "total_tokens": 5308
+        }
+      ],
+      "openai_total_tokens": 9817,
+      "un_encodable": false,
+      "zero_chcs": false,
+      "chcs": [
+        {
+          "index": 0,
+          "action_name": "CreateNewItem",
+          "action_args": {},
+          "action_str": "CreateNewItem()",
+          "formula_str": "CurrentScreen(active_screen=ItemEntry) \u2227 ItemEdit(target_item_name=Flange, input_item_price=(45.0, ==), input_item_quantity=(2.0, ==), form_mode=Create, is_form_valid=True)",
+          "preconditions": [
+            {
+              "predicate": "CurrentScreen",
+              "is_action": false,
+              "args": {
+                "active_screen": {
+                  "value": "ItemEntry",
+                  "cmp_op": null,
+                  "type": "Enum"
+                }
+              }
+            },
+            {
+              "predicate": "ItemEdit",
+              "is_action": false,
+              "args": {
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "input_item_price": {
+                  "value": "45.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "input_item_quantity": {
+                  "value": "2.0",
+                  "cmp_op": "Equal",
+                  "type": "Number"
+                },
+                "form_mode": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_form_valid": {
+                  "value": "True",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "action_name": "Done",
+          "action_args": {},
+          "action_str": "Done()",
+          "formula_str": "CreateNewItem() \u2227 InventoryAction(action_type=Create, target_item_name=Flange)",
+          "preconditions": [
+            {
+              "predicate": "CreateNewItem",
+              "is_action": true,
+              "args": {}
+            },
+            {
+              "predicate": "InventoryAction",
+              "is_action": false,
+              "args": {
+                "action_type": {
+                  "value": "Create",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "target_item_name": {
+                  "value": "Flange",
+                  "cmp_op": null,
+                  "type": "Enum"
+                },
+                "is_confirmed": {
+                  "value": "*",
+                  "cmp_op": null,
+                  "type": "Boolean"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "action_names": [
+        "CreateNewItem",
+        "Done"
+      ],
+      "chain_length": 2,
+      "action_chain_ordered": [
+        "CreateNewItem",
+        "Done"
+      ],
+      "observed_state_predicates": [
+        "CurrentScreen",
+        "InventoryAction",
+        "ItemEdit"
+      ],
+      "observed_action_facts": [
+        "CreateNewItem"
+      ],
+      "unexpected_other_predicates": [],
+      "verify_ground_truth_result": {
+        "instruction_id": "INS-10",
+        "observed": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_required": [
+          "CurrentScreen",
+          "InventoryAction",
+          "ItemEdit"
+        ],
+        "declared_unrelated": [
+          "InventoryItem",
+          "SelectedItem"
+        ],
+        "required_but_absent": [],
+        "unrelated_but_present": [],
+        "present_but_undeclared": [],
+        "valid": true
+      },
+      "action_names_with_item_baked_in": [],
+      "wall_seconds": 5.73
+    }
+  ],
+  "encoder_calls_total": 20,
+  "openai_chat_completion_calls_total": 40,
+  "openai_total_tokens": 206688,
+  "embedding_cache_entries_before": 4,
+  "embedding_cache_entries_after": 4,
+  "embedding_cache_file_used": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/src/replay_probe/.embedding_cache/embedding_cache.pkl",
+  "embedding_cache_redirected_away_from_vsa_repo": true
+}
