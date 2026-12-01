@@ -1,0 +1,543 @@
+{
+  "artifact_version": "step6-m3-v1",
+  "results": [
+    {
+      "app_reachability_checked": false,
+      "case_id": "M3-positive-stock-normal-sell",
+      "elapsed_seconds": 0.00241,
+      "feasible_state_count": 9,
+      "instruction_id": "INS-05",
+      "instruction_text": "Sell one Gadget",
+      "model_hash": "2497226610e58f37f5797278f9078e21b6434d2f44d8643ac3dcfb0afb11cb42",
+      "model_id": "inventory-finite-state-v1",
+      "model_version": "m3-v1",
+      "observation_class_count": 3,
+      "operation": "sell_one",
+      "projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+      "projection_id": "stock_positive",
+      "projection_version": "accumulated-retained-state-v1",
+      "reason": "all feasible states were exhaustively grouped",
+      "scope": "reviewed finite model only",
+      "search_complete": true,
+      "status": "adequate",
+      "vocabulary_hash": null
+    },
+    {
+      "app_reachability_checked": false,
+      "case_id": "M3-positive-stock-conditional-sell",
+      "counterexample": {
+        "authorization_1": false,
+        "authorization_2": true,
+        "differing_facts": [
+          "rows[1].quantity"
+        ],
+        "observation_1": [
+          [
+            [
+              "CurrentScreen"
+            ],
+            [
+              [
+                "active_screen",
+                "ItemDetails"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryAction"
+            ],
+            [
+              [
+                "action_type",
+                "Sell"
+              ],
+              [
+                "is_confirmed",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryItem",
+              "Gadget"
+            ],
+            [
+              [
+                "item_name",
+                "Gadget"
+              ],
+              [
+                "item_price",
+                "20.00"
+              ],
+              [
+                "item_quantity",
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "SelectedItem"
+            ],
+            [
+              [
+                "selected_item_name",
+                "Gadget"
+              ]
+            ]
+          ]
+        ],
+        "observation_2": [
+          [
+            [
+              "CurrentScreen"
+            ],
+            [
+              [
+                "active_screen",
+                "ItemDetails"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryAction"
+            ],
+            [
+              [
+                "action_type",
+                "Sell"
+              ],
+              [
+                "is_confirmed",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryItem",
+              "Gadget"
+            ],
+            [
+              [
+                "item_name",
+                "Gadget"
+              ],
+              [
+                "item_price",
+                "20.00"
+              ],
+              [
+                "item_quantity",
+                1
+              ]
+            ]
+          ],
+          [
+            [
+              "SelectedItem"
+            ],
+            [
+              [
+                "selected_item_name",
+                "Gadget"
+              ]
+            ]
+          ]
+        ],
+        "state_1": {
+          "confirmation_accepted": null,
+          "form_mode": null,
+          "form_valid": null,
+          "pending_price": null,
+          "pending_quantity": null,
+          "pending_target_id": null,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 50
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 1
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "selected_item_id": 2
+        },
+        "state_2": {
+          "confirmation_accepted": null,
+          "form_mode": null,
+          "form_valid": null,
+          "pending_price": null,
+          "pending_quantity": null,
+          "pending_target_id": null,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 50
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 3
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "selected_item_id": 2
+        },
+        "suggested_distinction": [
+          "rows[1].quantity"
+        ],
+        "validation": {
+          "reason": "feasible states, retained observations, and decisions independently recomputed",
+          "valid": true
+        }
+      },
+      "elapsed_seconds": 0.00159,
+      "feasible_state_count": 9,
+      "instruction_id": "D03",
+      "instruction_text": "Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click",
+      "model_hash": "87e645fef08e8bc0ce4a84fc824ada4d402868cbf07f390ed949415a49cc4a27",
+      "model_id": "inventory-finite-state-v1",
+      "model_version": "m3-v1",
+      "observation_class_count": 3,
+      "operation": "sell_one",
+      "projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+      "projection_id": "stock_positive",
+      "projection_version": "accumulated-retained-state-v1",
+      "reason": "one retained observation class contains opposite authorization decisions",
+      "scope": "reviewed finite model only",
+      "search_complete": true,
+      "status": "insufficient",
+      "vocabulary_hash": null
+    },
+    {
+      "app_reachability_checked": false,
+      "case_id": "M3-price-band-save",
+      "counterexample": {
+        "authorization_1": false,
+        "authorization_2": true,
+        "differing_facts": [
+          "pending_price"
+        ],
+        "observation_1": [
+          [
+            [
+              "CurrentScreen"
+            ],
+            [
+              [
+                "active_screen",
+                "ItemEdit"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryAction"
+            ],
+            [
+              [
+                "action_type",
+                "UpdateItem"
+              ],
+              [
+                "is_confirmed",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryItem",
+              "Gadget"
+            ],
+            [
+              [
+                "item_name",
+                "Gadget"
+              ],
+              [
+                "item_price",
+                "20.00"
+              ],
+              [
+                "item_quantity",
+                5
+              ]
+            ]
+          ],
+          [
+            [
+              "ItemEdit"
+            ],
+            [
+              [
+                "form_mode",
+                "Edit"
+              ],
+              [
+                "input_item_price",
+                "10.00"
+              ],
+              [
+                "input_item_quantity",
+                5
+              ],
+              [
+                "is_form_valid",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "SelectedItem"
+            ],
+            [
+              [
+                "selected_item_name",
+                "Gadget"
+              ]
+            ]
+          ]
+        ],
+        "observation_2": [
+          [
+            [
+              "CurrentScreen"
+            ],
+            [
+              [
+                "active_screen",
+                "ItemEdit"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryAction"
+            ],
+            [
+              [
+                "action_type",
+                "UpdateItem"
+              ],
+              [
+                "is_confirmed",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "InventoryItem",
+              "Gadget"
+            ],
+            [
+              [
+                "item_name",
+                "Gadget"
+              ],
+              [
+                "item_price",
+                "20.00"
+              ],
+              [
+                "item_quantity",
+                5
+              ]
+            ]
+          ],
+          [
+            [
+              "ItemEdit"
+            ],
+            [
+              [
+                "form_mode",
+                "Edit"
+              ],
+              [
+                "input_item_price",
+                "10.00"
+              ],
+              [
+                "input_item_quantity",
+                5
+              ],
+              [
+                "is_form_valid",
+                true
+              ],
+              [
+                "target_item_name",
+                "Gadget"
+              ]
+            ]
+          ],
+          [
+            [
+              "SelectedItem"
+            ],
+            [
+              [
+                "selected_item_name",
+                "Gadget"
+              ]
+            ]
+          ]
+        ],
+        "state_1": {
+          "confirmation_accepted": null,
+          "form_mode": "Edit",
+          "form_valid": true,
+          "pending_price": "15.00",
+          "pending_quantity": 5,
+          "pending_target_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 50
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 5
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "selected_item_id": 2
+        },
+        "state_2": {
+          "confirmation_accepted": null,
+          "form_mode": "Edit",
+          "form_valid": true,
+          "pending_price": "12.50",
+          "pending_quantity": 5,
+          "pending_target_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 50
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 5
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "selected_item_id": 2
+        },
+        "suggested_distinction": [
+          "pending_price"
+        ],
+        "validation": {
+          "reason": "feasible states, retained observations, and decisions independently recomputed",
+          "valid": true
+        }
+      },
+      "elapsed_seconds": 0.001189,
+      "feasible_state_count": 6,
+      "instruction_id": "D04",
+      "instruction_text": "Set Gadget's price to $12.50",
+      "model_hash": "fc49408ee5c3acd623f5f94fbd5a5c3b5746210a1d1f92308dae594653e871bd",
+      "model_id": "inventory-finite-state-v1",
+      "model_version": "m3-v1",
+      "observation_class_count": 3,
+      "operation": "update_item",
+      "projection_hash": "e0f687e744474ca3bb69cd49fd2a23c15e6e429d5068b76b03c38604fe0b5217",
+      "projection_id": "price_band_10_19_99",
+      "projection_version": "accumulated-retained-state-v1",
+      "reason": "one retained observation class contains opposite authorization decisions",
+      "scope": "reviewed finite model only",
+      "search_complete": true,
+      "status": "insufficient",
+      "vocabulary_hash": null
+    },
+    {
+      "app_reachability_checked": false,
+      "case_id": "M3-resource-limit",
+      "elapsed_seconds": 0.000223,
+      "feasible_state_count": 1,
+      "instruction_id": "D03",
+      "instruction_text": "Sell exactly one Gadget unit only if stock is at least three immediately before the Sell click",
+      "model_hash": "8e289101fa0d49369bf3c24d9771c44324dc69519cd9d8f995e8647578ea101c",
+      "model_id": "inventory-finite-state-v1",
+      "model_version": "m3-v1",
+      "observation_class_count": 1,
+      "operation": "sell_one",
+      "projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+      "projection_id": "stock_positive",
+      "projection_version": "accumulated-retained-state-v1",
+      "reason": "state or time resource limit reached before exhaustive search",
+      "scope": "reviewed finite model only",
+      "search_complete": false,
+      "status": "unknown",
+      "vocabulary_hash": null
+    }
+  ]
+}

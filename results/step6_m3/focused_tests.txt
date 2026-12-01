@@ -1,0 +1,25 @@
+test_finite_domains_are_explicit_and_all_generated_states_feasible (tests.test_granularity_model.GranularityModelTests.test_finite_domains_are_explicit_and_all_generated_states_feasible) ... ok
+test_infeasible_selected_row_and_false_delete_confirmation (tests.test_granularity_model.GranularityModelTests.test_infeasible_selected_row_and_false_delete_confirmation) ... ok
+test_invalid_form_is_infeasible_not_authorized (tests.test_granularity_model.GranularityModelTests.test_invalid_form_is_infeasible_not_authorized) ... ok
+test_step5_authorization_labels_remain_consistent (tests.test_granularity_model.GranularityModelTests.test_step5_authorization_labels_remain_consistent) ... ok
+test_stock_boundaries_and_conditional_threshold (tests.test_granularity_model.GranularityModelTests.test_stock_boundaries_and_conditional_threshold) ... ok
+test_exact_and_band_projection_for_pending_price (tests.test_granularity_projection.GranularityProjectionTests.test_exact_and_band_projection_for_pending_price) ... ok
+test_identity_coarsening_includes_prior_reports (tests.test_granularity_projection.GranularityProjectionTests.test_identity_coarsening_includes_prior_reports) ... ok
+test_identity_projection_uses_defined_semantic_summary_predicates (tests.test_granularity_projection.GranularityProjectionTests.test_identity_projection_uses_defined_semantic_summary_predicates) ... ok
+test_numeric_projection_outputs_remain_numeric (tests.test_granularity_projection.GranularityProjectionTests.test_numeric_projection_outputs_remain_numeric) ... ok
+test_positive_stock_merges_one_and_five_but_not_zero (tests.test_granularity_projection.GranularityProjectionTests.test_positive_stock_merges_one_and_five_but_not_zero) ... ok
+test_redundant_exact_price_channel_restores_separation (tests.test_granularity_projection.GranularityProjectionTests.test_redundant_exact_price_channel_restores_separation) ... ok
+test_save_reports_both_required_pending_values (tests.test_granularity_projection.GranularityProjectionTests.test_save_reports_both_required_pending_values) ... ok
+test_vocabulary_names_and_types_match_real_schema (tests.test_granularity_projection.GranularityProjectionTests.test_vocabulary_names_and_types_match_real_schema) ... ok
+test_adequate_positive_stock_for_one_unit_sell (tests.test_granularity_analysis.GranularityAnalysisTests.test_adequate_positive_stock_for_one_unit_sell) ... ok
+test_insufficient_positive_stock_for_three_unit_threshold (tests.test_granularity_analysis.GranularityAnalysisTests.test_insufficient_positive_stock_for_three_unit_threshold) ... ok
+test_insufficient_price_band_witness_is_numeric_and_serializable (tests.test_granularity_analysis.GranularityAnalysisTests.test_insufficient_price_band_witness_is_numeric_and_serializable) ... ok
+test_no_feasible_states_and_zero_bound_are_unknown (tests.test_granularity_analysis.GranularityAnalysisTests.test_no_feasible_states_and_zero_bound_are_unknown) ... ok
+test_repeated_runs_have_same_witness (tests.test_granularity_analysis.GranularityAnalysisTests.test_repeated_runs_have_same_witness) ... ok
+test_resource_exhaustion_and_incomplete_domains_are_unknown (tests.test_granularity_analysis.GranularityAnalysisTests.test_resource_exhaustion_and_incomplete_domains_are_unknown) ... ok
+test_serialized_witness_tampering_is_detected (tests.test_granularity_analysis.GranularityAnalysisTests.test_serialized_witness_tampering_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.016s
+
+OK
