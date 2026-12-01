@@ -5,3 +5,7 @@ __pycache__/
 # string_similarity.py here so its atexit hook cannot dirty a tracked file in
 # the VeriSafeAgent repo. Generated, never meaningful to version.
 src/replay_probe/.embedding_cache/
+
+# Per-cell save directories the matrix runner hands to VeriSafeAgent. Scratch
+# output, one per cell, regenerated on every run.
+src/replay_probe/.matrix_saves/
