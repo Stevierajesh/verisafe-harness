@@ -91,7 +91,12 @@ def check_clean_before_batch():
     status = _git_status(config.VERISAFE_REPO)
     unexpected = [
         line for line in status.splitlines()
-        if not any(tag in line for tag in (".claude/", ".env", ".venv/"))
+        # Ignored entries ("!! ...") are not a dirty tree. Bytecode, adb
+        # scratch files and the embedding cache used to be tracked upstream
+        # and were gitignored precisely because every run rewrites them; they
+        # are expected to be present and are not evidence of a bad teardown.
+        if not line.startswith("!!")
+        and not any(tag in line for tag in (".claude/", ".env", ".venv/"))
     ]
     if unexpected:
         raise RepoIntegrityError(
