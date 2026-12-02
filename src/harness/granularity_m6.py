@@ -120,7 +120,7 @@ def build_development_comparison(manifest_path=MANIFEST_PATH):
         ).PROJECTIONS[fixture["projection"]]["transform"]
         rows.append({
             "case_id": fixture["id"], "partition": "development/regression",
-            "instruction_id": fixture["contract"], "operation": contract.operation,
+            "instruction_id": contract.instruction_id, "operation": contract.operation,
             "expected": fixture["expected"], "projection_id": fixture["projection"],
             "projection_context": (
                 "hypothetical_counterfactual" if projection_transform != "exact"

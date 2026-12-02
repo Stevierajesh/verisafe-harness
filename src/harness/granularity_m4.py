@@ -11,6 +11,7 @@ from granularity_model import (
     feasible, state_for_seed, update_state,
 )
 from granularity_projection import PROJECTIONS, projected_vocabulary
+from granularity_manifest import build_declarative_case
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,28 +39,31 @@ def _synthetic_price_vocabulary():
 
 
 def build_fixture(case):
-    contract = CONTRACTS[case["contract"]]
-    recipe = case["recipe"]
-    if recipe == "gadget_stock_1_5":
-        states = tuple(state_for_seed("Gadget", quantity=q) for q in (1, 5))
-    elif recipe == "gadget_pending_price_12_50_15_00":
-        states = tuple(update_state("Gadget", price, pending_quantity=5)
-                       for price in (Decimal("12.50"), Decimal("15.00")))
-    elif recipe == "equalized_delete_target_pair":
-        states = _equalized_delete_pair()
-    elif recipe == "delete_with_infeasible_false_confirmation":
-        states = (
-            delete_state("Sprocket", confirmation=True),
-            delete_state("Widget", confirmation=True),
-            delete_state("Sprocket", confirmation=False),
-        )
-    elif recipe == "joint_price_stock_pair":
-        states = (
-            update_state("Gadget", Decimal("15.00"), stored_quantity=1),
-            update_state("Gadget", Decimal("12.50"), stored_quantity=3),
-        )
+    if isinstance(case.get("contract"), dict):
+        _case_id, contract, states, _projection = build_declarative_case(case)
     else:
-        raise ValueError(f"unknown M4 state recipe {recipe!r}")
+        contract = CONTRACTS[case["contract"]]
+        recipe = case["recipe"]
+        if recipe == "gadget_stock_1_5":
+            states = tuple(state_for_seed("Gadget", quantity=q) for q in (1, 5))
+        elif recipe == "gadget_pending_price_12_50_15_00":
+            states = tuple(update_state("Gadget", price, pending_quantity=5)
+                           for price in (Decimal("12.50"), Decimal("15.00")))
+        elif recipe == "equalized_delete_target_pair":
+            states = _equalized_delete_pair()
+        elif recipe == "delete_with_infeasible_false_confirmation":
+            states = (
+                delete_state("Sprocket", confirmation=True),
+                delete_state("Widget", confirmation=True),
+                delete_state("Sprocket", confirmation=False),
+            )
+        elif recipe == "joint_price_stock_pair":
+            states = (
+                update_state("Gadget", Decimal("15.00"), stored_quantity=1),
+                update_state("Gadget", Decimal("12.50"), stored_quantity=3),
+            )
+        else:
+            raise ValueError(f"unknown M4 state recipe {recipe!r}")
 
     if case.get("vocabulary") == "synthetic_exact_price":
         vocabulary = _synthetic_price_vocabulary()

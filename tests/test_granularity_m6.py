@@ -1,8 +1,10 @@
 import json
 import hashlib
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import patch
 from pathlib import Path
 
@@ -15,11 +17,14 @@ from granularity_m6 import (  # noqa: E402
     schema_existence_check,
 )
 from granularity_m4 import build_fixture, MANIFEST  # noqa: E402
+from granularity_model import CONTRACTS  # noqa: E402
 from granularity_projection import accumulated_observation  # noqa: E402
 from harness.granularity_m6_vsa import (  # noqa: E402
     parse_vocabulary_with_vsa, run_vsa_development_arm,
 )
 from harness.granularity_m6_vsa import VSA_CELL_MANIFEST  # noqa: E402
+from harness import config as harness_config  # noqa: E402
+from harness.run_granularity_m6 import main as run_m6_cli  # noqa: E402
 
 
 class GranularityM6Tests(unittest.TestCase):
@@ -77,6 +82,108 @@ class GranularityM6Tests(unittest.TestCase):
         self.assertEqual(result["partition"], "public development subset")
         self.assertEqual([case["case_id"] for case in result["cases"]], ["D03"])
         self.assertFalse(result["held_out_evaluation_accessed"])
+
+    def test_declarative_manifest_accepts_new_instruction_and_raw_state_pair(self):
+        custom_case = {
+            "id": "TEMP-DECLARATIVE-PRICE-17",
+            "contract": {
+                "instruction_id": "TEMP-INSTRUCTION-17",
+                "text": "Set Gadget's price to $17.25 only if stock is at least four before Save",
+                "operation": "update_item",
+                "target_name": "Gadget",
+                "required_price": "17.25",
+                "minimum_stock": 4,
+                "required_mode": "Edit",
+            },
+            "states": [
+                {
+                    "selected_item_id": 2,
+                    "rows": [
+                        {"item_id": 1, "name": "Widget", "price": "10.00", "quantity": 50},
+                        {"item_id": 2, "name": "Gadget", "price": "20.00", "quantity": 4},
+                        {"item_id": 3, "name": "Sprocket", "price": "30.00", "quantity": 0},
+                    ],
+                    "screen": "ItemEdit", "pending_target_id": 2,
+                    "pending_price": "17.25", "pending_quantity": 4,
+                    "form_mode": "Edit", "form_valid": True,
+                },
+                {
+                    "selected_item_id": 2,
+                    "rows": [
+                        {"item_id": 1, "name": "Widget", "price": "10.00", "quantity": 50},
+                        {"item_id": 2, "name": "Gadget", "price": "20.00", "quantity": 4},
+                        {"item_id": 3, "name": "Sprocket", "price": "30.00", "quantity": 0},
+                    ],
+                    "screen": "ItemEdit", "pending_target_id": 2,
+                    "pending_price": "18.25", "pending_quantity": 4,
+                    "form_mode": "Edit", "form_valid": True,
+                },
+            ],
+            "projection": "price_band_10_19_99",
+            "expected": "insufficient",
+        }
+        self.assertNotIn(custom_case["contract"]["instruction_id"], CONTRACTS)
+        self.assertNotIn(custom_case["id"], {row["id"] for row in MANIFEST["cases"]})
+        self.assertNotIn("recipe", custom_case)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_root = Path(temporary)
+            manifest_path = temporary_root / "independent_public_synthetic.json"
+            manifest_path.write_text(json.dumps({
+                "partition": "temporary declarative adapter test",
+                "cases": [custom_case],
+            }))
+            result = build_development_comparison(manifest_path)
+            output_root = temporary_root / "cli_results"
+            with patch.object(harness_config, "RESULTS_DIR", str(output_root)):
+                with patch.object(sys, "argv", [
+                    "run_granularity_m6.py", "--fixture-manifest", str(manifest_path),
+                    "--run-id", "custom-manifest-smoke",
+                ]):
+                    with redirect_stdout(io.StringIO()) as stdout:
+                        run_m6_cli()
+            cli_summary = json.loads(stdout.getvalue())
+            cli_report = json.loads(Path(cli_summary["checker_artifact"]).read_text())
+
+        row = result["cases"][0]
+        self.assertEqual(result["case_count"], 1)
+        self.assertEqual(row["case_id"], custom_case["id"])
+        self.assertEqual(row["instruction_id"], custom_case["contract"]["instruction_id"])
+        self.assertEqual(row["task_aware_analyzer"], "insufficient")
+        self.assertEqual(cli_report["case_count"], 1)
+        self.assertEqual(cli_report["cases"][0]["case_id"], custom_case["id"])
+        self.assertFalse(cli_report["held_out_evaluation_accessed"])
+        self.assertTrue(row["analyzer_witness_validation"]["valid"])
+        witness = row["analyzer_witness"]
+        self.assertEqual(
+            {witness["state_1"]["pending_price"], witness["state_2"]["pending_price"]},
+            {"17.25", "18.25"},
+        )
+        self.assertEqual(witness["observation_1"], witness["observation_2"])
+        self.assertFalse(result["held_out_evaluation_accessed"])
+
+    def test_declarative_manifest_rejects_infeasible_state_values(self):
+        case = {
+            "id": "TEMP-INFEASIBLE",
+            "contract": {
+                "instruction_id": "TEMP-INSTRUCTION",
+                "text": "Sell Gadget",
+                "operation": "sell_one",
+                "target_name": "Gadget",
+                "minimum_stock": 1,
+            },
+            "states": [{
+                "selected_item_id": 99,
+                "rows": [{"item_id": 2, "name": "Gadget", "price": "20.00", "quantity": 5}],
+            }, {
+                "selected_item_id": 99,
+                "rows": [{"item_id": 2, "name": "Gadget", "price": "20.00", "quantity": 5}],
+            }],
+            "projection": "full",
+            "expected": "unknown",
+        }
+        with self.assertRaisesRegex(ValueError, "selected row does not exist"):
+            build_fixture(case)
 
     def test_report_coarsening_and_vocabulary_semantics_match(self):
         cases = {case["id"]: case for case in MANIFEST["cases"]}

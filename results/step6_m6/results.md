@@ -145,3 +145,31 @@ focused M1–M6 suite passed 46/46 tests; exact output is
 `m6-corrected-20261202/focused_tests.txt`. The held-out evaluation remains
 untouched. Corrected source and development outputs are ready for the final
 M6 freeze; none of these VSA decisions represents an app execution result.
+
+## RUN-034 — declarative manifest adapter
+
+`src/harness/granularity_manifest.py` adds a recipe-free manifest form for
+new evaluation cases. A case may provide a contract object (instruction ID
+and text, operation, target, and required values) and explicit raw states
+(stored rows, selected item, screen, and pending/confirmation fields). The
+adapter builds `InstructionContract`, `InventoryState`, and `StoredRow`
+objects without consulting the development `CONTRACTS` table or recipe names.
+It validates field names and primitive types, requires finite nonnegative
+decimal prices, and rejects any state the reference feasibility rules mark
+unreachable. The analyzer and its grouping/witness algorithms are unchanged.
+
+The regression uses temporary case ID `TEMP-DECLARATIVE-PRICE-17` and
+instruction ID `TEMP-INSTRUCTION-17`, absent from the D/H manifests and
+`CONTRACTS`. Its instruction requires Gadget at $17.25 with at least four
+units before Save. Explicit feasible states use pending prices $17.25 and
+$18.25, both at stock 4, under the existing $10.00–$19.99 band projection.
+The adapter accepts this new contract/state pair, the M6 CLI scores the
+temporary manifest without code changes, and the analyzer returns an
+insufficient collision with a revalidated witness. A separate test confirms
+an absent selected row is rejected as infeasible. No held-out cases were
+created, loaded, or inspected.
+
+The complete focused M1–M6 suite passed **48/48 tests**; exact output is
+`m6-declarative-adapter-20261202/focused_tests.txt`. This satisfies the M6
+custom-manifest interface gate. Step 7 remains unrun; the implementation can
+now be frozen without revealing the independent evaluation set.
