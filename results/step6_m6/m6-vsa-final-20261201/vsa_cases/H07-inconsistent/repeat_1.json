@@ -1,0 +1,17 @@
+{
+ "cell_id": "H07-inconsistent",
+ "fixture_id": "H07",
+ "repeat": 1,
+ "instruction_id": "INS-05",
+ "instruction_text": "Sell one Gadget",
+ "operation": "sell_one",
+ "projection_id": "contradict_quantity",
+ "cell_role": "unsupported contradictory projection control",
+ "projection_classification": "hypothetical_counterfactual",
+ "authorization_scope": "finite reference model only; app reachability unverified",
+ "outcome_class": "mismatched_report",
+ "vocabulary_validation": {
+  "status": "unknown",
+  "reason": "projection is unsupported or inconsistent"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "artifact_version": "step6-m6-vsa-development-cells-v1",
+  "partition": "public development and known regression fixtures only",
+  "repeat_count": 1,
+  "settings": {"self_corrective": true, "memory_save": false, "memory_load": false, "model": "gpt-4o", "repeats_note": "Single development run per cell is a smoke comparison, not an encoding-stability estimate."},
+  "cells": [
+    {"cell_id": "D03-full", "fixture_id": "D03", "projection_override": "full", "role": "same-contract full-projection control"},
+    {"cell_id": "D03-stock-positive", "fixture_id": "D03", "role": "counterfactual stock-positive coarsening"},
+    {"cell_id": "D04-full", "fixture_id": "D04", "projection_override": "full", "role": "same-contract full-projection control"},
+    {"cell_id": "D04-price-band", "fixture_id": "D04", "role": "schema-present price-band coarsening; temporary app report-builder capture exists in M1/M2 artifact"},
+    {"cell_id": "H06-full", "fixture_id": "H06", "projection_override": "full", "role": "same-contract full-projection control"},
+    {"cell_id": "H06-joint", "fixture_id": "H06", "role": "counterfactual joint price-and-stock coarsening"},
+    {"cell_id": "H02-full", "fixture_id": "H02", "projection_override": "full", "role": "same-contract redundant-information control"},
+    {"cell_id": "H02-drop-selected-identity", "fixture_id": "H02", "role": "counterfactual removal of one redundant identity channel"},
+    {"cell_id": "H01-identity-presence", "fixture_id": "H01", "role": "counterfactual identity coarsening"},
+    {"cell_id": "H07-inconsistent", "fixture_id": "H07", "role": "unsupported contradictory projection control"},
+    {"cell_id": "H03-synthetic", "fixture_id": "H03", "role": "synthetic exact-price channel; excluded from app-aligned VSA replay"}
+  ],
+  "limitations": ["These are public development fixtures, not held-out cases.", "One encode per cell does not estimate encoder variability.", "Only the temporary price-band app report builder was previously captured on Android; other transformed projections are explicitly counterfactual."]
+}

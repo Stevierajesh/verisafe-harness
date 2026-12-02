@@ -1,0 +1,85 @@
+{
+ "run_id": "m6-vsa-development-3-20261201",
+ "checker_artifact": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/results/step6_m6/m6-vsa-development-3-20261201/development_comparison.json",
+ "vsa_arm_status": "completed",
+ "held_out_evaluation_accessed": false,
+ "scorecard": {
+  "schema_existence": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 7,
+     "insufficient": 0,
+     "unknown": 0
+    }
+   },
+   "precision": null,
+   "conservative_recall": 0.0,
+   "conditional_recall": 0.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 7,
+     "insufficient": 0,
+     "unknown": 0
+    }
+   },
+   "precision": null,
+   "conservative_recall": 0.0,
+   "conditional_recall": 0.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 7,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "vsa_cell_outcomes": {
+  "D03-full": "vsa_decision",
+  "D03-stock-positive": "vsa_decision",
+  "D04-full": "vsa_decision",
+  "D04-price-band": "vsa_decision",
+  "H06-full": "vsa_decision",
+  "H06-joint": "vsa_decision",
+  "H02-full": "vsa_decision",
+  "H02-drop-selected-identity": "vsa_decision",
+  "H01-identity-presence": "vsa_decision",
+  "H07-inconsistent": "mismatched_report",
+  "H03-synthetic": "unbuildable"
+ },
+ "vsa_arm_artifact": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/results/step6_m6/m6-vsa-development-3-20261201/native_vsa_development.json"
+}

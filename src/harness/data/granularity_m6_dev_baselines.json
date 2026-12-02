@@ -1,0 +1,57 @@
+{
+  "artifact_version": "step6-m6-manual-baselines-v1",
+  "partition": "public development and known regression fixtures only",
+  "authoring": {
+    "schema_existence_checker": "Manually enumerated operation-linked predicate fields and primitive types from the predeclared app interface.",
+    "required_field_checker": "Manually enumerated instruction requirement dependencies; alternative fields are explicit per requirement.",
+    "authoring_effort_minutes": null,
+    "authoring_effort_status": "not measured"
+  },
+  "operations": {
+    "sell_one": {
+      "schema_requirements": {
+        "CurrentScreen": {"active_screen": "Enum"},
+        "InventoryItem": {"item_name": "Enum", "item_quantity": "Number"},
+        "SelectedItem": {"selected_item_name": "Enum"}
+      },
+      "manual_requirements": {
+        "target_identity": {"any_of": [["SelectedItem", "selected_item_name"], ["InventoryItem", "item_name"]]},
+        "stock_condition": {"any_of": [["InventoryItem", "item_quantity"]]},
+        "decisive_screen": {"any_of": [["CurrentScreen", "active_screen"]]}
+      }
+    },
+    "delete": {
+      "schema_requirements": {
+        "CurrentScreen": {"active_screen": "Enum"},
+        "InventoryItem": {"item_name": "Enum"},
+        "SelectedItem": {"selected_item_name": "Enum"},
+        "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}
+      },
+      "manual_requirements": {
+        "target_identity": {"any_of": [["SelectedItem", "selected_item_name"], ["InventoryItem", "item_name"], ["InventoryAction", "target_item_name"]]},
+        "confirmation": {"any_of": [["InventoryAction", "is_confirmed"]]},
+        "decisive_screen": {"any_of": [["CurrentScreen", "active_screen"]]}
+      }
+    },
+    "update_item": {
+      "schema_requirements": {
+        "CurrentScreen": {"active_screen": "Enum"},
+        "SelectedItem": {"selected_item_name": "Enum"},
+        "InventoryItem": {"item_name": "Enum", "item_quantity": "Number"},
+        "ItemEdit": {"target_item_name": "Enum", "input_item_price": "Number", "input_item_quantity": "Number", "form_mode": "Enum", "is_form_valid": "Boolean"},
+        "InventoryAction": {"action_type": "Enum", "target_item_name": "Enum", "is_confirmed": "Boolean"}
+      },
+      "manual_requirements": {
+        "target_identity": {"any_of": [["SelectedItem", "selected_item_name"], ["ItemEdit", "target_item_name"]]},
+        "requested_price": {"any_of": [["ItemEdit", "input_item_price"]]},
+        "valid_edit_mode": {"all_of": [["ItemEdit", "form_mode"], ["ItemEdit", "is_form_valid"]]},
+        "decisive_screen": {"any_of": [["CurrentScreen", "active_screen"]]}
+      }
+    }
+  },
+  "limitations": [
+    "These manifests check definition and field existence only; they do not inspect report values or retained-state projection semantics.",
+    "The manual dependency map is privileged and was authored by the implementer; authoring time was not measured.",
+    "D/H cases are development/regression fixtures and are not a held-out evaluation set."
+  ]
+}

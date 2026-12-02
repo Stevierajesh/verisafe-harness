@@ -1,0 +1,382 @@
+{
+ "artifact_version": "step6-m6-development-comparison-v1",
+ "partition": "public development and known regression fixtures only",
+ "held_out_evaluation_accessed": false,
+ "fixture_manifest_sha256": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e",
+ "manual_baseline_manifest": "src/harness/data/granularity_m6_dev_baselines.json",
+ "manual_baseline_manifest_sha256": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+ "manual_authoring_effort_minutes": null,
+ "manual_authoring_effort_status": "not measured",
+ "case_count": 14,
+ "scoring_note": "Schema and manual checkers observe definitions/fields only; they do not inspect values or projections. Unknown-labeled H07 is excluded from binary metrics.",
+ "scores": {
+  "schema_existence": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 7,
+     "insufficient": 0,
+     "unknown": 0
+    }
+   },
+   "precision": null,
+   "conservative_recall": 0.0,
+   "conditional_recall": 0.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 7,
+     "insufficient": 0,
+     "unknown": 0
+    }
+   },
+   "precision": null,
+   "conservative_recall": 0.0,
+   "conditional_recall": 0.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 7,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "cases": [
+  {
+   "case_id": "D01",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "adequate",
+   "projection_id": "full",
+   "projection_context": "modeled_current_app_interface_unverified",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  },
+  {
+   "case_id": "D02",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "adequate",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  },
+  {
+   "case_id": "D03",
+   "partition": "development/regression",
+   "instruction_id": "D03",
+   "operation": "sell_one",
+   "expected": "insufficient",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "D04",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_10_19_99",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "D05",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "insufficient",
+   "projection_id": "identity_presence",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "D06",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "full",
+   "projection_context": "modeled_current_app_interface_unverified",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  },
+  {
+   "case_id": "H01",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "insufficient",
+   "projection_id": "identity_presence",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "H02",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "drop_selected_identity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  },
+  {
+   "case_id": "H03",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "adequate",
+   "projection_id": "price_band_10_19_99_with_duplicate_exact",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  },
+  {
+   "case_id": "H04",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_10_19_99",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "H05",
+   "partition": "development/regression",
+   "instruction_id": "D03",
+   "operation": "sell_one",
+   "expected": "insufficient",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "H06",
+   "partition": "development/regression",
+   "instruction_id": "H06",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient"
+  },
+  {
+   "case_id": "H07",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "unknown",
+   "projection_id": "contradict_quantity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "unknown"
+  },
+  {
+   "case_id": "H08",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "irrelevant_price_coarse",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate"
+  }
+ ],
+ "run_id": "m6-20261201-development",
+ "created_at_utc": "2026-12-02T00:05:57.284854+00:00",
+ "source_revisions": {
+  "harness": {
+   "head": "44c55074737552fa020d5dd7d90de0a63d6c5bf9",
+   "status_porcelain": "?? src/harness/data/granularity_m6_dev_baselines.json\n?? src/harness/data/granularity_m6_vsa_cells.json\n?? src/harness/granularity_m6.py\n?? src/harness/granularity_m6_vsa.py\n?? src/harness/run_granularity_m6.py\n?? tests/test_granularity_m6.py"
+  },
+  "verisafe_agent": {
+   "head": "b72849895703786e0c3214d5071f1e0267ed82bc",
+   "status_porcelain": ""
+  }
+ },
+ "source_hashes": {
+  "granularity_m6.py": "b108ae5777cc43efcd714484f243637d38ef76ec4553694059632dce3f898963",
+  "granularity_m4.py": "eaabc0450168ff45f882aaf71b89fffd133ba19f422812d1ef1117bef8f6891f",
+  "granularity_analysis.py": "5f661c80d191ce86d831acc86662e7341f351ae39c32f2b6aa0282cbada164f6",
+  "granularity_model.py": "3350053aeac837c89bcdf69182dac375ffb49fd0db1ef68900d9c2a895a76302",
+  "granularity_projection.py": "53de7c6259d4e95d91400b368631f22749ca2140273c2b828e72ffafe9f5a417",
+  "granularity_m6_dev_baselines.json": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+  "granularity_m4_dev_fixtures.json": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e"
+ },
+ "vsa_arm_requested": false,
+ "vsa_arm_status": "not_requested"
+}
