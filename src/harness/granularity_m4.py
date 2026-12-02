@@ -10,7 +10,7 @@ from granularity_model import (
     CONTRACTS, InventoryState, SEED_ROWS, StoredRow, authorized, delete_state,
     feasible, state_for_seed, update_state,
 )
-from granularity_projection import PROJECTIONS, identity_coarse_vocabulary
+from granularity_projection import PROJECTIONS, projected_vocabulary
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,12 +61,11 @@ def build_fixture(case):
     else:
         raise ValueError(f"unknown M4 state recipe {recipe!r}")
 
-    if case.get("vocabulary") == "identity_coarse":
-        vocabulary = identity_coarse_vocabulary(BASE_VOCABULARY)
-    elif case.get("vocabulary") == "synthetic_exact_price":
+    if case.get("vocabulary") == "synthetic_exact_price":
         vocabulary = _synthetic_price_vocabulary()
     else:
         vocabulary = BASE_VOCABULARY
+    vocabulary = projected_vocabulary(vocabulary, case["projection"])
     return contract, states, vocabulary
 
 

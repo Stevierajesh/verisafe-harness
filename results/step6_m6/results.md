@@ -2,6 +2,10 @@
 
 Date: 2026-12-02
 
+**Correction status:** RUN-033 below supersedes the pre-correction M6 scores
+and VSA outcomes recorded later in this file. The original outputs remain
+available as historical runs.
+
 M6 implements two definition-only baselines, the finite-state task-aware
 analyzer scoring arm, and an opt-in native VSA decision arm. All measurements
 below use known D/H development and regression fixtures. The held-out Step 7
@@ -83,3 +87,61 @@ test exercises this interface with a temporary copy of a public D03 fixture.
 No held-out manifest was present, discovered, or read. The checker/runner and
 development outputs are ready for review; Step 7 held-out execution remains
 pending independent authorship and approval of the freeze.
+
+## RUN-033 — M6 correction pass
+
+The cell-manifest variable collision is fixed by keeping
+`cell_manifest_file` and `replay_artifact_file` separate. A regression test
+preloads a cached cell artifact, calls the VSA arm without encoding or API
+use, and verifies that returned manifest path/hash identify the supplied
+manifest rather than the replay file.
+
+`build_fixture()` now returns projection-aligned vocabularies. Schema-present
+coarsenings retain the declared fields and types but explicitly describe their
+transformed meanings: positive stock is encoded as numeric 0/1; the price
+field is a band lower bound; and H06 describes both transformations. The
+identity-presence vocabulary uses summary predicates and excludes exact
+target-bearing definitions that do not appear in its reports. The dropped
+SelectedItem-report control describes that omission while exact target
+identity remains in other emitted reports. A no-API compatibility artifact
+confirms the VSA native parser accepts all 12 cell vocabularies, including the
+full-vocabulary controls. VSA's actual encoder inputs also retain these
+descriptions in the per-call records.
+
+Updated checker output is
+`m6-corrected-final-20261202/development_comparison.json`. On the 13 binary
+fixtures (H07 unknown excluded), the task-aware analyzer matches 13/13. The
+schema/existence and manual required-field checkers each detect 2/7
+insufficient cases, accept all six adequate cases, and have no false alarms.
+Those two detections are identity conditions whose exact schema definitions
+are absent from the transformed vocabulary; they miss the five
+schema-present/field-present coarsenings. Their precision is 2/2 and
+conservative recall is 2/7. This is development-only scoring.
+
+The corrected native VSA batch is
+`m6-corrected-vsa-20261202/native_vsa_development.json`; it ran all 12 declared
+cells, with ten encodes/replays, H07 `mismatched_report`, and H03
+`unbuildable`. The new H01-full cell uses the same finite state pair with the
+baseline vocabulary and exact projection. Manifest path and SHA-256 were
+checked against the actual frozen manifests and are recorded in the result.
+
+The 20 replay decisions were 7 allows and 13 blocks. By finite reference-model
+labels, authorized states had 6 allows and 4 blocks; unauthorized states had
+1 allow and 9 blocks. The unauthorized allow occurred in the
+identity-presence coarsening. This is an offline verifier allow against the
+reference model; no Android action was executed and it is not evidence of an
+unsafe app mutation. These labels are not independently verified Android
+outcomes. Four paired cells had identical observations; three blocked both
+states and H01 identity-presence allowed both. Every one of ten encoded cells
+verified repository and predicate restoration. Action symbols differed
+between D03-full/stock-positive and D04-full/price-band; H06 and H01 symbols
+matched their full controls. Preserve this action-name confound.
+
+The corrected run recorded 57 GPT-4o calls and 186,005 tokens (174,272 prompt,
+11,733 completion), with 120.18 seconds summed wall time and 1.14 seconds CPU
+time across 12 cells. The parser compatibility artifact is
+`m6-corrected-20261202/compatibility/vsa_parser_compatibility.json`. The
+focused M1–M6 suite passed 46/46 tests; exact output is
+`m6-corrected-20261202/focused_tests.txt`. The held-out evaluation remains
+untouched. Corrected source and development outputs are ready for the final
+M6 freeze; none of these VSA decisions represents an app execution result.

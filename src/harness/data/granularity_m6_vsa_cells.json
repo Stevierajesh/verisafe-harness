@@ -10,6 +10,7 @@
     {"cell_id": "D04-price-band", "fixture_id": "D04", "role": "schema-present price-band coarsening; temporary app report-builder capture exists in M1/M2 artifact"},
     {"cell_id": "H06-full", "fixture_id": "H06", "projection_override": "full", "role": "same-contract full-projection control"},
     {"cell_id": "H06-joint", "fixture_id": "H06", "role": "counterfactual joint price-and-stock coarsening"},
+    {"cell_id": "H01-full", "fixture_id": "H01", "projection_override": "full", "vocabulary_override": "baseline", "role": "same-contract full-vocabulary and full-projection control"},
     {"cell_id": "H02-full", "fixture_id": "H02", "projection_override": "full", "role": "same-contract redundant-information control"},
     {"cell_id": "H02-drop-selected-identity", "fixture_id": "H02", "role": "counterfactual removal of one redundant identity channel"},
     {"cell_id": "H01-identity-presence", "fixture_id": "H01", "role": "counterfactual identity coarsening"},

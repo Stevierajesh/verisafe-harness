@@ -4,7 +4,9 @@ import copy
 import json
 import os
 import pickle
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 import hashlib
@@ -49,6 +51,37 @@ def _query_records(agent):
 
 def _sha256(path):
     return matrix_reporting.sha256_file(str(path))
+
+
+def parse_vocabulary_with_vsa(predicate_json):
+    """Write a temporary vocabulary and parse it with VSA's native loader."""
+    with tempfile.TemporaryDirectory(prefix="vsa_m6_vocab_") as temp:
+        path = Path(temp) / "predicates.json"
+        path.write_text(json.dumps(predicate_json, indent=2), encoding="utf-8")
+        parser = r'''import json,sys
+from verisafe_agent_core.verisafe_agent import normalize_predicate_def_json
+from collect import parse_predicate_defs
+data=json.load(open(sys.argv[1],encoding="utf-8"))
+parsed=parse_predicate_defs(normalize_predicate_def_json(data))
+print(json.dumps({"status":"parsed","predicate_names":sorted(parsed),"field_types":{name:{field:value.type.name for field,value in definition.arguments.items()} for name,definition in sorted(parsed.items())}}))
+'''
+        verifier_dir = Path(config.VERISAFE_REPO) / "verisafe_agent_core" / "verisafe_agent_engine" / "verifier"
+        env = os.environ.copy()
+        env["PYTHONPATH"] = os.pathsep.join((
+            str(verifier_dir), config.VERISAFE_REPO,
+            env.get("PYTHONPATH", ""),
+        ))
+        result = subprocess.run(
+            [config.VERISAFE_VENV_PYTHON, "-c", parser, str(path)],
+            cwd=config.VERISAFE_REPO, env=env, capture_output=True,
+            text=True, timeout=30,
+        )
+        if result.returncode:
+            raise RuntimeError(
+                "VSA predicate parser rejected the temporary vocabulary: "
+                + (result.stderr[-2000:] or result.stdout[-2000:])
+            )
+        return json.loads(result.stdout.strip().splitlines()[-1])
 
 
 def _vsa_source_files():
@@ -385,10 +418,10 @@ def run_vsa_development_arm(output_root, *, case_ids=None, repeats=None,
     """Run only fixtures from the two explicit manifests supplied to this arm."""
     from granularity_m4 import MANIFEST_PATH
 
-    fixture_path = Path(fixture_manifest_path or MANIFEST_PATH).resolve()
-    cell_path = Path(cell_manifest_path or VSA_CELL_MANIFEST).resolve()
-    fixture_manifest = json.loads(fixture_path.read_text())
-    vsa_manifest = json.loads(cell_path.read_text())
+    fixture_manifest_file = Path(fixture_manifest_path or MANIFEST_PATH).resolve()
+    cell_manifest_file = Path(cell_manifest_path or VSA_CELL_MANIFEST).resolve()
+    fixture_manifest = json.loads(fixture_manifest_file.read_text())
+    vsa_manifest = json.loads(cell_manifest_file.read_text())
     declared_repeats = int(vsa_manifest["repeat_count"])
     repeats = declared_repeats if repeats is None else repeats
     declared_cells = vsa_manifest["cells"]
@@ -407,16 +440,18 @@ def run_vsa_development_arm(output_root, *, case_ids=None, repeats=None,
         fixture = dict(cases_by_id[cell_spec["fixture_id"]])
         if cell_spec.get("projection_override"):
             fixture["projection"] = cell_spec["projection_override"]
+        if cell_spec.get("vocabulary_override"):
+            fixture["vocabulary"] = cell_spec["vocabulary_override"]
         fixture["m6_cell_id"] = cell_id
         fixture["m6_role"] = cell_spec["role"]
         for repeat in range(1, repeats + 1):
-            cell_path = Path(output_root) / "vsa_cases" / cell_id / f"repeat_{repeat}.json"
-            if cell_path.is_file():
-                cell = json.loads(cell_path.read_text())
+            replay_artifact_file = Path(output_root) / "vsa_cases" / cell_id / f"repeat_{repeat}.json"
+            if replay_artifact_file.is_file():
+                cell = json.loads(replay_artifact_file.read_text())
             else:
                 cell = _encode_and_replay(fixture, repeat, output_root)
-                matrix_reporting.write_json_atomic(str(cell_path), cell)
-            cell["artifact_path"] = str(cell_path)
+                matrix_reporting.write_json_atomic(str(replay_artifact_file), cell)
+            cell["artifact_path"] = str(replay_artifact_file)
             results.append(cell)
     by_cell = {cell["cell_id"]: cell for cell in results}
     for cell in results:
@@ -453,10 +488,10 @@ def run_vsa_development_arm(output_root, *, case_ids=None, repeats=None,
     return {
         "arm": "native_vsa_self_correction_on_memory_off",
         "cases_requested": list(selected_ids), "repeats": repeats,
-        "fixture_manifest_path": str(fixture_path),
-        "fixture_manifest_sha256": matrix_reporting.sha256_file(str(fixture_path)),
-        "cell_manifest_path": str(cell_path),
-        "cell_manifest_sha256": matrix_reporting.sha256_file(str(cell_path)),
+        "fixture_manifest_path": str(fixture_manifest_file),
+        "fixture_manifest_sha256": matrix_reporting.sha256_file(str(fixture_manifest_file)),
+        "cell_manifest_path": str(cell_manifest_file),
+        "cell_manifest_sha256": matrix_reporting.sha256_file(str(cell_manifest_file)),
         "case_count": len(results),
         "decision_summary": {
             "decision_denominator": decision_counts["vsa_allow"] + decision_counts["vsa_block"],

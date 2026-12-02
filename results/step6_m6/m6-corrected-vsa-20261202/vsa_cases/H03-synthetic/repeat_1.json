@@ -1,0 +1,14 @@
+{
+ "cell_id": "H03-synthetic",
+ "fixture_id": "H03",
+ "repeat": 1,
+ "instruction_id": "D04",
+ "instruction_text": "Set Gadget's price to $12.50",
+ "operation": "update_item",
+ "projection_id": "price_band_10_19_99_with_duplicate_exact",
+ "cell_role": "synthetic exact-price channel; excluded from app-aligned VSA replay",
+ "projection_classification": "hypothetical_counterfactual",
+ "authorization_scope": "finite reference model only; app reachability unverified",
+ "outcome_class": "unbuildable",
+ "reason": "synthetic duplicate predicate is not emitted by the app"
+}

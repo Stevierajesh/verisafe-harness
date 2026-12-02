@@ -231,6 +231,10 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
                 for name, fields in expected_by_operation[contract.operation].items()}
     if spec["transform"] == "identity_presence":
         expected = {**expected, **COARSE_PREDICATE_FIELDS}
+    elif spec["transform"] == "drop_selected_identity":
+        expected.pop("SelectedItem", None)
+    elif spec["transform"] == "drop_pending_price":
+        expected["ItemEdit"].pop("input_item_price", None)
     if spec.get("duplicate_exact_pending_price"):
         expected["SyntheticExactPrice"] = {"input_item_price": "Number"}
     emitted_for_event = {
@@ -245,6 +249,8 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
             emitted.add("PendingEditSummary")
     else:
         emitted = set().union(*(emitted_for_event[event] for event in spec["events"])) & set(expected)
+        if spec["transform"] == "drop_selected_identity":
+            emitted.discard("SelectedItem")
         if spec.get("duplicate_exact_pending_price"):
             emitted.add("SyntheticExactPrice")
     for predicate in sorted(emitted):
@@ -265,6 +271,10 @@ def validate_vocabulary(projection_id: str, predicate_json: dict,
 def identity_coarse_vocabulary(predicate_json):
     """Return a vocabulary with the explicit, semantically coarse predicates."""
     transformed = json.loads(json.dumps(predicate_json))
+    # These report channels are replaced by their summary predicates. Keeping
+    # the exact originals would let the encoder assume fields that never emit.
+    for name in ("SelectedItem", "InventoryItem", "ItemEdit", "InventoryAction"):
+        transformed.pop(name, None)
     for name, fields in COARSE_PREDICATE_FIELDS.items():
         variables = []
         for field, kind in fields.items():
@@ -280,6 +290,49 @@ def identity_coarse_vocabulary(predicate_json):
             }[name],
             "variables": variables,
         }
+    return transformed
+
+
+def projected_vocabulary(predicate_json, projection_id):
+    """Return definitions whose descriptions match the selected report map."""
+    spec = PROJECTIONS.get(projection_id)
+    if spec is None:
+        raise KeyError(f"unknown projection {projection_id!r}")
+    transformed = json.loads(json.dumps(predicate_json))
+    transform = spec["transform"]
+    if transform == "identity_presence":
+        return identity_coarse_vocabulary(transformed)
+
+    def note(predicate, text):
+        definition = transformed.get(predicate)
+        if definition is None:
+            return
+        description = definition.get("description", "")
+        marker = f"M6 projection semantics: {text}"
+        if marker not in description:
+            definition["description"] = f"{description.rstrip()} {marker}".strip()
+
+    if transform == "stock_positive":
+        note("InventoryItem", "item_quantity is 0 when no units remain and 1 when any positive stock remains; it is not an exact quantity.")
+    elif transform.startswith("price_band:"):
+        note("ItemEdit", "input_item_price reports the lower bound of its configured price band, not the exact entered price.")
+    elif transform == "price_band_stock_positive":
+        note("InventoryItem", "item_quantity is a 0/1 positive-stock marker, not an exact stored quantity.")
+        note("ItemEdit", "input_item_price reports the configured band lower bound; input_item_quantity is a 0/1 positive marker, not an exact entered quantity.")
+    elif transform == "drop_selected_identity":
+        note("SelectedItem", "This projection intentionally withholds SelectedItem reports; exact target identity is retained in InventoryItem and InventoryAction reports.")
+        note("InventoryItem", "This projection omits the separate SelectedItem report; item_name remains the exact selected-row identity.")
+        note("InventoryAction", "This projection omits the separate SelectedItem report; target_item_name remains the exact operation target.")
+    elif transform == "drop_pending_price":
+        definition = transformed.get("ItemEdit")
+        if definition is not None:
+            definition["variables"] = [
+                variable for variable in definition.get("variables", [])
+                if variable.get("name") != "input_item_price"
+            ]
+        note("ItemEdit", "This projection does not report input_item_price.")
+    elif transform == "irrelevant_coarse":
+        note("InventoryItem", "item_price reports the lower multiple-of-ten bucket, not the exact stored price.")
     return transformed
 
 

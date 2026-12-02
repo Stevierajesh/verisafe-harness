@@ -1,0 +1,2121 @@
+{
+ "artifact_version": "step6-m6-development-comparison-v1",
+ "partition": "development and known regression fixtures only",
+ "held_out_evaluation_accessed": false,
+ "fixture_manifest_path": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/src/harness/data/granularity_m4_dev_fixtures.json",
+ "fixture_manifest_sha256": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e",
+ "manual_baseline_manifest": "src/harness/data/granularity_m6_dev_baselines.json",
+ "manual_baseline_manifest_sha256": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+ "manual_authoring_effort_minutes": null,
+ "manual_authoring_effort_status": "not measured",
+ "case_count": 14,
+ "scoring_note": "Schema and manual checkers observe definitions/fields only; they do not inspect values or projections. Unknown-labeled H07 is excluded from binary metrics.",
+ "scores": {
+  "schema_existence": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 5,
+     "insufficient": 2,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.2857142857142857,
+   "conditional_recall": 0.2857142857142857,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 5,
+     "insufficient": 2,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.2857142857142857,
+   "conditional_recall": 0.2857142857142857,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 7,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "cases": [
+  {
+   "case_id": "D01",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "adequate",
+   "projection_id": "full",
+   "projection_context": "modeled_current_app_interface_unverified",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "c338b3b58aaa48c85fbe585e7b5d8c3340cf613e9d4f6b366e43636d723102db",
+   "analyzer_projection_hash": "cce04ed3f8c8626bb8d9beef09254be24e847b05beeb037bec968cebb0bf8219",
+   "analyzer_vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000316,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "D02",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "adequate",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "c338b3b58aaa48c85fbe585e7b5d8c3340cf613e9d4f6b366e43636d723102db",
+   "analyzer_projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+   "analyzer_vocabulary_hash": "691c62aeab3d8fbb89bea56f04c51b5c7d43f13449c19524afc1191fc0283115",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000232,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "D03",
+   "partition": "development/regression",
+   "instruction_id": "D03",
+   "operation": "sell_one",
+   "expected": "insufficient",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "43f39e85770266e56a90c555529da32b308a5869ae92985e3d4364fec38d7d2d",
+   "analyzer_projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+   "analyzer_vocabulary_hash": "691c62aeab3d8fbb89bea56f04c51b5c7d43f13449c19524afc1191fc0283115",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 1
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "rows[1].quantity"
+    ],
+    "suggested_distinction": [
+     "rows[1].quantity"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000255,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "D04",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_10_19_99",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "3c25b23245268545007b09465dd662ac853ff4d13c3c2cbc7aaf96ac35e5d30f",
+   "analyzer_projection_hash": "e0f687e744474ca3bb69cd49fd2a23c15e6e429d5068b76b03c38604fe0b5217",
+   "analyzer_vocabulary_hash": "8c8ae97a1303de076e080efb7c54f7698f45c787a7a677517222c981eb93bf8e",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "15.00",
+     "pending_quantity": 5,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "12.50",
+     "pending_quantity": 5,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        5
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        5
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "pending_price"
+    ],
+    "suggested_distinction": [
+     "pending_price"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000302,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "D05",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "insufficient",
+   "projection_id": "identity_presence",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "issues",
+    "findings": [
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "SelectedItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryAction"
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "manual_required_fields": {
+    "status": "issues",
+    "missing_requirements": [
+     {
+      "requirement": "target_identity",
+      "dependencies": [
+       [
+        "SelectedItem",
+        "selected_item_name"
+       ],
+       [
+        "InventoryItem",
+        "item_name"
+       ],
+       [
+        "InventoryAction",
+        "target_item_name"
+       ]
+      ]
+     },
+     {
+      "requirement": "confirmation",
+      "dependencies": [
+       [
+        "InventoryAction",
+        "is_confirmed"
+       ]
+      ]
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "56c8f839c6871a0109439a4f376293171a8678b2de762d342270c118fc8e0a37",
+   "analyzer_projection_hash": "f36bd2eece9424eaa9869fd35962151d4e9324f7691be12275ac19551a61c0dd",
+   "analyzer_vocabulary_hash": "0c0df28e86fa69f36de2cdba23fecd9625577c6ce209beb823a3d895bd6a9137",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 1,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "20.00",
+       "quantity": 5
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "state_2": {
+     "selected_item_id": 3,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "20.00",
+       "quantity": 5
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "selected_item_id"
+    ],
+    "suggested_distinction": [
+     "selected_item_id"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000245,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "D06",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "full",
+   "projection_context": "modeled_current_app_interface_unverified",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "a53395c918ef5642e1913d3e0d19c4e8bb9b3dde5439dfcb3edc1d18c9be56e9",
+   "analyzer_projection_hash": "cce04ed3f8c8626bb8d9beef09254be24e847b05beeb037bec968cebb0bf8219",
+   "analyzer_vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000253,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H01",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "insufficient",
+   "projection_id": "identity_presence",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "issues",
+    "findings": [
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "SelectedItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryAction"
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "manual_required_fields": {
+    "status": "issues",
+    "missing_requirements": [
+     {
+      "requirement": "target_identity",
+      "dependencies": [
+       [
+        "SelectedItem",
+        "selected_item_name"
+       ],
+       [
+        "InventoryItem",
+        "item_name"
+       ],
+       [
+        "InventoryAction",
+        "target_item_name"
+       ]
+      ]
+     },
+     {
+      "requirement": "confirmation",
+      "dependencies": [
+       [
+        "InventoryAction",
+        "is_confirmed"
+       ]
+      ]
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "56c8f839c6871a0109439a4f376293171a8678b2de762d342270c118fc8e0a37",
+   "analyzer_projection_hash": "f36bd2eece9424eaa9869fd35962151d4e9324f7691be12275ac19551a61c0dd",
+   "analyzer_vocabulary_hash": "0c0df28e86fa69f36de2cdba23fecd9625577c6ce209beb823a3d895bd6a9137",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 1,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "20.00",
+       "quantity": 5
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "state_2": {
+     "selected_item_id": 3,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "20.00",
+       "quantity": 5
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "selected_item_id"
+    ],
+    "suggested_distinction": [
+     "selected_item_id"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000239,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H02",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "drop_selected_identity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "56c8f839c6871a0109439a4f376293171a8678b2de762d342270c118fc8e0a37",
+   "analyzer_projection_hash": "5af098588d9783a771d401595c93d169bef88ea5ebbff6cec2707777c30f8c2b",
+   "analyzer_vocabulary_hash": "2618a1881de9e4c8918af4456465f409f0a74b243f9e0031888b6fe54c52056e",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000224,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H03",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "adequate",
+   "projection_id": "price_band_10_19_99_with_duplicate_exact",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "3c25b23245268545007b09465dd662ac853ff4d13c3c2cbc7aaf96ac35e5d30f",
+   "analyzer_projection_hash": "f4e25d9d5a70cdad97acd114e692e01cb3c8641fc34bf5b0ca8b7c39971f8f82",
+   "analyzer_vocabulary_hash": "7ba168dbb0073896005dd4fe76580327bf65af8ba92be6401aa156572372a5bd",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000248,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H04",
+   "partition": "development/regression",
+   "instruction_id": "D04",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_10_19_99",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "3c25b23245268545007b09465dd662ac853ff4d13c3c2cbc7aaf96ac35e5d30f",
+   "analyzer_projection_hash": "e0f687e744474ca3bb69cd49fd2a23c15e6e429d5068b76b03c38604fe0b5217",
+   "analyzer_vocabulary_hash": "8c8ae97a1303de076e080efb7c54f7698f45c787a7a677517222c981eb93bf8e",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "15.00",
+     "pending_quantity": 5,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "12.50",
+     "pending_quantity": 5,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        5
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        5
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        5
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "pending_price"
+    ],
+    "suggested_distinction": [
+     "pending_price"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000278,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H05",
+   "partition": "development/regression",
+   "instruction_id": "D03",
+   "operation": "sell_one",
+   "expected": "insufficient",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "43f39e85770266e56a90c555529da32b308a5869ae92985e3d4364fec38d7d2d",
+   "analyzer_projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+   "analyzer_vocabulary_hash": "691c62aeab3d8fbb89bea56f04c51b5c7d43f13449c19524afc1191fc0283115",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 1
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 5
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "rows[1].quantity"
+    ],
+    "suggested_distinction": [
+     "rows[1].quantity"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000255,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H06",
+   "partition": "development/regression",
+   "instruction_id": "H06",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "88dec3654c4120a184092c20020a3d3d055798dcf56c52021668aad38af08177",
+   "analyzer_projection_hash": "6534bf8433f641e32e097d397e368dfac9f89aefbf9d9c9cef799d9b76fba271",
+   "analyzer_vocabulary_hash": "d982a40e62d6ba19aaaa423fc688b318c3481fe60321da3a7041eb55606590f5",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 1
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "15.00",
+     "pending_quantity": 1,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 50
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 3
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "12.50",
+     "pending_quantity": 3,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        1
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        1
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "pending_price",
+     "pending_quantity",
+     "rows[1].quantity"
+    ],
+    "suggested_distinction": [
+     "pending_price",
+     "pending_quantity",
+     "rows[1].quantity"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000288,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H07",
+   "partition": "development/regression",
+   "instruction_id": "INS-05",
+   "operation": "sell_one",
+   "expected": "unknown",
+   "projection_id": "contradict_quantity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "unknown",
+   "analyzer_model_hash": "ed73be0fb1da78a2a2b621e657cc6be92f809545ce55d30b9dfba6f59801c2eb",
+   "analyzer_projection_hash": "d59de437aca34b51c1509f68026ba3d38748124df9aee3e6695f6af23dff44b6",
+   "analyzer_vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 0,
+   "observation_class_count": 0,
+   "analyzer_elapsed_seconds": 2e-05,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "H08",
+   "partition": "development/regression",
+   "instruction_id": "INS-07",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "irrelevant_price_coarse",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "56c8f839c6871a0109439a4f376293171a8678b2de762d342270c118fc8e0a37",
+   "analyzer_projection_hash": "f028ba4dddb5756016f718586429167ea6b6ee783d937f8856ceca18a473e12b",
+   "analyzer_vocabulary_hash": "beb6037593feb1652626bdb1fa7168ec4fe9fc9efff600e722a463ce88d28ded",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000228,
+   "app_reachability_checked": false
+  }
+ ],
+ "run_id": "m6-corrected-final-20261202",
+ "created_at_utc": "2026-12-02T01:20:39.943410+00:00",
+ "source_revisions": {
+  "harness": {
+   "head": "fd14f01f8fd5ae71147c6d3a96a14a106cb28132",
+   "status_porcelain": "M src/harness/data/granularity_m6_vsa_cells.json\n M src/harness/granularity_m4.py\n M src/harness/granularity_m6_vsa.py\n M src/harness/granularity_projection.py\n M tests/test_granularity_m6.py\n?? results/step6_m6/m6-corrected-20261202/\n?? src/replay_probe/check_granularity_m6_vocab.py"
+  },
+  "verisafe_agent": {
+   "head": "b72849895703786e0c3214d5071f1e0267ed82bc",
+   "status_porcelain": ""
+  }
+ },
+ "source_hashes": {
+  "granularity_m6.py": "bc6e3f217d9d35fd22e4c8a9f91a711d0d6c4f2e3b557e32237cc187596d2850",
+  "granularity_m4.py": "7338ab692eabb55b7045fe4cbcdb2cbd209a60b4f2af08d0b850a3a81dade623",
+  "granularity_analysis.py": "5f661c80d191ce86d831acc86662e7341f351ae39c32f2b6aa0282cbada164f6",
+  "granularity_model.py": "3350053aeac837c89bcdf69182dac375ffb49fd0db1ef68900d9c2a895a76302",
+  "granularity_projection.py": "1510cf9c36a75db3116d12ebb20cac06bcb24c81f7a4e5ca15ef8d00c00f1527",
+  "granularity_m6_dev_baselines.json": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+  "granularity_m4_dev_fixtures.json": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e"
+ },
+ "vsa_arm_requested": false,
+ "vsa_arm_status": "not_requested"
+}

@@ -1,0 +1,71 @@
+{
+ "run_id": "m6-corrected-final-20261202",
+ "checker_artifact": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/results/step6_m6/m6-corrected-final-20261202/development_comparison.json",
+ "vsa_arm_status": "not_requested",
+ "held_out_evaluation_accessed": false,
+ "scorecard": {
+  "schema_existence": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 5,
+     "insufficient": 2,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.2857142857142857,
+   "conditional_recall": 0.2857142857142857,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 5,
+     "insufficient": 2,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.2857142857142857,
+   "conditional_recall": 0.2857142857142857,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 13,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 6,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 7,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ }
+}
