@@ -149,14 +149,11 @@ def _state(raw, contract, index):
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{label}.{field} must be Boolean or null")
 
-    is_feasible, reason = feasible(state, contract)
-    if not is_feasible:
-        raise ValueError(f"{label} is infeasible for {contract.operation}: {reason}")
     return state
 
 
 def build_declarative_case(case):
-    """Build a typed contract and fully explicit feasible states from JSON."""
+    """Build a typed contract, retaining feasible states and recording traps."""
     _object(case, "case", {
         "id", "contract", "states", "projection", "expected", "summary",
         "vocabulary", "partition", "instruction_text",
@@ -176,5 +173,49 @@ def build_declarative_case(case):
     if not isinstance(raw_states, list) or len(raw_states) < 2:
         raise ValueError("declarative case requires at least two explicit states")
     contract = _contract(case["contract"])
-    states = tuple(_state(raw, contract, index) for index, raw in enumerate(raw_states))
-    return case_id, contract, states, projection
+    feasible_states = []
+    excluded = []
+    for index, raw in enumerate(raw_states):
+        state = _state(raw, contract, index)
+        is_feasible, reason = feasible(state, contract)
+        if is_feasible:
+            feasible_states.append(state)
+        else:
+            excluded.append({"state_index": index, "reason": reason})
+    domain_metadata = {
+        "candidate_state_count": len(raw_states),
+        "feasible_state_count": len(feasible_states),
+        "infeasible_state_count": len(excluded),
+        "excluded_infeasible_states": excluded,
+    }
+    return case_id, contract, tuple(feasible_states), projection, domain_metadata
+
+
+def evaluation_metadata(manifest):
+    """Return manifest labels without assuming every external partition is dev."""
+    partition = manifest.get("partition", "unspecified manifest partition")
+    if not isinstance(partition, str) or not partition.strip():
+        raise ValueError("manifest partition must be a nonempty string")
+    declared_role = manifest.get("evaluation_role")
+    valid_roles = {"development", "regression", "held_out", "unknown"}
+    if declared_role is not None and declared_role not in valid_roles:
+        raise ValueError(f"unsupported manifest evaluation_role {declared_role!r}")
+    if declared_role == "held_out":
+        accessed = True
+    elif declared_role in ("development", "regression"):
+        accessed = False
+    elif declared_role == "unknown":
+        accessed = None
+    else:
+        normalized = partition.casefold().replace("-", "_").replace(" ", "_")
+        if any(marker in normalized for marker in ("held_out", "heldout", "sealed", "independent_evaluation")):
+            accessed = True
+        elif any(marker in normalized for marker in ("development", "regression", "public", "smoke")):
+            accessed = False
+        else:
+            accessed = None
+    return {
+        "partition": partition.strip(),
+        "evaluation_role": declared_role or "inferred",
+        "held_out_evaluation_accessed": accessed,
+    }

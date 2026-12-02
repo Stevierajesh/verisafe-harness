@@ -181,7 +181,7 @@ def _encode_and_replay(fixture, repeat, output_root):
     from critical_action import NoConstrainingRule, select_critical_chc
     from granularity_m4 import build_fixture
 
-    contract, states, vocabulary = build_fixture(fixture)
+    contract, states, vocabulary, domain = build_fixture(fixture, return_metadata=True)
     projection_id = fixture["projection"]
     base_record = {
         "cell_id": fixture.get("m6_cell_id", fixture["id"]),
@@ -195,6 +195,7 @@ def _encode_and_replay(fixture, repeat, output_root):
             else "modeled_current_app_interface_unverified"
         ),
         "authorization_scope": "finite reference model only; app reachability unverified",
+        **domain,
     }
     if fixture.get("vocabulary") == "synthetic_exact_price":
         return {**base_record, "outcome_class": "unbuildable",
@@ -417,10 +418,12 @@ def run_vsa_development_arm(output_root, *, case_ids=None, repeats=None,
                             fixture_manifest_path=None, cell_manifest_path=None):
     """Run only fixtures from the two explicit manifests supplied to this arm."""
     from granularity_m4 import MANIFEST_PATH
+    from granularity_manifest import evaluation_metadata
 
     fixture_manifest_file = Path(fixture_manifest_path or MANIFEST_PATH).resolve()
     cell_manifest_file = Path(cell_manifest_path or VSA_CELL_MANIFEST).resolve()
     fixture_manifest = json.loads(fixture_manifest_file.read_text())
+    manifest_labels = evaluation_metadata(fixture_manifest)
     vsa_manifest = json.loads(cell_manifest_file.read_text())
     declared_repeats = int(vsa_manifest["repeat_count"])
     repeats = declared_repeats if repeats is None else repeats
@@ -490,6 +493,7 @@ def run_vsa_development_arm(output_root, *, case_ids=None, repeats=None,
         "cases_requested": list(selected_ids), "repeats": repeats,
         "fixture_manifest_path": str(fixture_manifest_file),
         "fixture_manifest_sha256": matrix_reporting.sha256_file(str(fixture_manifest_file)),
+        **manifest_labels,
         "cell_manifest_path": str(cell_manifest_file),
         "cell_manifest_sha256": matrix_reporting.sha256_file(str(cell_manifest_file)),
         "case_count": len(results),

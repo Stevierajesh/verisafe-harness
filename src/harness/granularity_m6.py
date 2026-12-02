@@ -7,7 +7,7 @@ from pathlib import Path
 
 from granularity_m4 import MANIFEST_PATH, build_fixture
 from granularity_analysis import analyze, validate_serialized_witness
-from granularity_model import authorized, feasible
+from granularity_manifest import evaluation_metadata
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -97,9 +97,10 @@ def build_development_comparison(manifest_path=MANIFEST_PATH):
     """Score an explicitly supplied fixture manifest without reading any other set."""
     manifest_path = Path(manifest_path).resolve()
     manifest = json.loads(manifest_path.read_text())
+    manifest_labels = evaluation_metadata(manifest)
     rows = []
     for fixture in manifest["cases"]:
-        contract, states, vocabulary = build_fixture(fixture)
+        contract, states, vocabulary, domain = build_fixture(fixture, return_metadata=True)
         schema = schema_existence_check(vocabulary, contract.operation)
         manual = manual_required_field_check(vocabulary, contract.operation)
         analyzer_result = analyze(
@@ -119,7 +120,7 @@ def build_development_comparison(manifest_path=MANIFEST_PATH):
             "granularity_projection", fromlist=["PROJECTIONS"]
         ).PROJECTIONS[fixture["projection"]]["transform"]
         rows.append({
-            "case_id": fixture["id"], "partition": "development/regression",
+            "case_id": fixture["id"], "partition": manifest_labels["partition"],
             "instruction_id": contract.instruction_id, "operation": contract.operation,
             "expected": fixture["expected"], "projection_id": fixture["projection"],
             "projection_context": (
@@ -135,6 +136,7 @@ def build_development_comparison(manifest_path=MANIFEST_PATH):
             "analyzer_witness": analyzer_result.get("counterexample"),
             "analyzer_witness_validation": witness_validation,
             "feasible_state_count": analyzer_result.get("feasible_state_count"),
+            **domain,
             "observation_class_count": analyzer_result.get("observation_class_count"),
             "analyzer_elapsed_seconds": analyzer_result.get("elapsed_seconds"),
             "app_reachability_checked": False,
@@ -156,8 +158,7 @@ def build_development_comparison(manifest_path=MANIFEST_PATH):
     }
     return {
         "artifact_version": "step6-m6-development-comparison-v1",
-        "partition": manifest.get("partition", "unspecified manifest partition"),
-        "held_out_evaluation_accessed": False,
+        **manifest_labels,
         "fixture_manifest_path": str(manifest_path),
         "fixture_manifest_sha256": _sha256(manifest_path),
         "manual_baseline_manifest": str(BASELINE_PATH.relative_to(ROOT)),

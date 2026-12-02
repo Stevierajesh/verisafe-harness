@@ -63,6 +63,7 @@ def main():
             path.name: matrix_reporting.sha256_file(str(path))
             for path in (
                 HERE / "granularity_m6.py", HERE / "granularity_m4.py",
+                HERE / "granularity_manifest.py",
                 HERE / "granularity_analysis.py", HERE / "granularity_model.py",
                 HERE / "granularity_projection.py", BASELINE_PATH,
                 HERE / "data" / "granularity_m4_dev_fixtures.json",
@@ -70,7 +71,6 @@ def main():
         },
         "vsa_arm_requested": bool(args.vsa),
         "vsa_arm_status": "not_requested",
-        "held_out_evaluation_accessed": False,
     })
     matrix_reporting.write_json_atomic(str(checker_path), checker_report)
 
@@ -85,7 +85,9 @@ def main():
             cell_manifest_path=vsa_cell_manifest,
         )
         vsa_report["created_at_utc"] = datetime.now(timezone.utc).isoformat()
-        vsa_report["held_out_evaluation_accessed"] = False
+        vsa_report["partition"] = checker_report["partition"]
+        vsa_report["evaluation_role"] = checker_report["evaluation_role"]
+        vsa_report["held_out_evaluation_accessed"] = checker_report["held_out_evaluation_accessed"]
         vsa_report["vsa_revision"] = matrix_reporting.git_revision(config.VERISAFE_REPO)
         vsa_report["vsa_cell_manifest"] = str(vsa_cell_manifest or VSA_CELL_MANIFEST)
         vsa_path = output_root / "native_vsa_development.json"
@@ -98,7 +100,9 @@ def main():
         "run_id": run_id,
         "checker_artifact": str(checker_path),
         "vsa_arm_status": checker_report["vsa_arm_status"],
-        "held_out_evaluation_accessed": False,
+        "partition": checker_report["partition"],
+        "evaluation_role": checker_report["evaluation_role"],
+        "held_out_evaluation_accessed": checker_report["held_out_evaluation_accessed"],
         "scorecard": checker_report["scores"],
     }
     if vsa_report is not None:

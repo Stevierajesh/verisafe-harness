@@ -108,6 +108,17 @@ class GranularityM6Tests(unittest.TestCase):
                     "form_mode": "Edit", "form_valid": True,
                 },
                 {
+                    "selected_item_id": 99,
+                    "rows": [
+                        {"item_id": 1, "name": "Widget", "price": "10.00", "quantity": 50},
+                        {"item_id": 2, "name": "Gadget", "price": "20.00", "quantity": 4},
+                        {"item_id": 3, "name": "Sprocket", "price": "30.00", "quantity": 0},
+                    ],
+                    "screen": "ItemEdit", "pending_target_id": 2,
+                    "pending_price": "16.25", "pending_quantity": 4,
+                    "form_mode": "Edit", "form_valid": True,
+                },
+                {
                     "selected_item_id": 2,
                     "rows": [
                         {"item_id": 1, "name": "Widget", "price": "10.00", "quantity": 50},
@@ -130,7 +141,8 @@ class GranularityM6Tests(unittest.TestCase):
             temporary_root = Path(temporary)
             manifest_path = temporary_root / "independent_public_synthetic.json"
             manifest_path.write_text(json.dumps({
-                "partition": "temporary declarative adapter test",
+                "partition": "public development synthetic subset",
+                "evaluation_role": "development",
                 "cases": [custom_case],
             }))
             result = build_development_comparison(manifest_path)
@@ -150,6 +162,12 @@ class GranularityM6Tests(unittest.TestCase):
         self.assertEqual(row["case_id"], custom_case["id"])
         self.assertEqual(row["instruction_id"], custom_case["contract"]["instruction_id"])
         self.assertEqual(row["task_aware_analyzer"], "insufficient")
+        self.assertEqual(row["candidate_state_count"], 3)
+        self.assertEqual(row["feasible_state_count"], 2)
+        self.assertEqual(row["infeasible_state_count"], 1)
+        self.assertEqual(row["excluded_infeasible_states"], [
+            {"state_index": 1, "reason": "selected row does not exist"},
+        ])
         self.assertEqual(cli_report["case_count"], 1)
         self.assertEqual(cli_report["cases"][0]["case_id"], custom_case["id"])
         self.assertFalse(cli_report["held_out_evaluation_accessed"])
@@ -162,7 +180,7 @@ class GranularityM6Tests(unittest.TestCase):
         self.assertEqual(witness["observation_1"], witness["observation_2"])
         self.assertFalse(result["held_out_evaluation_accessed"])
 
-    def test_declarative_manifest_rejects_infeasible_state_values(self):
+    def test_declarative_manifest_records_and_excludes_infeasible_trap(self):
         case = {
             "id": "TEMP-INFEASIBLE",
             "contract": {
@@ -182,8 +200,45 @@ class GranularityM6Tests(unittest.TestCase):
             "projection": "full",
             "expected": "unknown",
         }
-        with self.assertRaisesRegex(ValueError, "selected row does not exist"):
-            build_fixture(case)
+        contract, states, _vocabulary, metadata = build_fixture(case, return_metadata=True)
+        self.assertEqual(len(states), 0)
+        self.assertEqual(metadata["candidate_state_count"], 2)
+        self.assertEqual(metadata["feasible_state_count"], 0)
+        self.assertEqual(metadata["infeasible_state_count"], 2)
+        self.assertTrue(all(item["reason"] == "selected row does not exist"
+                            for item in metadata["excluded_infeasible_states"]))
+        malformed = json.loads(json.dumps(case))
+        malformed["states"][0]["selected_item_id"] = "not-an-integer"
+        with self.assertRaisesRegex(ValueError, "selected_item_id must be an integer"):
+            build_fixture(malformed, return_metadata=True)
+
+    def test_custom_held_out_partition_propagates_to_rows_and_cli(self):
+        fixture = next(row for row in MANIFEST["cases"] if row["id"] == "D03")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest_path = root / "heldout.json"
+            manifest_path.write_text(json.dumps({
+                "partition": "held-out evaluation batch A",
+                "evaluation_role": "held_out",
+                "cases": [fixture],
+            }))
+            result = build_development_comparison(manifest_path)
+            output_root = root / "cli_results"
+            with patch.object(harness_config, "RESULTS_DIR", str(output_root)):
+                with patch.object(sys, "argv", [
+                    "run_granularity_m6.py", "--fixture-manifest", str(manifest_path),
+                    "--run-id", "heldout-label-smoke",
+                ]):
+                    with redirect_stdout(io.StringIO()) as stdout:
+                        run_m6_cli()
+            cli_summary = json.loads(stdout.getvalue())
+            cli_report = json.loads(Path(cli_summary["checker_artifact"]).read_text())
+        self.assertEqual(result["partition"], "held-out evaluation batch A")
+        self.assertEqual(result["cases"][0]["partition"], result["partition"])
+        self.assertTrue(result["held_out_evaluation_accessed"])
+        self.assertTrue(cli_summary["held_out_evaluation_accessed"])
+        self.assertTrue(cli_report["held_out_evaluation_accessed"])
+        self.assertEqual(cli_report["cases"][0]["partition"], "held-out evaluation batch A")
 
     def test_report_coarsening_and_vocabulary_semantics_match(self):
         cases = {case["id"]: case for case in MANIFEST["cases"]}

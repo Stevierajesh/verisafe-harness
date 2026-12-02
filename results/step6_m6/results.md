@@ -173,3 +173,27 @@ The complete focused M1–M6 suite passed **48/48 tests**; exact output is
 `m6-declarative-adapter-20261202/focused_tests.txt`. This satisfies the M6
 custom-manifest interface gate. Step 7 remains unrun; the implementation can
 now be frozen without revealing the independent evaluation set.
+
+## RUN-035 — infeasibility traps and manifest partition reporting
+
+Date: 2026-12-02. The declarative adapter now treats a well-formed but
+infeasible state as an evaluation-domain trap: it records the original state
+index and feasibility reason, excludes that state from analysis and witness
+generation, and keeps malformed values as input errors. Case rows report
+candidate, feasible, and excluded state counts. The existing M4 recipe path
+retains its original candidate accounting.
+
+M6 case rows, checker output, CLI summary, and native VSA arm now inherit the
+partition from the manifest. An optional `evaluation_role` (`development`,
+`regression`, `held_out`, or `unknown`) controls the held-out metadata; when
+omitted, recognized partition labels are inferred and ambiguous labels remain
+unknown rather than being labeled development. Synthetic regressions verify
+an infeasibility trap is absent from a revalidated witness and that an
+explicit held-out label reaches the case row and CLI artifact. The declared
+held-out example is synthetic test data; the independent Step 7 cases remain
+unread and unrun.
+
+The focused M1–M6 suite passed **49/49 tests**. Exact output:
+`m6-manifest-traps-partition-20261202/focused_tests.txt`. This runner
+correction is complete; freeze this revision before the independent evaluator
+loads the Step 7 manifest.

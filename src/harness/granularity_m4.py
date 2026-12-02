@@ -38,9 +38,10 @@ def _synthetic_price_vocabulary():
     return vocabulary
 
 
-def build_fixture(case):
+def build_fixture(case, *, return_metadata=False):
+    domain_metadata = None
     if isinstance(case.get("contract"), dict):
-        _case_id, contract, states, _projection = build_declarative_case(case)
+        _case_id, contract, states, _projection, domain_metadata = build_declarative_case(case)
     else:
         contract = CONTRACTS[case["contract"]]
         recipe = case["recipe"]
@@ -70,6 +71,24 @@ def build_fixture(case):
     else:
         vocabulary = BASE_VOCABULARY
     vocabulary = projected_vocabulary(vocabulary, case["projection"])
+    if domain_metadata is None:
+        candidate_count = len(states)
+        excluded = [
+            {"state_index": index, "reason": reason}
+            for index, state in enumerate(states)
+            for is_feasible, reason in (feasible(state, contract),)
+            if not is_feasible
+        ]
+        if return_metadata:
+            states = tuple(state for state in states if feasible(state, contract)[0])
+        domain_metadata = {
+            "candidate_state_count": candidate_count,
+            "feasible_state_count": len(states),
+            "infeasible_state_count": len(excluded),
+            "excluded_infeasible_states": excluded,
+        }
+    if return_metadata:
+        return contract, states, vocabulary, domain_metadata
     return contract, states, vocabulary
 
 
