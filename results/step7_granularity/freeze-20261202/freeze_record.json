@@ -1,0 +1,92 @@
+{
+  "app_reachability_evidence_collected_for_step7": false,
+  "artifact_version": "step7-freeze-record-v1",
+  "created_at_utc": "2026-12-02T04:46:54.678206+00:00",
+  "development_case_count": 14,
+  "development_comparison_sha256": "c5dec1fd5c447f712a7a23b40eb17b6ff1936a2e45c7ed49a9555610cdf1c075",
+  "development_partition": "development and known regression fixtures only",
+  "development_scores": {
+    "manual_required_fields": {
+      "abstention_rate": 0.0,
+      "binary_case_count": 13,
+      "conditional_recall": 0.2857142857142857,
+      "confusion_matrix": {
+        "adequate": {
+          "adequate": 6,
+          "insufficient": 0,
+          "unknown": 0
+        },
+        "insufficient": {
+          "adequate": 5,
+          "insufficient": 2,
+          "unknown": 0
+        }
+      },
+      "conservative_recall": 0.2857142857142857,
+      "excluded_unknown_labeled_count": 1,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "schema_existence": {
+      "abstention_rate": 0.0,
+      "binary_case_count": 13,
+      "conditional_recall": 0.2857142857142857,
+      "confusion_matrix": {
+        "adequate": {
+          "adequate": 6,
+          "insufficient": 0,
+          "unknown": 0
+        },
+        "insufficient": {
+          "adequate": 5,
+          "insufficient": 2,
+          "unknown": 0
+        }
+      },
+      "conservative_recall": 0.2857142857142857,
+      "excluded_unknown_labeled_count": 1,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    },
+    "task_aware_analyzer": {
+      "abstention_rate": 0.0,
+      "binary_case_count": 13,
+      "conditional_recall": 1.0,
+      "confusion_matrix": {
+        "adequate": {
+          "adequate": 6,
+          "insufficient": 0,
+          "unknown": 0
+        },
+        "insufficient": {
+          "adequate": 0,
+          "insufficient": 7,
+          "unknown": 0
+        }
+      },
+      "conservative_recall": 1.0,
+      "excluded_unknown_labeled_count": 1,
+      "false_alarm_rate": 0.0,
+      "precision": 1.0
+    }
+  },
+  "documentation_revision": "97ecfb195dbd7d4c5dc4e70bf2ac299ac9bdb4c8",
+  "harness_revision": "1020b2b93ca3e6861d8adc5be1781518226d9b5b",
+  "independent_evaluator_required": true,
+  "manual_authoring_effort_status": "not measured",
+  "sealed_step7_manifest_present": false,
+  "source_and_manifest_sha256": {
+    "src/harness/data/granularity_m4_dev_fixtures.json": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e",
+    "src/harness/data/granularity_m6_dev_baselines.json": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+    "src/harness/data/granularity_m6_vsa_cells.json": "637151b610da1320fc5244190bfbc018c27c89ed2195fd70c91affeb1191b5eb",
+    "src/harness/granularity_analysis.py": "5f661c80d191ce86d831acc86662e7341f351ae39c32f2b6aa0282cbada164f6",
+    "src/harness/granularity_m4.py": "62f8093ead6fa289cdaebf0cc9fb770f07c7f8a8a732fa6c024da0403cb4630f",
+    "src/harness/granularity_m6.py": "5fabd7802c0594247a04385d5958bffa6a30bc2531beafb2d91ae0148e1f1b4b",
+    "src/harness/granularity_m6_vsa.py": "e2d54cffb47cc3063c90e20a5aa5b36558340b3af465bfcc72360c06f92017a8",
+    "src/harness/granularity_manifest.py": "4dc27fe807e0dcc9326ca60c16a653a7a48f08d81b7d8fae0f2bb5ae6a43bbc8",
+    "src/harness/run_granularity_m6.py": "7cd607793aa0f1a0acee0a53ed5a670f0b195498e4ad56701611fbd72e5534cb"
+  },
+  "status": "implementation and development outputs frozen; independent evaluation not started",
+  "step7_evaluation_status": "not_started_waiting_for_independent_manifest_and_reviewed_app_evidence",
+  "verisafe_agent_revision": "b72849895703786e0c3214d5071f1e0267ed82bc"
+}
