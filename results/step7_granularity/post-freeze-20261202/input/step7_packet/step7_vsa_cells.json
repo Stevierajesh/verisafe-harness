@@ -1,0 +1,101 @@
+{
+  "artifact_version": "step7-post-freeze-vsa-cells-v1",
+  "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+  "repeat_count": 1,
+  "settings": {
+    "self_corrective": true,
+    "memory_save": false,
+    "memory_load": false,
+    "model": "gpt-4o",
+    "notes": "Optional offline VSA arm, only after label and app-evidence review. One replay per cell is not a reliability estimate."
+  },
+  "cells": [
+    {
+      "cell_id": "ST7-01-full",
+      "fixture_id": "ST7-01",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-01-candidate",
+      "fixture_id": "ST7-01",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-02-full",
+      "fixture_id": "ST7-02",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-02-candidate",
+      "fixture_id": "ST7-02",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-03-full",
+      "fixture_id": "ST7-03",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-03-candidate",
+      "fixture_id": "ST7-03",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-04-full",
+      "fixture_id": "ST7-04",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-04-candidate",
+      "fixture_id": "ST7-04",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-05-full",
+      "fixture_id": "ST7-05",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-05-candidate",
+      "fixture_id": "ST7-05",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-06-full",
+      "fixture_id": "ST7-06",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-06-candidate",
+      "fixture_id": "ST7-06",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-07-full",
+      "fixture_id": "ST7-07",
+      "projection_override": "full",
+      "role": "same-contract exact-report control"
+    },
+    {
+      "cell_id": "ST7-07-candidate",
+      "fixture_id": "ST7-07",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-08-candidate",
+      "fixture_id": "ST7-08",
+      "role": "candidate projection; offline modeled report replay"
+    },
+    {
+      "cell_id": "ST7-09-unknown",
+      "fixture_id": "ST7-09",
+      "role": "unknown projection negative control"
+    }
+  ]
+}

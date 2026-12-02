@@ -1,0 +1,630 @@
+{
+  "all_parsed": true,
+  "arm": "step7_native_vsa_parser_compatibility_preflight",
+  "cell_count": 16,
+  "cells": [
+    {
+      "cell_id": "ST7-01-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-01",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-01-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-01",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "stock_positive",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-02-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-02",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-02-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-02",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "stock_positive",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-03-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-03",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-03-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-03",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "price_band_10_19_99",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-04-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-04",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-04-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-04",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "drop_selected_identity",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-05-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-05",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-05-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryActionSummary": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_exists": "Boolean"
+        },
+        "PendingEditSummary": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_exists": "Boolean"
+        },
+        "SelectedItemSummary": {
+          "item_price": "Number",
+          "item_quantity": "Number",
+          "selection_exists": "Boolean"
+        }
+      },
+      "fixture_id": "ST7-05",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryActionSummary",
+        "PendingEditSummary",
+        "SelectedItemSummary"
+      ],
+      "projection_id": "identity_presence",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-06-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-06",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-06-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-06",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "irrelevant_price_coarse",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-07-full",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-07",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-07-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-07",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "price_band_stock_positive",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-08-candidate",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-08",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "full",
+      "status": "parsed"
+    },
+    {
+      "cell_id": "ST7-09-unknown",
+      "error": null,
+      "field_types": {
+        "CurrentScreen": {
+          "active_screen": "Enum"
+        },
+        "InventoryAction": {
+          "action_type": "Enum",
+          "is_confirmed": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "InventoryItem": {
+          "item_name": "Enum",
+          "item_price": "Number",
+          "item_quantity": "Number"
+        },
+        "ItemEdit": {
+          "form_mode": "Enum",
+          "input_item_price": "Number",
+          "input_item_quantity": "Number",
+          "is_form_valid": "Boolean",
+          "target_item_name": "Enum"
+        },
+        "SelectedItem": {
+          "selected_item_name": "Enum"
+        }
+      },
+      "fixture_id": "ST7-09",
+      "predicate_names": [
+        "CurrentScreen",
+        "InventoryAction",
+        "InventoryItem",
+        "ItemEdit",
+        "SelectedItem"
+      ],
+      "projection_id": "contradict_quantity",
+      "status": "parsed"
+    }
+  ],
+  "fixture_manifest_sha256": "d246a0a77d852cb222783b23accf88d5d02705c2789e29175231de3d0cc39843",
+  "frozen_harness_revision": "1020b2b93ca3e6861d8adc5be1781518226d9b5b",
+  "vsa_cell_manifest_sha256": "c1ef185f24cbb8de795555d5810c252b3a7a1bfcacef9666c5aa55e9e997b122"
+}

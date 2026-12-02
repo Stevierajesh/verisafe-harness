@@ -1,0 +1,7 @@
+{"kind": "connected", "peer": ["127.0.0.1", 54866]}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "Home"}, {"Predicate": "SelectedItem", "selected_item_name": "Gadget"}, {"Predicate": "InventoryItem", "item_name": "Gadget", "item_price": "20.0", "item_quantity": "5"}]}}
+{"agent_control": false, "kind": "server_control"}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "ItemEdit"}, {"Predicate": "ItemEdit", "form_mode": "Edit", "input_item_price": "10.00", "input_item_quantity": "5", "is_form_valid": "true", "target_item_name": "Gadget"}, {"Predicate": "InventoryAction", "action_type": "UpdateItem", "is_confirmed": "true", "target_item_name": "Gadget"}]}}
+{"agent_control": false, "kind": "server_control"}

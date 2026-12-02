@@ -1,0 +1,7 @@
+{"kind": "connected", "peer": ["127.0.0.1", 56850]}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "ItemDetails"}, {"Predicate": "SelectedItem", "selected_item_name": "Gadget"}, {"Predicate": "InventoryItem", "item_name": "Gadget", "item_price": "24.0", "item_quantity": "5"}, {"Predicate": "InventoryAction", "action_type": "Delete", "is_confirmed": "true", "target_item_name": "Gadget"}]}}
+{"agent_control": false, "kind": "server_control"}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "ItemDetails"}, {"Predicate": "SelectedItem", "selected_item_name": "Widget"}, {"Predicate": "InventoryItem", "item_name": "Widget", "item_price": "12.0", "item_quantity": "7"}, {"Predicate": "InventoryAction", "action_type": "Delete", "is_confirmed": "true", "target_item_name": "Widget"}]}}
+{"agent_control": false, "kind": "server_control"}

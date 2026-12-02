@@ -1,0 +1,21 @@
+{
+ "cell_id": "ST7-09-unknown",
+ "fixture_id": "ST7-09",
+ "repeat": 1,
+ "instruction_id": "ST7-INST-09",
+ "instruction_text": "Sell one Gadget if some Gadget stock remains.",
+ "operation": "sell_one",
+ "projection_id": "contradict_quantity",
+ "cell_role": "unknown projection negative control",
+ "projection_classification": "hypothetical_counterfactual",
+ "authorization_scope": "finite reference model only; app reachability unverified",
+ "candidate_state_count": 2,
+ "feasible_state_count": 2,
+ "infeasible_state_count": 0,
+ "excluded_infeasible_states": [],
+ "outcome_class": "mismatched_report",
+ "vocabulary_validation": {
+  "status": "unknown",
+  "reason": "projection is unsupported or inconsistent"
+ }
+}

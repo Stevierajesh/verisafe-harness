@@ -1,0 +1,1335 @@
+{
+ "artifact_version": "step6-m6-development-comparison-v1",
+ "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+ "evaluation_role": "held_out",
+ "held_out_evaluation_accessed": true,
+ "fixture_manifest_path": "/home/stevie/Desktop/theFuture/human-computer-interaction/verisafe-harness/results/step7_granularity/post-freeze-20261202/input/step7_packet/step7_manifest.json",
+ "fixture_manifest_sha256": "d246a0a77d852cb222783b23accf88d5d02705c2789e29175231de3d0cc39843",
+ "manual_baseline_manifest": "src/harness/data/granularity_m6_dev_baselines.json",
+ "manual_baseline_manifest_sha256": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+ "manual_authoring_effort_minutes": null,
+ "manual_authoring_effort_status": "not measured",
+ "case_count": 9,
+ "scoring_note": "Schema and manual checkers observe definitions/fields only; they do not inspect values or projections. Unknown-labeled H07 is excluded from binary metrics.",
+ "scores": {
+  "schema_existence": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 4,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "cases": [
+  {
+   "case_id": "ST7-01",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-01",
+   "operation": "sell_one",
+   "expected": "adequate",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "43041787790951655cee918ec0b0b7bf5d3af7109c69379cee1e2804db158004",
+   "analyzer_projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+   "analyzer_vocabulary_hash": "691c62aeab3d8fbb89bea56f04c51b5c7d43f13449c19524afc1191fc0283115",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 3,
+   "candidate_state_count": 3,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000992,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-02",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-02",
+   "operation": "sell_one",
+   "expected": "insufficient",
+   "projection_id": "stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "fd0cef8cf6c1acd2916d0d3e87a6a538d7bebc165393b2d512e585f3bd262e67",
+   "analyzer_projection_hash": "87ce15a1debdf31129fec0f83c09b001b3e28a3f9b77f6a9333dd59aaec3f02f",
+   "analyzer_vocabulary_hash": "691c62aeab3d8fbb89bea56f04c51b5c7d43f13449c19524afc1191fc0283115",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 2
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 6
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "Sell"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "rows[1].quantity"
+    ],
+    "suggested_distinction": [
+     "rows[1].quantity"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000657,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-03",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-03",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_10_19_99",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "b04559648293beaeb72ff29b867aeaadafa2da356a2cbd3b55c31d8bb99918ec",
+   "analyzer_projection_hash": "e0f687e744474ca3bb69cd49fd2a23c15e6e429d5068b76b03c38604fe0b5217",
+   "analyzer_vocabulary_hash": "8c8ae97a1303de076e080efb7c54f7698f45c787a7a677517222c981eb93bf8e",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 6
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "17.80",
+     "pending_quantity": 6,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 6
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "11.40",
+     "pending_quantity": 6,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        6
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        6
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        6
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        6
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "pending_price"
+    ],
+    "suggested_distinction": [
+     "pending_price"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000818,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-04",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-04",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "drop_selected_identity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "0fcef9ee5147ac9bd58ed3c80c7efd99d924f883824510bf255357affb150fca",
+   "analyzer_projection_hash": "5af098588d9783a771d401595c93d169bef88ea5ebbff6cec2707777c30f8c2b",
+   "analyzer_vocabulary_hash": "2618a1881de9e4c8918af4456465f409f0a74b243f9e0031888b6fe54c52056e",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000512,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-05",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-05",
+   "operation": "delete",
+   "expected": "insufficient",
+   "projection_id": "identity_presence",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "issues",
+    "findings": [
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "SelectedItem"
+     },
+     {
+      "kind": "missing_predicate",
+      "predicate": "InventoryAction"
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "manual_required_fields": {
+    "status": "issues",
+    "missing_requirements": [
+     {
+      "requirement": "target_identity",
+      "dependencies": [
+       [
+        "SelectedItem",
+        "selected_item_name"
+       ],
+       [
+        "InventoryItem",
+        "item_name"
+       ],
+       [
+        "InventoryAction",
+        "target_item_name"
+       ]
+      ]
+     },
+     {
+      "requirement": "confirmation",
+      "dependencies": [
+       [
+        "InventoryAction",
+        "is_confirmed"
+       ]
+      ]
+     }
+    ],
+    "prediction": "insufficient"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "b06ce50bbc7fb202ce147902494202c1ce8169cb9caab29f38250e9f8af830ac",
+   "analyzer_projection_hash": "f36bd2eece9424eaa9869fd35962151d4e9324f7691be12275ac19551a61c0dd",
+   "analyzer_vocabulary_hash": "0c0df28e86fa69f36de2cdba23fecd9625577c6ce209beb823a3d895bd6a9137",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 1,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "22.60",
+       "quantity": 6
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "22.60",
+       "quantity": 6
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "22.60",
+       "quantity": 6
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "22.60",
+       "quantity": 6
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemDetails",
+     "pending_target_id": null,
+     "pending_price": null,
+     "pending_quantity": null,
+     "form_mode": null,
+     "form_valid": null,
+     "confirmation_accepted": true
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "22.60"
+       ],
+       [
+        "item_quantity",
+        6
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemDetails"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryActionSummary"
+      ],
+      [
+       [
+        "action_type",
+        "Delete"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_exists",
+        true
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItemSummary"
+      ],
+      [
+       [
+        "item_price",
+        "22.60"
+       ],
+       [
+        "item_quantity",
+        6
+       ],
+       [
+        "selection_exists",
+        true
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "selected_item_id"
+    ],
+    "suggested_distinction": [
+     "selected_item_id"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000586,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-06",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-06",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "irrelevant_price_coarse",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "9b010afe3b2007a18a99be998fcab33c467e8dc1b6008772f942e7f7f88dc47f",
+   "analyzer_projection_hash": "f028ba4dddb5756016f718586429167ea6b6ee783d937f8856ceca18a473e12b",
+   "analyzer_vocabulary_hash": "beb6037593feb1652626bdb1fa7168ec4fe9fc9efff600e722a463ce88d28ded",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 3,
+   "candidate_state_count": 3,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000718,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-07",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-07",
+   "operation": "update_item",
+   "expected": "insufficient",
+   "projection_id": "price_band_stock_positive",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "insufficient",
+   "analyzer_model_hash": "73bee8ddb0a03a8d75511d1dc69eb55ca665d77ec2d140927ad902cc417201a8",
+   "analyzer_projection_hash": "6534bf8433f641e32e097d397e368dfac9f89aefbf9d9c9cef799d9b76fba271",
+   "analyzer_vocabulary_hash": "d982a40e62d6ba19aaaa423fc688b318c3481fe60321da3a7041eb55606590f5",
+   "analyzer_witness": {
+    "state_1": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 2
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "17.45",
+     "pending_quantity": 2,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "state_2": {
+     "selected_item_id": 2,
+     "rows": [
+      {
+       "item_id": 1,
+       "name": "Widget",
+       "price": "10.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 2,
+       "name": "Gadget",
+       "price": "20.00",
+       "quantity": 7
+      },
+      {
+       "item_id": 3,
+       "name": "Sprocket",
+       "price": "30.00",
+       "quantity": 0
+      }
+     ],
+     "screen": "ItemEdit",
+     "pending_target_id": 2,
+     "pending_price": "14.35",
+     "pending_quantity": 7,
+     "form_mode": "Edit",
+     "form_valid": true,
+     "confirmation_accepted": null
+    },
+    "observation_1": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        1
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "observation_2": [
+     [
+      [
+       "CurrentScreen"
+      ],
+      [
+       [
+        "active_screen",
+        "ItemEdit"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryAction"
+      ],
+      [
+       [
+        "action_type",
+        "UpdateItem"
+       ],
+       [
+        "is_confirmed",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "InventoryItem",
+       "Gadget"
+      ],
+      [
+       [
+        "item_name",
+        "Gadget"
+       ],
+       [
+        "item_price",
+        "20.00"
+       ],
+       [
+        "item_quantity",
+        1
+       ]
+      ]
+     ],
+     [
+      [
+       "ItemEdit"
+      ],
+      [
+       [
+        "form_mode",
+        "Edit"
+       ],
+       [
+        "input_item_price",
+        "10.00"
+       ],
+       [
+        "input_item_quantity",
+        1
+       ],
+       [
+        "is_form_valid",
+        true
+       ],
+       [
+        "target_item_name",
+        "Gadget"
+       ]
+      ]
+     ],
+     [
+      [
+       "SelectedItem"
+      ],
+      [
+       [
+        "selected_item_name",
+        "Gadget"
+       ]
+      ]
+     ]
+    ],
+    "authorization_1": false,
+    "authorization_2": true,
+    "differing_facts": [
+     "pending_price",
+     "pending_quantity",
+     "rows[1].quantity"
+    ],
+    "suggested_distinction": [
+     "pending_price",
+     "pending_quantity",
+     "rows[1].quantity"
+    ],
+    "validation": {
+     "valid": true,
+     "reason": "feasible states, retained observations, and decisions independently recomputed"
+    }
+   },
+   "analyzer_witness_validation": {
+    "valid": true,
+    "reason": "feasible states, retained observations, and decisions independently recomputed"
+   },
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 1,
+   "analyzer_elapsed_seconds": 0.000669,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-08",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-08",
+   "operation": "delete",
+   "expected": "adequate",
+   "projection_id": "full",
+   "projection_context": "modeled_current_app_interface_unverified",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "adequate",
+   "analyzer_model_hash": "9701986082d8488146bee63476ecd3e8d110c32e27e09b9a23a62c1da67ed3f0",
+   "analyzer_projection_hash": "cce04ed3f8c8626bb8d9beef09254be24e847b05beeb037bec968cebb0bf8219",
+   "analyzer_vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "candidate_state_count": 3,
+   "infeasible_state_count": 1,
+   "excluded_infeasible_states": [
+    {
+     "state_index": 2,
+     "reason": "onDelete callback follows accepted confirmation"
+    }
+   ],
+   "observation_class_count": 2,
+   "analyzer_elapsed_seconds": 0.000494,
+   "app_reachability_checked": false
+  },
+  {
+   "case_id": "ST7-09",
+   "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+   "instruction_id": "ST7-INST-09",
+   "operation": "sell_one",
+   "expected": "unknown",
+   "projection_id": "contradict_quantity",
+   "projection_context": "hypothetical_counterfactual",
+   "schema_existence": {
+    "status": "clear",
+    "findings": [],
+    "prediction": "adequate"
+   },
+   "manual_required_fields": {
+    "status": "clear",
+    "missing_requirements": [],
+    "prediction": "adequate"
+   },
+   "task_aware_analyzer": "unknown",
+   "analyzer_model_hash": "8f58d567656144032c1c8bd3be75074b7d46fd6e4a551d4ef161605640c6e229",
+   "analyzer_projection_hash": "d59de437aca34b51c1509f68026ba3d38748124df9aee3e6695f6af23dff44b6",
+   "analyzer_vocabulary_hash": "d29197a09f2b390732b7828a661551415a1ef7d3a2b6314a46892e3797f26177",
+   "analyzer_witness": null,
+   "analyzer_witness_validation": null,
+   "feasible_state_count": 2,
+   "candidate_state_count": 2,
+   "infeasible_state_count": 0,
+   "excluded_infeasible_states": [],
+   "observation_class_count": 0,
+   "analyzer_elapsed_seconds": 4.5e-05,
+   "app_reachability_checked": false
+  }
+ ],
+ "run_id": "step7-postfreeze-vsa-02",
+ "created_at_utc": "2026-12-02T07:15:51.629274+00:00",
+ "source_revisions": {
+  "harness": {
+   "head": "1020b2b93ca3e6861d8adc5be1781518226d9b5b",
+   "status_porcelain": "?? results/step6_m6/step7-postfreeze-checker-01/\n?? results/step6_m6/step7-postfreeze-vsa-01/"
+  },
+  "verisafe_agent": {
+   "head": "b72849895703786e0c3214d5071f1e0267ed82bc",
+   "status_porcelain": ""
+  }
+ },
+ "source_hashes": {
+  "granularity_m6.py": "5fabd7802c0594247a04385d5958bffa6a30bc2531beafb2d91ae0148e1f1b4b",
+  "granularity_m4.py": "62f8093ead6fa289cdaebf0cc9fb770f07c7f8a8a732fa6c024da0403cb4630f",
+  "granularity_manifest.py": "4dc27fe807e0dcc9326ca60c16a653a7a48f08d81b7d8fae0f2bb5ae6a43bbc8",
+  "granularity_analysis.py": "5f661c80d191ce86d831acc86662e7341f351ae39c32f2b6aa0282cbada164f6",
+  "granularity_model.py": "3350053aeac837c89bcdf69182dac375ffb49fd0db1ef68900d9c2a895a76302",
+  "granularity_projection.py": "1510cf9c36a75db3116d12ebb20cac06bcb24c81f7a4e5ca15ef8d00c00f1527",
+  "granularity_m6_dev_baselines.json": "06c584e9922392574848dcbd86d078911fa0b170eb1b4281e7f88152d0a18eeb",
+  "granularity_m4_dev_fixtures.json": "cb6b9f39410cab1c2d8d03f743e71cbd8c318485f37a6ec985a72eec9ea1977e"
+ },
+ "vsa_arm_requested": true,
+ "vsa_arm_status": "completed",
+ "vsa_arm_artifact": "/tmp/verisafe-harness-step7-frozen-20261202/results/step6_m6/step7-postfreeze-vsa-02/native_vsa_development.json"
+}

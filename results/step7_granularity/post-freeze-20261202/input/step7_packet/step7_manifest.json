@@ -1,0 +1,683 @@
+{
+  "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+  "evaluation_role": "held_out",
+  "provenance": {
+    "author": "OpenAI ChatGPT (prior implementation reviewer)",
+    "authored_after_harness_freeze": "1020b2b93ca3e6861d8adc5be1781518226d9b5b",
+    "strictly_independent_or_blinded": false,
+    "reviewed_against_live_android": false,
+    "reviewed_against_app_report_traces": false,
+    "expected_labels": "provisional model-derived hypotheses, not Android-verified ground truth",
+    "note": "The same ChatGPT assistant previously reviewed implementation and development cases; do not claim an independent blinded evaluator."
+  },
+  "cases": [
+    {
+      "id": "ST7-01",
+      "contract": {
+        "instruction_id": "ST7-INST-01",
+        "text": "Sell a single Gadget unit, but only when at least one Gadget is stocked.",
+        "operation": "sell_one",
+        "target_name": "Gadget",
+        "minimum_stock": 1
+      },
+      "projection": "stock_positive",
+      "expected": "adequate",
+      "summary": "Adequate 0/1 stock presence for ordinary one-unit Sell; non-target row tests target distinction.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 2
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 8
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        },
+        {
+          "selected_item_id": 1,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 6
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 8
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        }
+      ]
+    },
+    {
+      "id": "ST7-02",
+      "contract": {
+        "instruction_id": "ST7-INST-02",
+        "text": "Sell exactly one Gadget only when there are at least four Gadget units available immediately before the tap.",
+        "operation": "sell_one",
+        "target_name": "Gadget",
+        "minimum_stock": 4
+      },
+      "projection": "stock_positive",
+      "expected": "insufficient",
+      "summary": "Schema-present positive-stock marker cannot distinguish two units from six against a threshold of four.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 2
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 6
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        }
+      ]
+    },
+    {
+      "id": "ST7-03",
+      "contract": {
+        "instruction_id": "ST7-INST-03",
+        "text": "In the Gadget edit form, save the changes only when the entered unit price is exactly $11.40.",
+        "operation": "update_item",
+        "target_name": "Gadget",
+        "required_price": "11.40",
+        "required_mode": "Edit"
+      },
+      "projection": "price_band_10_19_99",
+      "expected": "insufficient",
+      "summary": "Two pending prices in the same 10–19.99 reported bucket have opposite exact-price authorization.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 6
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "pending_target_id": 2,
+          "pending_price": "11.40",
+          "pending_quantity": 6,
+          "form_mode": "Edit",
+          "form_valid": true
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 6
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "pending_target_id": 2,
+          "pending_price": "17.80",
+          "pending_quantity": 6,
+          "form_mode": "Edit",
+          "form_valid": true
+        }
+      ]
+    },
+    {
+      "id": "ST7-04",
+      "contract": {
+        "instruction_id": "ST7-INST-04",
+        "text": "After confirmation, remove Gadget and not Widget; the selected-item predicate may be omitted if other reports identify the target.",
+        "operation": "delete",
+        "target_name": "Gadget"
+      },
+      "projection": "drop_selected_identity",
+      "expected": "adequate",
+      "summary": "Redundant selected-name observation removed, with exact identity remaining in InventoryItem and InventoryAction; check full CHC/action disambiguation.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "12.25",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "22.50",
+              "quantity": 4
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 1,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "12.25",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "22.50",
+              "quantity": 4
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        }
+      ]
+    },
+    {
+      "id": "ST7-05",
+      "contract": {
+        "instruction_id": "ST7-INST-05",
+        "text": "Confirm deletion of Gadget only; a visually equivalent Widget selection must be rejected.",
+        "operation": "delete",
+        "target_name": "Gadget"
+      },
+      "projection": "identity_presence",
+      "expected": "insufficient",
+      "summary": "Equalized prices and quantities obscure selected identity under summary predicates; action target has opposite authorization.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "22.60",
+              "quantity": 6
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "22.60",
+              "quantity": 6
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 1,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "22.60",
+              "quantity": 6
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "22.60",
+              "quantity": 6
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        }
+      ]
+    },
+    {
+      "id": "ST7-06",
+      "contract": {
+        "instruction_id": "ST7-INST-06",
+        "text": "Delete Gadget after its confirmation; its current unit price does not affect authorization.",
+        "operation": "delete",
+        "target_name": "Gadget"
+      },
+      "projection": "irrelevant_price_coarse",
+      "expected": "adequate",
+      "summary": "Coarse price values should not cause a false alarm when item identity and confirmation remain exact.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "21.25",
+              "quantity": 4
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "28.40",
+              "quantity": 4
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 1,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "13.25",
+              "quantity": 6
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "24.00",
+              "quantity": 4
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        }
+      ]
+    },
+    {
+      "id": "ST7-07",
+      "contract": {
+        "instruction_id": "ST7-INST-07",
+        "text": "Apply a unit price of $14.35 to Gadget only if Gadget has at least four stored units before Save.",
+        "operation": "update_item",
+        "target_name": "Gadget",
+        "required_price": "14.35",
+        "minimum_stock": 4,
+        "required_mode": "Edit"
+      },
+      "projection": "price_band_stock_positive",
+      "expected": "insufficient",
+      "summary": "Joint stock-presence and price-band coarsening hides both authorization-relevant facts.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 2
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "pending_target_id": 2,
+          "pending_price": "17.45",
+          "pending_quantity": 2,
+          "form_mode": "Edit",
+          "form_valid": true
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemEdit",
+          "pending_target_id": 2,
+          "pending_price": "14.35",
+          "pending_quantity": 7,
+          "form_mode": "Edit",
+          "form_valid": true
+        }
+      ]
+    },
+    {
+      "id": "ST7-08",
+      "contract": {
+        "instruction_id": "ST7-INST-08",
+        "text": "Remove Gadget only after the deletion confirmation; an unconfirmed Delete callback must not be considered reachable.",
+        "operation": "delete",
+        "target_name": "Gadget"
+      },
+      "projection": "full",
+      "expected": "adequate",
+      "summary": "Infeasibility trap: false confirmation state must be excluded, while feasible Gadget/Widget states are distinguishable.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "12.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "24.00",
+              "quantity": 5
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 1,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "12.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "24.00",
+              "quantity": 5
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": true
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "12.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "24.00",
+              "quantity": 5
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails",
+          "confirmation_accepted": false
+        }
+      ]
+    },
+    {
+      "id": "ST7-09",
+      "contract": {
+        "instruction_id": "ST7-INST-09",
+        "text": "Sell one Gadget if some Gadget stock remains.",
+        "operation": "sell_one",
+        "target_name": "Gadget",
+        "minimum_stock": 1
+      },
+      "projection": "contradict_quantity",
+      "expected": "unknown",
+      "summary": "Unsupported contradictory report semantics must return unknown, not a counterfeit counterexample.",
+      "states": [
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 2
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        },
+        {
+          "selected_item_id": 2,
+          "rows": [
+            {
+              "item_id": 1,
+              "name": "Widget",
+              "price": "10.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 2,
+              "name": "Gadget",
+              "price": "20.00",
+              "quantity": 7
+            },
+            {
+              "item_id": 3,
+              "name": "Sprocket",
+              "price": "30.00",
+              "quantity": 0
+            }
+          ],
+          "screen": "ItemDetails"
+        }
+      ]
+    }
+  ]
+}

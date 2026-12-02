@@ -1,0 +1,73 @@
+{
+ "run_id": "step7-postfreeze-checker-01",
+ "checker_artifact": "/tmp/verisafe-harness-step7-frozen-20261202/results/step6_m6/step7-postfreeze-checker-01/development_comparison.json",
+ "vsa_arm_status": "not_requested",
+ "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+ "evaluation_role": "held_out",
+ "held_out_evaluation_accessed": true,
+ "scorecard": {
+  "schema_existence": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 4,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ }
+}

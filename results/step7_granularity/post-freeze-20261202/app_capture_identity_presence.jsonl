@@ -1,0 +1,8 @@
+{"kind": "connected", "peer": ["127.0.0.1", 41178]}
+{"agent_control": false, "kind": "server_control"}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "ItemDetails"}, {"Predicate": "SelectedItemSummary", "selection_exists": "true"}, {"Predicate": "SelectedItemSummary", "item_price": "22.6", "item_quantity": "6", "selection_exists": "true"}, {"Predicate": "InventoryActionSummary", "action_type": "Delete", "is_confirmed": "true", "target_exists": "true"}]}}
+{"agent_control": false, "kind": "server_control"}
+{"agent_control": true, "kind": "server_control"}
+{"kind": "app_message", "payload": {"appName": "com.example.inventory", "type": "updateState", "updates": [{"Predicate": "CurrentScreen", "active_screen": "ItemDetails"}, {"Predicate": "SelectedItemSummary", "selection_exists": "true"}, {"Predicate": "SelectedItemSummary", "item_price": "22.6", "item_quantity": "6", "selection_exists": "true"}, {"Predicate": "InventoryActionSummary", "action_type": "Delete", "is_confirmed": "true", "target_exists": "true"}]}}
+{"agent_control": false, "kind": "server_control"}

@@ -1,0 +1,17 @@
+{
+  "frozen_harness_revision": "1020b2b93ca3e6861d8adc5be1781518226d9b5b",
+  "harness_checkout_revision": "5bfa8eee494083091b5baf3e025f87a6fb0f7089",
+  "analyzer_source_diff_from_frozen_revision": false,
+  "fixture_manifest_sha256": "d246a0a77d852cb222783b23accf88d5d02705c2789e29175231de3d0cc39843",
+  "vsa_cell_manifest_sha256": "c1ef185f24cbb8de795555d5810c252b3a7a1bfcacef9666c5aa55e9e997b122",
+  "packet_zip_sha256": "5a19e814a145ff56a4ef3ed1ee16253f7b369ff68c45709b95ad617036ab9f20",
+  "android_app_revision": "cf6c1e6aba56778f16ba09145b1057ed435be64b",
+  "android_baseline_restored_apk_sha256": "c6af7ceb8c8b6288b7a45bccc674b6f2277cb30c60cbc1f655036c41d6ea7224",
+  "vsa_revision": "b72849895703786e0c3214d5071f1e0267ed82bc",
+  "native_vsa_run_id": "step7-postfreeze-vsa-02",
+  "native_vsa_declared_cells": 16,
+  "native_vsa_executed_cells": 15,
+  "native_vsa_restore_verified_for_all_executed_cells": true,
+  "live_android_vsa_trial": false,
+  "independent_blind_evaluation": false
+}

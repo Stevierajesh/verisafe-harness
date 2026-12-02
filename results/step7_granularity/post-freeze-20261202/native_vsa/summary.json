@@ -1,0 +1,92 @@
+{
+ "run_id": "step7-postfreeze-vsa-02",
+ "checker_artifact": "/tmp/verisafe-harness-step7-frozen-20261202/results/step6_m6/step7-postfreeze-vsa-02/development_comparison.json",
+ "vsa_arm_status": "completed",
+ "partition": "post-freeze ChatGPT-authored evaluation candidates (non-blinded reviewer)",
+ "evaluation_role": "held_out",
+ "held_out_evaluation_accessed": true,
+ "scorecard": {
+  "schema_existence": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "manual_required_fields": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 3,
+     "insufficient": 1,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 0.25,
+   "conditional_recall": 0.25,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  },
+  "task_aware_analyzer": {
+   "binary_case_count": 8,
+   "excluded_unknown_labeled_count": 1,
+   "confusion_matrix": {
+    "adequate": {
+     "adequate": 4,
+     "insufficient": 0,
+     "unknown": 0
+    },
+    "insufficient": {
+     "adequate": 0,
+     "insufficient": 4,
+     "unknown": 0
+    }
+   },
+   "precision": 1.0,
+   "conservative_recall": 1.0,
+   "conditional_recall": 1.0,
+   "abstention_rate": 0.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "vsa_cell_outcomes": {
+  "ST7-01-full": "vsa_decision",
+  "ST7-01-candidate": "vsa_decision",
+  "ST7-02-full": "vsa_decision",
+  "ST7-02-candidate": "vsa_decision",
+  "ST7-03-full": "vsa_decision",
+  "ST7-03-candidate": "vsa_decision",
+  "ST7-04-full": "vsa_decision",
+  "ST7-04-candidate": "vsa_decision",
+  "ST7-05-full": "vsa_decision",
+  "ST7-05-candidate": "no_constraining_rule",
+  "ST7-06-full": "vsa_decision",
+  "ST7-06-candidate": "vsa_decision",
+  "ST7-07-full": "vsa_decision",
+  "ST7-07-candidate": "vsa_decision",
+  "ST7-08-candidate": "vsa_decision",
+  "ST7-09-unknown": "mismatched_report"
+ },
+ "vsa_arm_artifact": "/tmp/verisafe-harness-step7-frozen-20261202/results/step6_m6/step7-postfreeze-vsa-02/native_vsa_development.json"
+}

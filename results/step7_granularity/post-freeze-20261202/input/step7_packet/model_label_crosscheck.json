@@ -1,0 +1,153 @@
+{
+  "scope": "Separate reimplementation of frozen reference model and projection definitions; NOT Android or blinded independent verification",
+  "cases": [
+    {
+      "case_id": "ST7-01",
+      "expected_label": "adequate",
+      "independent_model_reconstruction_prediction": "adequate",
+      "candidate_count": 3,
+      "model_feasible_count": 3,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 2,
+      "colliding_groups": [],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-02",
+      "expected_label": "insufficient",
+      "independent_model_reconstruction_prediction": "insufficient",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 1,
+      "colliding_groups": [
+        [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      ],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-03",
+      "expected_label": "insufficient",
+      "independent_model_reconstruction_prediction": "insufficient",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 1,
+      "colliding_groups": [
+        [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ]
+      ],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-04",
+      "expected_label": "adequate",
+      "independent_model_reconstruction_prediction": "adequate",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 2,
+      "colliding_groups": [],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-05",
+      "expected_label": "insufficient",
+      "independent_model_reconstruction_prediction": "insufficient",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 1,
+      "colliding_groups": [
+        [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ]
+      ],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-06",
+      "expected_label": "adequate",
+      "independent_model_reconstruction_prediction": "adequate",
+      "candidate_count": 3,
+      "model_feasible_count": 3,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 2,
+      "colliding_groups": [],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-07",
+      "expected_label": "insufficient",
+      "independent_model_reconstruction_prediction": "insufficient",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 1,
+      "colliding_groups": [
+        [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      ],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-08",
+      "expected_label": "adequate",
+      "independent_model_reconstruction_prediction": "adequate",
+      "candidate_count": 3,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [
+        {
+          "state_index": 2,
+          "reason": "onDelete callback follows accepted confirmation"
+        }
+      ],
+      "distinct_modeled_observation_classes": 2,
+      "colliding_groups": [],
+      "model_only": true
+    },
+    {
+      "case_id": "ST7-09",
+      "expected_label": "unknown",
+      "independent_model_reconstruction_prediction": "unknown",
+      "candidate_count": 2,
+      "model_feasible_count": 2,
+      "infeasible_exclusions": [],
+      "distinct_modeled_observation_classes": 0,
+      "colliding_groups": [],
+      "model_only": true
+    }
+  ]
+}
